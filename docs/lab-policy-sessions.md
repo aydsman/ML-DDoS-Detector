@@ -66,17 +66,17 @@ df -h ~ | tail -1                                                               
 
 `<session-root>` is a folder on the host outside the repository, for example `C:/lab-sessions`.
 
-**Stop NTP on every VM.** Ubuntu's `systemd-timesyncd` would adjust the clock as soon as NAT comes back in step 3, before the after-samples. Turn it off and keep the state as evidence:
+**Stop NTP on every VM.** The VMs run Ubuntu 26.04, where `chrony` keeps time (`systemd-timesyncd` is not active). It would adjust the clock as soon as NAT comes back in step 3, before the after-samples. Turn it off and keep the state as evidence:
 
 ```bash
 mkdir -p <session-root>/<session-id>
 for p in 2222 2223 2224; do
-  ssh -p $p lab@127.0.0.1 'sudo timedatectl set-ntp false; hostname; date -u +%FT%T.%NZ; systemctl is-active systemd-timesyncd; timedatectl show' \
+  ssh -p $p lab@127.0.0.1 'sudo timedatectl set-ntp false; hostname; date -u +%FT%T.%NZ; systemctl is-active chrony; chronyc tracking 2>&1; timedatectl show' \
     >> <session-root>/<session-id>/ntp-before.txt
 done
 ```
 
-Every VM must show `inactive` and `NTP=no`. The setting survives a reboot.
+Every VM must show `inactive` for chrony, `chronyc` unable to connect, and `NTP=no`. `timedatectl set-ntp false` stops and disables chrony through `/usr/lib/systemd/ntp-units.d/50-chrony.list`, so the setting survives a reboot.
 
 **Clock evidence, before.** From the repository root on the host, write to a new session folder outside the repository:
 
@@ -146,7 +146,7 @@ Reboot all three VMs between sessions (`sudo reboot` at each console; wait about
 python -m tools.lab_clock_check --out <session-root>/<session-id>/clock-after.json
 ```
 
-Then record the NTP state again with the same loop, writing to `ntp-after.txt`. Every VM must still show `inactive` and `NTP=no`. If one doesn't, mark the clock evidence uncertain. Turn NTP back on (`sudo timedatectl set-ntp true`) only after both files are written, and only after the last session of the day.
+Then record the NTP state again with the same loop, writing to `ntp-after.txt`. Every VM must still show chrony `inactive` and `NTP=no`. If one doesn't, mark the clock evidence uncertain. Turn NTP back on (`sudo timedatectl set-ntp true`) only after both files are written, and only after the last session of the day.
 
 The export requires finite, nonnegative-bound samples with epochs and sample counts. Before/after sample times must be ordered and bracket the actual capture; copied, stale or mid-session files are rejected. The clock command creates the new output directory.
 
