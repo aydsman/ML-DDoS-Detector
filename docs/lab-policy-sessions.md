@@ -64,10 +64,24 @@ cd ~/ML-DDoS-Detector && git fetch && git checkout <revision> && git rev-parse H
 df -h ~ | tail -1                                                                      # a few hundred MB free is enough
 ```
 
+`<session-root>` is a folder on the host outside the repository, for example `C:/lab-sessions`.
+
+**Stop NTP on every VM.** Ubuntu's `systemd-timesyncd` would adjust the clock as soon as NAT comes back in step 3, before the after-samples. Turn it off and keep the state as evidence:
+
+```bash
+mkdir -p <session-root>/<session-id>
+for p in 2222 2223 2224; do
+  ssh -p $p lab@127.0.0.1 'sudo timedatectl set-ntp false; hostname; date -u +%FT%T.%NZ; systemctl is-active systemd-timesyncd; timedatectl show' \
+    >> <session-root>/<session-id>/ntp-before.txt
+done
+```
+
+Every VM must show `inactive` and `NTP=no`. The setting survives a reboot.
+
 **Clock evidence, before.** From the repository root on the host, write to a new session folder outside the repository:
 
 ```bash
-python -m tools.lab_clock_check --out D:/lab-sessions/<session-id>/clock-before.json
+python -m tools.lab_clock_check --out <session-root>/<session-id>/clock-before.json
 ```
 
 Each VM answers repeated `date` requests over one SSH session. The tightest sample gives the offset to the host and a ± bound (half its round trip). A single middle reading of three separate `ssh date` commands is not enough, so don't use one.
@@ -129,8 +143,10 @@ Reboot all three VMs between sessions (`sudo reboot` at each console; wait about
 **Clock evidence, after**, as soon as SSH works again:
 
 ```bash
-python -m tools.lab_clock_check --out D:/lab-sessions/<session-id>/clock-after.json
+python -m tools.lab_clock_check --out <session-root>/<session-id>/clock-after.json
 ```
+
+Then record the NTP state again with the same loop, writing to `ntp-after.txt`. Every VM must still show `inactive` and `NTP=no`. If one doesn't, mark the clock evidence uncertain. Turn NTP back on (`sudo timedatectl set-ntp true`) only after both files are written, and only after the last session of the day.
 
 The export requires finite, nonnegative-bound samples with epochs and sample counts. Before/after sample times must be ordered and bracket the actual capture; copied, stale or mid-session files are rejected. The clock command creates the new output directory.
 
@@ -139,15 +155,15 @@ The export uses the midpoint of the before and after offsets. Its uncertainty is
 Copy the files to the session folder outside the repository. Raw captures stay out of Git.
 
 ```powershell
-scp -P 2222 -r lab@127.0.0.1:sessions/<session-id> D:\lab-sessions\<session-id>\server
-scp -P 2223 -r lab@127.0.0.1:ML-DDoS-Detector/results/<session-id> D:\lab-sessions\<session-id>\client
-scp -P 2224 -r lab@127.0.0.1:ML-DDoS-Detector/results/<session-id> D:\lab-sessions\<session-id>\attacker
+scp -P 2222 -r lab@127.0.0.1:sessions/<session-id> <session-root>\<session-id>\server
+scp -P 2223 -r lab@127.0.0.1:ML-DDoS-Detector/results/<session-id> <session-root>\<session-id>\client
+scp -P 2224 -r lab@127.0.0.1:ML-DDoS-Detector/results/<session-id> <session-root>\<session-id>\attacker
 ```
 
 **Two verified copies.** Before deleting any working copy on the VMs, copy the whole session folder to a second place that isn't the host disk (USB drive or cloud folder). Compare SHA-256 values file by file:
 
 ```powershell
-Get-ChildItem -Recurse -File D:\lab-sessions\<session-id> | Get-FileHash -Algorithm SHA256
+Get-ChildItem -Recurse -File <session-root>\<session-id> | Get-FileHash -Algorithm SHA256
 ```
 
 Also take a new snapshot of each VM and export an OVA to the second place. Snapshots sit on the same disk and wouldn't survive another host reset.
@@ -158,12 +174,12 @@ From the repository root on the host:
 
 ```bash
 python -m tools.lab_session_export --session-id <session-id> \
-  --pcap D:/lab-sessions/<session-id>/server/server.pcap \
-  --attacker-dir D:/lab-sessions/<session-id>/attacker \
-  --client-run D:/lab-sessions/<session-id>/client/client/<run-uuid> \
-  --clock-before D:/lab-sessions/<session-id>/clock-before.json \
-  --clock-after D:/lab-sessions/<session-id>/clock-after.json \
-  --tcpdump-dropped <n> --out D:/lab-sessions/<session-id>/export [--model <trusted model folder>]
+  --pcap <session-root>/<session-id>/server/server.pcap \
+  --attacker-dir <session-root>/<session-id>/attacker \
+  --client-run <session-root>/<session-id>/client/client/<run-uuid> \
+  --clock-before <session-root>/<session-id>/clock-before.json \
+  --clock-after <session-root>/<session-id>/clock-after.json \
+  --tcpdump-dropped <n> --out <session-root>/<session-id>/export [--model <trusted model folder>]
 ```
 
 It exits 0 only when the session is valid for scoring. The export folder holds two files:
