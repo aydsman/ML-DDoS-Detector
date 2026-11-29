@@ -115,8 +115,10 @@ mkdir -p ~/sessions/<session-id> && sudo tcpdump -i enp0s8 -nn -w ~/sessions/<se
 **Client**, starting the benign load:
 
 ```bash
-cd ~/ML-DDoS-Detector && ./.venv/bin/python -m ddos_detector.http_client --target http://10.10.10.10/ --rate 20 --duration 930 --output results/<session-id>/client
+cd ~/ML-DDoS-Detector && ./.venv/bin/python -m ddos_detector.http_client --target http://10.10.10.10/ --rate 20 --duration 930 --output results/<session-id>/client > ~/client-<session-id>-stdout.json
 ```
+
+Keep the redirect. At the end the client prints its full report, one JSON line per request (about 170k lines). Printed to the VirtualBox console, that locked up the client guest in `policy-calibration-2026-11-28-a`. The run files are written either way.
 
 **Attacker**, started right after the client:
 
@@ -126,9 +128,11 @@ cd ~/ML-DDoS-Detector && sudo tools/lab_policy_attacks.sh <session-id>
 
 The attack script refuses to start in three cases: the attacker's NAT link is up, the session ID is malformed, or `results/<session-id>` already exists. It writes `schedule.json`, waits 360 s, runs the six scenarios on the 91 s grid and logs to `attacks.log`. It stops at the first run that doesn't exit 0. The last run ends at about +875 s.
 
-When the client prints its summary (at about +930 s), stop tcpdump with **Ctrl+C**. Write down the `packets dropped by kernel` line.
+When the client returns to its prompt (at about +930 s; nothing prints, because its output goes to the file), stop tcpdump with **Ctrl+C**. Write down the `packets dropped by kernel` line.
 
 If anything fails or is interrupted, keep every file and mark the folder as failed. Record again from step 2 under a new ID (for example `...-c`). Failed attempts are evidence. Don't delete them or splice runs together.
+
+If a console window stops responding, end only that VirtualBoxVM window process, not the VM, then reopen it with **Show**. Typing into a window that shows only black still reaches the VM.
 
 Reboot all three VMs between sessions (`sudo reboot` at each console; wait about 90 s for the server).
 
@@ -158,6 +162,7 @@ Copy the files to the session folder outside the repository. Raw captures stay o
 scp -P 2222 -r lab@127.0.0.1:sessions/<session-id> <session-root>\<session-id>\server
 scp -P 2223 -r lab@127.0.0.1:ML-DDoS-Detector/results/<session-id> <session-root>\<session-id>\client
 scp -P 2224 -r lab@127.0.0.1:ML-DDoS-Detector/results/<session-id> <session-root>\<session-id>\attacker
+scp -P 2223 lab@127.0.0.1:client-<session-id>-stdout.json <session-root>\<session-id>\
 ```
 
 **Two verified copies.** Before deleting any working copy on the VMs, copy the whole session folder to a second place that isn't the host disk (USB drive or cloud folder). Compare SHA-256 values file by file:
