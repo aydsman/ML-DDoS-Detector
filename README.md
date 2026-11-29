@@ -151,6 +151,14 @@ Each teammate creates their own `.venv` and installs dependencies locally.
    ./.venv/bin/python -m pip install -r requirements.txt
    ```
 
+   Ubuntu 26.04, which the lab VMs run, has no `python3.12`, so the first command fails with `command not found`. Use [uv](https://docs.astral.sh/uv/) instead, as in [the lab setup](docs/lab-setup.md#detector-runtime-on-the-server):
+
+   ```sh
+   uv venv --python 3.12 .venv
+   uv pip install --python .venv/bin/python -r requirements.txt
+   uv pip check --python .venv/bin/python
+   ```
+
 3. In VS Code, open the repository folder and run `Python: Select Interpreter`. Choose `.venv/Scripts/python.exe` on Windows or `.venv/bin/python` on Linux, and confirm the Git branch is `development`.
 
 ### Run the tests

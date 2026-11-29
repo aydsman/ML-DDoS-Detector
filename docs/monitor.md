@@ -76,6 +76,19 @@ Only load this trusted team-generated joblib package.
 
 Use Python 3.12 (patch versions may differ) and the exact libraries recorded
 inside: NumPy 2.5.4, scikit-learn 1.9.1, SciPy 1.18.1 and joblib 1.6.0.
+A fresh `pip install -r requirements.txt` resolves newer versions, and the
+monitor then refuses the model with `model not usable: Model package requires
+matching Python major.minor and exact ML dependency versions`. Install the
+package's pins together with the project requirements, using the handoff's
+`model-requirements.txt` (adjust the path to where you extracted it):
+
+```sh
+python -m pip install -r requirements.txt -r PATH_TO_HANDOFF/model-requirements.txt
+python -m pip check
+```
+
+On the uv-managed lab VMs, use `uv pip install --python .venv/bin/python` with
+the same two files, as in [the lab setup](lab-setup.md#detector-runtime-on-the-server).
 The package was fitted on controlled-lab S1 and checked on S2; S3 remains
 held out. It is not a CIC-trained model. The bounded trained-model Linux acceptance is recorded below.
 
