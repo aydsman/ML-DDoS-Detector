@@ -29,9 +29,11 @@ def app():
     result=create_app(mitigation=bridge,control_token='simulation-only-token-not-for-live-123456')
     @asynccontextmanager
     async def lifespan(app):
+        def owner_tick():
+            with bridge.lock:adapter.expire_due();bridge.publish()
         async def tick():
             while True:
-                with bridge.lock:adapter.expire_due();bridge.publish()
+                await asyncio.to_thread(owner_tick)
                 await asyncio.sleep(1)
         task=asyncio.create_task(tick())
         try:yield

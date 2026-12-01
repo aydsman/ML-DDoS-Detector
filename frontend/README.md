@@ -55,7 +55,7 @@ Open http://127.0.0.1:8000/frontend/. Stop with Ctrl+C. Serve the repository roo
 - `data.js`: data loading and isolated mock scenario transformations; never modifies the source JSON.
 - `app.js`: rendering, Toronto times, exact measurement tables, source evidence, and error handling.
 
-Future API loading belongs in `data.js`. Agree polling, partial failures, history limits/pagination, and freshness thresholds with Ayden first. No live API calls or block/unblock controls exist in this prototype.
+The historical prototype notes below describe the original mock milestone. Current API loading, provenance and lifecycle controls are documented in [the API contract](../docs/api-contract.md) and [the opt-in W4 controls guide](../docs/w4-controls.md). Default monitor-only startup has no enforcement owner or mutation capabilities; a simulated preview is not real protection.
 
 ## Acceptance checks
 

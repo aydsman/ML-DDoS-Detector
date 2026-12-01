@@ -11,6 +11,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, Response, Request
 from fastapi.responses import JSONResponse
+from starlette.concurrency import run_in_threadpool
 import secrets
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -227,8 +228,9 @@ def create_app(store=None, *, mitigation=None, control_token=None):
             body=await request.json()
             if not isinstance(body,dict):
                 return failure(400,'invalid_request','Expected a JSON object')
-            return JSONResponse(mitigation.execute(body.get('operation'),body.get('block_id'),
-                body.get('run_id'),request.headers.get('idempotency-key')),
+            result=await run_in_threadpool(mitigation.execute,body.get('operation'),body.get('block_id'),
+                body.get('run_id'),request.headers.get('idempotency-key'))
+            return JSONResponse(result,
                 headers={'Cache-Control':'no-store'})
         except ControlError as exc:
             return failure(exc.status,exc.code,str(exc))

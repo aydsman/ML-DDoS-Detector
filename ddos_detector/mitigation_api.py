@@ -25,6 +25,8 @@ class MitigationController:
             raise ValueError('run_id is required')
         if runtime.adapter is not adapter:
             raise ValueError('Use the existing runtime adapter, never a second owner')
+        if not simulated and not callable(getattr(getattr(runtime,'policy',None),'reset',None)):
+            raise ValueError('The live owner must provide source-policy reset after confirmed removal')
         if type(stale_after) not in (int,float) or not math.isfinite(stale_after) or stale_after<=0:
             raise ValueError('stale_after must be positive and finite')
         self.adapter, self.runtime, self.run_id = adapter, runtime, run_id
@@ -43,10 +45,14 @@ class MitigationController:
             requests.update({b.request.block_id:b.request for b in self.adapter.confirmed_blocks})
             self._identities.update(requests)
             events = self.adapter.audit_records
-            latest = {e['block_id']:e for e in events}
+            latest = OrderedDict()
+            for event in events:
+                latest.pop(event['block_id'],None)
+                latest[event['block_id']]=event
+            retained=list(latest.items())[-300:]
             blocks = {b.request.block_id:b for b in self.adapter.confirmed_blocks}
             rows = []
-            for block_id, event in latest.items():
+            for block_id, event in retained:
                 request = self._identities.get(block_id)
                 state = ('failed' if not event['success'] else
                          'expired' if event['operation']=='expire' and event['rule_state']=='absent' else
@@ -58,8 +64,10 @@ class MitigationController:
             self._at = self.clock()
             self._published = {'schema_version':'1', 'run_id':self.run_id,
                 'observed_at':datetime.fromtimestamp(self._at, timezone.utc).isoformat(),
-                'mode':self.runtime.mode, 'records':rows[-300:],
-                'history_truncated':len(rows)>300, 'provenance':self.provenance}
+                'mode':self.runtime.mode, 'records':rows,
+                'history_truncated':len(latest)>300, 'provenance':self.provenance}
+            keep=set(requests)|{block_id for block_id,_ in retained}
+            self._identities={key:value for key,value in self._identities.items() if key in keep}
 
     def snapshot(self):
         with self.lock:
@@ -83,7 +91,9 @@ class MitigationController:
                 old,result=self._requests[key]
                 if old != fingerprint:
                     raise ControlError(409,'key_conflict','Key already used for another action')
-                return deepcopy(result)
+                response=deepcopy(result)
+                response['snapshot']=self.snapshot()
+                return response
             if len(self._requests)>=1000:
                 raise ControlError(503,'request_limit','Operator request limit reached for this run')
             if self.snapshot()['freshness']!='current':
@@ -100,7 +110,13 @@ class MitigationController:
                 if request is None:
                     self._requests.pop(key)
                     raise ControlError(404,'unknown_action','No reserved action with that ID in this run')
+                reset_source=getattr(getattr(self.runtime,'policy',None),'reset',None)
+                if not callable(reset_source) and self.provenance!='simulated_owner':
+                    self._requests.pop(key)
+                    raise ControlError(503,'owner_contract','Source-policy reset is unavailable')
                 result=self.adapter.remove(request)
+                if result.rule_state==RuleState.ABSENT and callable(reset_source):
+                    reset_source(request.source_ip)
                 response={'operation_id':key,'success':result.success,
                           'rule_state':result.rule_state.value, 'error':result.error}
             elif operation=='disable':

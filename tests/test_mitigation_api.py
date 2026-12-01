@@ -16,7 +16,7 @@ def setup():
     transport=FakeFirewall()
     adapter=FirewallAdapter(transport,FirewallScope('enp0s8','10.10.10.10',(),True),
         clock=lambda:datetime.fromtimestamp(now[0],timezone.utc))
-    runtime=SimpleNamespace(adapter=adapter,mode='automatic')
+    runtime=SimpleNamespace(adapter=adapter,mode='automatic',policy=SimpleNamespace(reset=lambda source:None))
     def set_mode(mode):runtime.mode=mode
     runtime.set_mode=set_mode
     controller=MitigationController(adapter,runtime,'run-1',clock=lambda:now[0])
@@ -84,3 +84,70 @@ def test_unknown_callback_outcome_is_not_reexecuted():
 def test_opt_in_requires_operator_token():
     *_,bridge,c=setup()
     with pytest.raises(ValueError):create_app(mitigation=bridge)
+
+
+def test_live_owner_cannot_omit_policy_reset():
+    now,t,a,r,b,c=setup()
+    del r.policy
+    with pytest.raises(ValueError,match='source-policy reset'):
+        MitigationController(a,r,'another-run')
+
+
+def test_failed_or_unknown_removal_does_not_reset_a_reserved_source():
+    now,t,a,r,b,c=setup();resets=[]
+    r.policy=SimpleNamespace(reset=resets.append)
+    t.remove_error=RuntimeError('denied')
+    assert command(c).json()['rule_state']=='installed'
+    assert not resets and a.reserved_count==1
+
+
+def test_duplicate_result_uses_current_observation_freshness():
+    now,t,a,r,b,c=setup()
+    first=command(c).json()
+    now[0]+=6
+    duplicate=command(c).json()
+    assert duplicate['operation_id']==first['operation_id']
+    assert duplicate['success']==first['success']
+    assert duplicate['snapshot']['freshness']=='stale'
+    assert len(t.removed)==1
+
+
+def test_confirmed_manual_removal_resets_the_source_policy_streak():
+    now,t,a,r,b,c=setup()
+    resets=[]
+    r.policy=SimpleNamespace(reset=resets.append)
+    assert command(c).json()['rule_state']=='absent'
+    assert resets==['10.10.10.30']
+
+
+def test_retired_action_identities_are_bounded_by_the_summary():
+    now,t,a,r,b,c=setup()
+    a.remove(a.pending_requests[0]);b.publish()
+    for index in range(305):
+        request=BlockRequest(f'old-{index}','10.10.10.30','retirement fixture',10)
+        a.apply(request);b.publish()
+        a.remove(request);b.publish()
+    assert len(b.snapshot()['records'])==300
+    assert len(b._identities)<=300
+
+
+def test_a_slow_control_does_not_block_unrelated_health_requests():
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Event
+    now,t,a,r,b,c=setup()
+    entered,released=Event(),Event()
+    execute=b.execute
+    def slow(*args):
+        entered.set()
+        assert released.wait(10)
+        return execute(*args)
+    b.execute=slow
+    with c, ThreadPoolExecutor(max_workers=2) as pool:
+        pending=pool.submit(command,c)
+        assert entered.wait(3)
+        health=pool.submit(c.get,'/api/health')
+        try:
+            assert health.result(timeout=2).status_code==200
+        finally:
+            released.set()
+            pending.result(timeout=5)
