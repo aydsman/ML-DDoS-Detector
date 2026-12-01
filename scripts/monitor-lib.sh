@@ -76,7 +76,18 @@ record_is_started() {
 # launched with 9>&- so it does not keep the lock for its whole run.
 take_lock() {
   command -v flock >/dev/null || { echo "error: flock is required (package util-linux)" >&2; exit 2; }
+  require_whole_seconds MONITOR_LOCK_WAIT "${MONITOR_LOCK_WAIT:-10}"
   mkdir -p "$MONITOR_LOG_DIR"
   exec 9>"$MONITOR_LOG_DIR/monitor.lock"
   flock -w "${MONITOR_LOCK_WAIT:-10}" 9 || { echo "error: another monitor-start or monitor-stop is running" >&2; exit 1; }
 }
+
+# Exits 2 unless the value is a whole number of seconds, 1 or more. Call it
+# before anything is signalled or written, so a typo cannot leave stale state.
+require_whole_seconds() {
+  [[ "$2" =~ ^[1-9][0-9]*$ ]] || { echo "error: $1 must be a whole number of seconds (got '$2')" >&2; exit 2; }
+}
+
+# Where the monitor's stdout/stderr for one run go: next to its log, same name.
+# Each start gets its own file, so a failed start's output is not overwritten.
+stdout_file_for() { echo "${1%.jsonl}.stdout"; }

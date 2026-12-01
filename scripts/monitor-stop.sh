@@ -21,6 +21,7 @@ case "$MONITOR_LOG_DIR" in /*) ;; *) MONITOR_LOG_DIR="$ROOT/$MONITOR_LOG_DIR" ;;
 PID_FILE="$MONITOR_LOG_DIR/monitor.pid"
 CURRENT_FILE="$MONITOR_LOG_DIR/monitor.current-log"
 WAIT_SECONDS="${MONITOR_STOP_WAIT:-15}"
+require_whole_seconds MONITOR_STOP_WAIT "$WAIT_SECONDS"
 
 # Wait for an in-progress start before deciding that no monitor exists.
 take_lock
@@ -70,7 +71,8 @@ for _ in $(seq 1 "$WAIT_SECONDS"); do
   sleep 1
 done
 if state_is_our_monitor; then
-  echo "error: monitor (pid $STATE_PID) is still running after ${WAIT_SECONDS}s; check $MONITOR_LOG_DIR/monitor.stdout" >&2
+  current_log="$(cat "$CURRENT_FILE" 2>/dev/null || true)"
+  echo "error: monitor (pid $STATE_PID) is still running after ${WAIT_SECONDS}s; check $(stdout_file_for "${current_log:-$MONITOR_LOG_DIR/<current run>.jsonl}")" >&2
   exit 1
 fi
 rm -f "$PID_FILE"

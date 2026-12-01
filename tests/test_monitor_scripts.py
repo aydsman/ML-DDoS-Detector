@@ -25,9 +25,12 @@ def _missing_shell_prerequisite():
     since bash may see a different filesystem than Python (for example Git Bash)."""
     if BASH is None:
         return "bash is not available"
-    probe = subprocess.run(
-        [BASH, "-c", "[ -r /proc/self/stat ] || exit 3; command -v flock >/dev/null || exit 4"],
-        capture_output=True, timeout=30)
+    try:
+        probe = subprocess.run(
+            [BASH, "-c", "[ -r /proc/self/stat ] || exit 3; command -v flock >/dev/null || exit 4"],
+            capture_output=True, timeout=30)
+    except subprocess.TimeoutExpired:  # e.g. the WSL bash.exe launcher with no usable distribution
+        return f"bash prerequisite probe did not finish within 30 s ({BASH})"
     if probe.returncode == 3:
         return "monitor scripts need Linux /proc (/proc/self/stat is not readable)"
     if probe.returncode == 4:
@@ -159,6 +162,8 @@ def test_start_then_stop_ends_with_a_completed_record(tmp_path):
     assert "stopped cleanly" in stopped.stdout and not pid_file.exists()
     log = Path((tmp_path / "logs" / "monitor.current-log").read_text().strip())
     assert json.loads(log.read_text().splitlines()[-1])["status"] == "completed"
+    assert log.with_suffix(".stdout").exists()
+    assert not (tmp_path / "logs" / "monitor.stdout").exists()
     assert "not running" in run(STOP, config, **env).stdout
 
 
@@ -380,3 +385,69 @@ def test_start_ignores_preceding_run_with_same_clock_second(tmp_path):
                                  "MONITOR_START_WAIT": "1"})
     assert result.returncode == 1 and "no first status record" in result.stderr
     assert previous.read_text().count("started") == 1
+
+
+@posix_only
+@pytest.mark.parametrize("value", ["abc", "0", "-3", "1.5", ""])
+def test_stop_refuses_a_bad_stop_wait_before_signalling(tmp_path, value):
+    config, env = stub_setup(tmp_path)
+    assert run(START, config, **env).returncode == 0
+    pid_file = tmp_path / "logs" / "monitor.pid"
+    try:
+        result = run(STOP, config, **{**env, "MONITOR_STOP_WAIT": value})
+        if value == "":  # unset-like: the default of 15 s applies
+            assert result.returncode == 0, result.stderr
+            return
+        assert result.returncode == 2 and "MONITOR_STOP_WAIT must be a whole number" in result.stderr
+        assert pid_file.exists()  # nothing was signalled or cleaned up
+        log = Path((tmp_path / "logs" / "monitor.current-log").read_text().strip())
+        assert "completed" not in log.read_text()
+    finally:
+        run(STOP, config, **env)
+
+
+@posix_only
+@pytest.mark.parametrize("script", [START, STOP])
+def test_bad_lock_wait_is_refused(tmp_path, script):
+    config, env = stub_setup(tmp_path)
+    result = run(script, config, **{**env, "MONITOR_LOCK_WAIT": "soon"})
+    assert result.returncode == 2 and "MONITOR_LOCK_WAIT must be a whole number" in result.stderr
+    assert not list(tmp_path.glob("logs/run-*.jsonl"))
+
+
+@posix_only
+def test_each_start_keeps_its_own_stdout_file(tmp_path):
+    config, env = stub_setup(tmp_path, text="#!/usr/bin/env bash\necho boom >&2\nexit 3\n")
+    for _ in range(2):
+        assert run(START, config, **{**env, "MONITOR_START_WAIT": "5"}).returncode == 1
+    outputs = sorted((tmp_path / "logs").glob("run-*.stdout"))
+    assert len(outputs) == 2 and all("boom" in path.read_text() for path in outputs)
+
+
+def test_record_helpers_match_the_real_monitor_status_records(tmp_path):
+    """Pins the shell helpers to monitor.status()'s actual JSON, not to the stub's literal text."""
+    pytest.importorskip("sklearn")
+    sys.path.insert(0, str(ROOT))
+    sys.path.insert(0, str(ROOT / "tests"))
+    from tools.create_training_demo import create_demo
+    from ddos_detector import training
+    from ddos_detector.monitor import main as monitor_main
+    from test_monitor import pcap
+
+    data = tmp_path / "input"
+    create_demo(data)
+    model = tmp_path / "model"
+    assert training.main(["train", "--records", str(data / "records.json"),
+                          "--manifest", str(data / "manifest.json"),
+                          "--allow-synthetic", "--output", str(model)]) in (0, None)
+    log = tmp_path / "real.jsonl"
+    assert monitor_main(["--replay", str(pcap(tmp_path)), "--model", str(model), "--log", str(log)]) == 0
+    lines = log.read_text().splitlines()
+    assert json.loads(lines[0])["status"] == "started" and json.loads(lines[-1])["status"] == "completed"
+
+    lib = posix(ROOT / "scripts" / "monitor-lib.sh")
+    check = ('. "$1"; record_is_started "$(head -n 1 "$2")" || exit 3; '
+             'record_is_completed "$(tail -n 1 "$2")" || exit 4; '
+             'record_is_completed "$(head -n 1 "$2")" && exit 5; exit 0')
+    result = subprocess.run([BASH, "-c", check, "check", lib, posix(log)], capture_output=True, text=True, timeout=30)
+    assert result.returncode == 0, (result.returncode, result.stderr)

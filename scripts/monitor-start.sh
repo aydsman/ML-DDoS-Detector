@@ -57,6 +57,7 @@ case "$MONITOR_LOG_DIR" in /*) ;; *) MONITOR_LOG_DIR="$ROOT/$MONITOR_LOG_DIR" ;;
 PID_FILE="$MONITOR_LOG_DIR/monitor.pid"
 CURRENT_FILE="$MONITOR_LOG_DIR/monitor.current-log"
 LOG="$MONITOR_LOG_DIR/run-$(date -u +%Y%m%d-%H%M%S)-$$.jsonl"
+STDOUT_FILE="$(stdout_file_for "$LOG")"
 
 CMD=("$MONITOR_PYTHON" -m ddos_detector.monitor --interface "$MONITOR_INTERFACE"
      --victim "$MONITOR_VICTIM" --window 1 --model "$MONITOR_MODEL" --log "$LOG")
@@ -94,12 +95,12 @@ fi
 
 cd "$ROOT"
 # 9>&- keeps the monitor from holding the start/stop lock while it runs.
-PYTHONPATH="$ROOT" nohup "${CMD[@]}" > "$MONITOR_LOG_DIR/monitor.stdout" 2>&1 9>&- &
+PYTHONPATH="$ROOT" nohup "${CMD[@]}" > "$STDOUT_FILE" 2>&1 9>&- &
 PID=$!
 START_TICKS="$(proc_start_ticks "$PID" || true)"
 if [ -z "$START_TICKS" ] || ! proc_running "$PID"; then
   echo "error: monitor exited right after start; output:" >&2
-  cat "$MONITOR_LOG_DIR/monitor.stdout" >&2
+  cat "$STDOUT_FILE" >&2
   exit 1
 fi
 echo "$LOG" > "$CURRENT_FILE"
@@ -116,7 +117,7 @@ while :; do
   if ! proc_running "$PID"; then
     rm -f "$PID_FILE"
     echo "error: monitor exited before writing its first status record; output:" >&2
-    cat "$MONITOR_LOG_DIR/monitor.stdout" >&2
+    cat "$STDOUT_FILE" >&2
     exit 1
   fi
   if [ "$waited" -ge "$((MONITOR_START_WAIT * 2))" ]; then
