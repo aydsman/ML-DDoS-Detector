@@ -162,11 +162,11 @@ monitor-only, with null unvalidated settings.
 
 | Input / decision | Owner | Gate |
 | --- | --- | --- |
-| New policy-calibration/validation diagnostics and provenance, #49 | Vince | Exporter corrections and new recordings pending; original S1/S2/S3 unchanged |
-| Combined model-gated policy/three-window validation, #50 | Ayden; Ali reviews evidence | Blocked by #49 |
-| Runtime scope/allowlist and lifecycle acceptance, #51/#47 | Vince and Mujtaba; Ayden accepts | Blocked by #50 |
+| New policy A/B diagnostics/raw packets and attack-load monitor handoff, #49 | Vince; owner recount in #66 | Supplied and owner-recounted; independent peer review and documented limits remain. Original lost S1/S2 raw captures are not recreated |
+| Combined model-gated policy/three-window validation, #50 | Ayden; Ali reviews evidence | Concrete narrow-lab numerical/age proposal and actual-code checks in #66; independent review and actual approval reference pending |
+| Runtime scope/allowlist and lifecycle acceptance, #51/#47 | Vince and Mujtaba; Ayden accepts | Actual Linux policy/firewall acceptance pending after settings approval; offline simulation does not satisfy it |
 | Independent current start/stop runbook check, #41 | Lab-capable reviewer | Pending |
-| Accepted enforcement events displayed truthfully | Ayden/Aadi | Pending integration |
+| Accepted enforcement events displayed truthfully | Ayden/Aadi/Mujtaba | Current #68 owner fixes tested in simulation; independent control review and accepted single-owner runtime integration pending |
 | Trial schedule/load/recovery targets and actual calibration | Ali with Vince/Mujtaba | Proposed above; not approved |
 | Draft report-use review and final assembly | Ayden reviews own contribution; Aadi assembles; Ali reviews evidence | Owner draft review complete; final results/assembly pending |
 

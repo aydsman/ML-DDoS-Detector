@@ -56,12 +56,12 @@ confirm it rather than assuming extra presentation time.
 
 ## Questions to practise
 
-- Why Random Forest as the current integration candidate? The existing trusted/live-checked path works; S2 ties do not prove it beats the MLP. Final pre-S3 choice remains gated.
+- Why Random Forest as the primary classifier? The existing trusted/live-checked path works; S2 ties do not prove it beats the MLP. The owner retained RF 0.5 with the unchanged MLP/rate comparisons on December 1; the actual freeze/S3 release remains gated.
 - What prevents leakage? Whole-session assignments, provenance excluded from features, training-only scaler fitting and unchanged thresholds; no final-test retuning.
 - Why can a graph be flat or contain gaps? Real values may repeat; unrepresented intervals stay missing. The sample mode is explicitly fabricated.
 - Is the server protected right now? Answer from current capture/firewall/policy evidence, not a green model-loaded indicator or old block history. Current default is monitor-only.
 - What cannot be reproduced? Lost original raw PCAPs cannot be reconstructed from aggregate exports. Surviving hashes/feature exports and bounded packet samples support narrower checks.
-- What is unfinished? #49 attack-load runtime/raw-PCAP evidence and narrow-source limits, #50 supported settings, #51 Linux acceptance, approved S3 release/results, matched trials and final report/rehearsal/package acceptance. Source/workload/clock files were partly reviewed in #66; do not describe all evidence as missing.
+- What is unfinished? Independent review of #54/#66, actual #50 settings approval, #51 Linux acceptance, approved S3 release/results, matched trials and final report/rehearsal/package acceptance. Vince's existing policy PCAPs and new attack-load monitor evidence have now been supplied and owner-recounted in #66; do not request those same bytes again. Narrow-source, clock and provenance limits still apply. Use [the owner handoff checklist](remaining-team-actions.md) for exact next actions.
 
 ## Actual rehearsal and final acceptance
 
