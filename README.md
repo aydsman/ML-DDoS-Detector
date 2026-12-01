@@ -75,11 +75,11 @@ Offline replay and live capture share the same normalization, windowing and
 feature arithmetic. Model scores describe an aggregate window; separate
 source rules govern attribution and enforcement. The dotted automatic path
 still requires accepted settings and real lab verification. See
-[the design](docs/design.md) and [API contract](docs/api-contract.md).
+[the design](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/design.md) and [API contract](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/api-contract.md).
 
 ## Project status
 
-Checkpoint: **December 1, 2026**. Test results and lab acceptance apply to their
+Development checkpoint: **December 1, 2026**. Test results and lab acceptance apply to their
 recorded revisions and scopes.
 
 | Component | Current position |
@@ -111,8 +111,8 @@ and missed attack windows.
 The learned models' equal S2 scores do not establish broader generalization.
 The primary choice retains the exercised Random Forest path; the MLP and rate
 rule remain fixed comparisons. The rate classifier's cutoff is separate from
-source-blocking thresholds. See [comparison and timing methods](docs/model-comparison.md)
-and [the final-evaluation protocol](docs/week5-evaluation-plan.md).
+source-blocking thresholds. See [comparison and timing methods](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/model-comparison.md)
+and [the final-evaluation protocol](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/week5-evaluation-plan.md).
 
 Original classifier-session raw captures were lost; reviewed exports and
 identifiable model artifacts survive. New policy-calibration/validation sessions
@@ -182,7 +182,7 @@ On Linux, replace the executable with `./.venv/bin/python`. Open
 This starts an **empty store**; it does not start capture. To supply model-scored
 records, follow the
 [portable synthetic replay](https://github.com/aydsman/ML-DDoS-Detector/blob/174698b87513525c9611c8dd7d05a6cb31359484/docs/w6-demo-runbook.md#a1-deterministic-replay),
-[monitor guide](docs/monitor.md) or [API producer instructions](docs/api-contract.md).
+[monitor guide](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/monitor.md) or [API producer instructions](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/api-contract.md).
 
 For saved team models, install the trusted handoff's `model-requirements.txt`
 and verify artifact hashes. General development dependencies are unpinned;
@@ -227,12 +227,12 @@ benefit. CI does not deploy or automatically merge the project.
 
 | Start here to… | Guide |
 | --- | --- |
-| Understand the system | [Design](docs/design.md) · [API contract](docs/api-contract.md) · [Feature contract](docs/feature-contract.md) |
-| Build or check the lab | [Lab setup](docs/lab-setup.md) · [Traffic scenarios](docs/scenarios.md) · [HTTP client](docs/http-client.md) |
-| Train or inspect models | [Training](docs/training.md) · [Accepted lab baseline](docs/week2-pilot-baseline.md) · [Model comparison](docs/model-comparison.md) |
-| Run the monitor or dashboard | [Monitor and transfer](docs/monitor.md) · [Frontend guide](frontend/README.md) |
-| Review evidence and policy | [Policy design](docs/policy-proposal.md) · [Measurement definitions](docs/measurement-formats.md) · [QA plan](docs/test-plan.md) |
-| Finish the project | [Remaining team actions](docs/remaining-team-actions.md) · [Evaluation plan](docs/week5-evaluation-plan.md) · [Rehearsal preparation](docs/demo-rehearsal.md) |
+| Understand the system | [Design](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/design.md) · [API contract](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/api-contract.md) · [Feature contract](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/feature-contract.md) |
+| Build or check the lab | [Lab setup](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/lab-setup.md) · [Traffic scenarios](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/scenarios.md) · [HTTP client](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/http-client.md) |
+| Train or inspect models | [Training](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/training.md) · [Accepted lab baseline](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/week2-pilot-baseline.md) · [Model comparison](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/model-comparison.md) |
+| Run the monitor or dashboard | [Monitor and transfer](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/monitor.md) · [Frontend guide](https://github.com/aydsman/ML-DDoS-Detector/blob/development/frontend/README.md) |
+| Review evidence and policy | [Policy design](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/policy-proposal.md) · [Measurement definitions](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/measurement-formats.md) · [QA plan](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/test-plan.md) |
+| Finish the project | [Remaining team actions](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/remaining-team-actions.md) · [Evaluation plan](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/week5-evaluation-plan.md) · [Rehearsal preparation](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/demo-rehearsal.md) |
 
 <details>
 <summary><strong>Repository map</strong></summary>
