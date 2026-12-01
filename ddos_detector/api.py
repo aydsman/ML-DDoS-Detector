@@ -9,7 +9,9 @@ from threading import Lock, Thread
 import time
 from pathlib import Path
 
-from fastapi import FastAPI, Response
+from fastapi import FastAPI, Response, Request
+from fastapi.responses import JSONResponse
+import secrets
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -193,9 +195,47 @@ class DashboardStore:
         return "stopped" if self._state == "completed" else "empty"
 
 
-def create_app(store=None):
+def create_app(store=None, *, mitigation=None, control_token=None):
+    if mitigation is not None and (not isinstance(control_token,str) or len(control_token)<32):
+        raise ValueError('Control bridge requires an operator token of at least 32 characters')
     app = FastAPI(title="ML-DDoS-Detector dashboard")
     store = DashboardStore() if store is None else store
+
+    @app.get('/api/mitigation')
+    def mitigation_status():
+        if mitigation is None:
+            return JSONResponse({'schema_version':'1','freshness':'unavailable','provenance':'none',
+                'run_id':None,'observed_at':None,'mode':'monitor_only','records':[],
+                'history_truncated':False,'capabilities':{'remove':False,'disable_automatic':False}},
+                headers={'Cache-Control':'no-store'})
+        return JSONResponse(mitigation.snapshot(), headers={'Cache-Control':'no-store'})
+
+    @app.post('/api/mitigation/control')
+    async def mitigation_control(request: Request):
+        from .mitigation_api import ControlError
+        def failure(status, code, message):
+            return JSONResponse({'code':code,'message':message},status_code=status,
+                                headers={'Cache-Control':'no-store'})
+        if mitigation is None:
+            return failure(503,'unavailable','No enforcement owner is connected')
+        if request.headers.get('origin') not in (None,str(request.base_url).rstrip('/')):
+            return failure(403,'origin','Cross-origin control rejected')
+        expected='Bearer '+control_token
+        if not secrets.compare_digest(request.headers.get('authorization',''),expected):
+            return failure(401,'unauthorized','Operator authorization required')
+        try:
+            body=await request.json()
+            if not isinstance(body,dict):
+                return failure(400,'invalid_request','Expected a JSON object')
+            return JSONResponse(mitigation.execute(body.get('operation'),body.get('block_id'),
+                body.get('run_id'),request.headers.get('idempotency-key')),
+                headers={'Cache-Control':'no-store'})
+        except ControlError as exc:
+            return failure(exc.status,exc.code,str(exc))
+        except (ValueError,TypeError):
+            return failure(400,'invalid_request','Invalid control request')
+        except Exception:
+            return failure(503,'operation_unknown','Operation failed or outcome unknown; inspect owner state before retrying')
 
     def respond(section, response):
         payload, headers = store.snapshot(section)

@@ -29,6 +29,7 @@ function setup() {
     loadSnapshot:()=>new Promise((resolve,reject)=>pending.push({resolve,reject,source:'mock'})),
     describeApi:()=>({current:false,text:'Recorded measurements; not live.',details:'Full recorded provenance.'}),
     updateStatusIndicators:()=>{},captureChartState:()=>({}),mountCharts:()=>{},
+    refreshMitigation:async()=>{},clearMitigation:()=>{},
     setTimeout:callback=>{timers.set(++timerId,callback);return timerId;},clearTimeout:id=>timers.delete(id)
   };
   vm.runInNewContext(app,context);

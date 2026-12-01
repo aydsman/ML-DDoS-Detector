@@ -2,6 +2,7 @@ import { loadSnapshot } from './data.js';
 import { loadApiSnapshot, describeApi } from './api-client.js';
 import { updateStatusIndicators } from './status.js';
 import { mountCharts, captureChartState } from './graphs.js';
+import { refreshMitigation, clearMitigation } from './mitigation.js';
 
 const $ = id => document.getElementById(id);
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -101,6 +102,8 @@ async function refresh(background = false) {
     render(nextSnapshot, recorded);
     snapshot=nextSnapshot;
     if (apiResult) {
+      await refreshMitigation();
+      if (version !== requestVersion) return;
       const summary=describeApi(apiResult.observations);
       setNotice(summary.text, summary.current && !apiResult.observations.some(r => r.kind === 'synthetic') ? '' : 'warning');
       if ($('provenance-text').textContent !== summary.details) $('provenance-text').textContent = summary.details;
@@ -129,6 +132,7 @@ async function refresh(background = false) {
   }
 }
 function changeSource() {
+  clearMitigation();
   snapshot=null;
   $('provenance').hidden = true;
   $('provenance').open = false;

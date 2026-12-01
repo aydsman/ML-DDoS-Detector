@@ -1,5 +1,9 @@
 # Mock dashboard — Weeks 1 and 2
 
+## W4 lifecycle/control branch
+
+See [W4 setup, contract and acceptance](../docs/w4-controls.md). The Blocks view now has a separate enforcement lifecycle panel. Controls are unavailable unless an existing runtime owner is explicitly connected with an operator token. Normal monitor-only startup remains unavailable. `python -m tools.preview_mitigation` runs a clearly labelled simulation for UI review; it never modifies a real firewall. Real runtime wiring/review and Linux acceptance remain pending.
+
 ## Week 3 API integration
 
 This branch includes Ayden's API PR #33 plus Week 2 PR #34 as dependencies. Start the backend from the repository root:
