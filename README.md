@@ -208,6 +208,7 @@ Start here if you are not sure where your work belongs. The "Main owner" column 
 | `docs/api-examples.json` | Mock JSON responses for building the dashboard. | Ayden, Aadi |
 | `frontend/` | Local mock dashboard; see [startup and checks](frontend/README.md). | Aadi |
 | `docs/report-outline.md` | Report outline, contributor responsibilities, and evidence checklist. | Aadi, all contributors |
+| `docs/project-report-draft.md`, `docs/policy-evidence-owner-review.md`, `docs/final-handoff-checklist.md` | Consolidated review draft, bounded policy checks and remaining release requirements; not final acceptance. | Ayden; Aadi/Ali/Vince review |
 | `docs/contributions/` | Per-contributor report drafts (lab and packet processing, ML methodology, traffic and mitigation). | Each author |
 | `CLAUDE.md` | Guidance for AI coding assistants: commands, architecture, deliberate design choices and lab rules. Keep it in step with this README. | Whole team |
 | `.github/workflows/ci.yml` | GitHub Actions CI. | Whole team |
