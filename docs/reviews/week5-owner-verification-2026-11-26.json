@@ -119,5 +119,8 @@
     "Create an actually approved freeze tied to the review and verified identities",
     "Run and independently review the one planned S3 comparison; preserve all outcomes",
     "Finalize the report with the measured results; W4 integrated experiments remain separate"
-  ]
+  ],
+  "candidate_document_sha256_representation": "UTF-8 owner checkout bytes with CRLF line endings, as verified on November 26; not a portable Git-blob digest",
+  "candidate_document_git_blob_sha256": "a73acbe8def1c6741eaf68bcffc7cfa2d525ef9f385ffd5fef6d648be06a91bd",
+  "candidate_document_git_blob_representation": "Exact bytes from git show 3a800cc2c764527b53c035f4164aecc7f6ac1feb:docs/week5-model-candidates.json; UTF-8 with LF line endings"
 }

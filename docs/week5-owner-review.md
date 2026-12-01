@@ -11,6 +11,8 @@ November 26, 2026. Owner: Ayden, assisted by Codex. This records file integrity 
 - Ayden reviewed the architecture/ML contribution for draft report use. It distinguishes aggregate detection from source attribution, S2 validation from S3 final testing, sample/historical data from live monitoring, and block requests/records from confirmed active rules. Aadi still assembles the report.
 - Fifteen existing final-evaluation and benchmark checks passed. The committed proposed freeze still refuses execution. No estimator was deserialized and no prediction, refit or S3 evaluation was performed for this verification.
 
+The proposal document has two byte representations: the November 26 Windows owner checkout used UTF-8/CRLF (SHA-256 `de013945378376a5698596f160dacad6004ffd40bd498f43a286af010addd5c4`); the exact Git blob at preparation commit `3a800cc2c764527b53c035f4164aecc7f6ac1feb` uses UTF-8/LF (SHA-256 `a73acbe8def1c6741eaf68bcffc7cfa2d525ef9f385ffd5fef6d648be06a91bd`). These are document-byte checksums, not changes to the proposal or its eight artifact identities. Use the exact Git-blob bytes to reproduce the portable document check; keep each real artifact byte-for-byte unchanged.
+
 The [bounded machine-readable record](reviews/week5-owner-verification-2026-11-26.json) contains hashes and scope. Local staging is `results/week5-owner-staging-2026-11-26` in the Week 5 preparation checkout; its private path map and actual artifacts are not committed. Copy that verified directory privately if another machine needs it, then rehash before use. It is not an approved evaluation release.
 
 ## Still required before S3
