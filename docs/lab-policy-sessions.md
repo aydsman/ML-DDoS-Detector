@@ -132,9 +132,9 @@ When the client returns to its prompt (at about +930 s; nothing prints, because 
 
 If anything fails or is interrupted, keep every file and mark the folder as failed. Record again from step 2 under a new ID (for example `...-c`). Failed attempts are evidence. Don't delete them or splice runs together.
 
-If a console window stops responding, end only that VirtualBoxVM window process, not the VM, then reopen it with **Show**. Typing into a window that shows only black still reaches the VM.
+If a console becomes unresponsive, preserve the run files and record the actual recovery action and guest state. Ending a VirtualBoxVM process is not a portable display-only recovery instruction: frontend/headless arrangements differ. A reset, pause, reboot or uncertain clock event must be retained as uncertain evidence, not silently repaired by a constant offset.
 
-Reboot all three VMs between sessions (`sudo reboot` at each console; wait about 90 s for the server).
+**Do not reboot yet.** Complete section 3 for this session first: collect after-clock/NTP evidence and preserve the files. Only then reboot all three VMs before beginning the next session (`sudo reboot` at each console; wait about 90 s for the server). Recheck NTP remains off and collect a new before-clock file for that next session.
 
 ## 3. Turn NAT back on, check clocks again, copy the files out
 
