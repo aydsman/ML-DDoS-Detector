@@ -81,9 +81,11 @@ First extract the trusted handoff into `results/week2-model` and install its
 [the monitor setup](monitor.md#trained-model-transfer). A generic fresh install
 may resolve incompatible ML versions. Keep the API process alive and open
 `http://127.0.0.1:8002/frontend/?source=api` on the server (or through the existing
-team SSH tunnel). Before the first finalized window, health currently reports
-capture `error`/freshness `unavailable`; explain this known startup limitation.
-If it persists after incoming traffic, investigate rather than calling it ready.
+team SSH tunnel). Before the first finalized window, the current store reports capture `stopped`
+and freshness `empty`; it does not claim capture readiness. More than five
+seconds without an initial/fresh window becomes `error`/`stale`. This behavior
+was reproduced in the owner recheck; an immediate `error`/`unavailable` was not.
+Investigate persistent errors after incoming traffic rather than calling them ready.
 
 Optionally copy `deploy/monitor.env.example` to `deploy/monitor.env` and use
 `scripts/monitor-start.sh` / `scripts/monitor-stop.sh` if the segment should
