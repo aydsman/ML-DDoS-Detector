@@ -49,6 +49,21 @@ against all DDoS traffic, distributed/spoofed sources or internet-scale attacks.
 
 ## 2. Architecture and implementation
 
+### Background and design rationale
+
+SYN and UDP incidents can alter arrival rates, protocol mix, flag counts and
+packet-size statistics. This prototype combines these observations with source
+diversity in fixed aggregate windows. A Random Forest provides the exercised
+deployment path; a scaled MLP and a simple aggregate-rate rule provide explicit
+comparisons. This design is evaluated only on the recorded scope below.
+Library documentation explains scaling and estimator interfaces, but supplies
+no evidence about this project's accuracy or mitigation benefit.
+
+CIC-DDoS2019 is a candidate external reference dataset with raw captures and
+flow features. Its flow records are not interchangeable with this project's
+one-second aggregate feature vectors. The accepted results here use the team's
+controlled-lab sessions. Public-data acceptance remains a separate open item.
+
 ```mermaid
 flowchart LR
   P[Saved PCAP or Linux lab capture] --> F[Shared frame selection and normalization]
@@ -60,6 +75,8 @@ flowchart LR
   S --> Q
   Q --> N[Scoped nftables lifecycle: live automatic acceptance pending]
 ```
+
+![Architecture illustration Processing stages and the pending enforcement acceptance boundary](figures/aadi-architecture.png)
 
 `pcap.py` reads saved captures, while `capture.py` supplies Linux AF_PACKET
 frames. Parsing, normalization, aggregation and feature arithmetic are shared
@@ -85,8 +102,6 @@ failure. Historical block records are not proof that a firewall rule remains
 active. Its current monitor-only API does not yet consume automatic enforcement
 state; that integration remains a separate handoff.
 
-## 3. Lab and reproducibility
-
 ### Dashboard presentation and user workflow
 
 Aadi's frontend separates data loading, response validation, status summaries,
@@ -111,6 +126,13 @@ The current setup/user guide is [setup-user-guide.md](setup-user-guide.md).
 The exact backend support required for W4 is documented in
 [aadi-backend-support.md](aadi-backend-support.md). Pending lifecycle/control
 integration remains a limitation rather than a completed feature.
+
+W4 follow-up [PR #68](https://github.com/aydsman/ML-DDoS-Detector/pull/68)
+implements an opt-in lifecycle/control bridge and a labelled simulation. It is
+not merged or accepted live-runtime evidence at this report checkpoint. Its
+simulation is excluded from the measured results in Section 5.
+
+## 3. Lab and reproducibility
 
 The lab uses protected server `10.10.10.10`, legitimate client `10.10.10.20`
 and controlled simulator `10.10.10.30` on the VirtualBox internal network.
@@ -160,6 +182,23 @@ results must not be described as CIC-trained or as a completed public benchmark.
 
 ## 5. Results supported by the current evidence
 
+### Evaluation method and interpretation
+
+The classifier comparison uses session-separated S1 training and S2 validation
+with reviewed eligible-window exclusions. Confusion matrices count aggregate
+windows, not people, packets or source IPs. Precision is TP/(TP+FP), recall is
+TP/(TP+FN), and F1 is 2TP/(2TP+FP+FN). The benign false-positive rate uses
+FP/(TN+FP). These denominators explain the validation table and must remain
+separate from client-request success fractions.
+
+The service measurements below are three archived benign monitor-only runs.
+Latency percentiles use successful completed HTTP attempts; achieved request
+rate uses actual attempts over elapsed run time. Lag-skipped scheduled work is
+not silently counted as a successful response. The runs differ in achieved
+load, so they do not establish a matched defense comparison. A final four-mode
+experiment would hold actual workload, reset conditions and instrumentation
+comparable across no defense, monitor-only, rules and ML mitigation.
+
 ### 5.1 S2 validation
 
 | Method | TN | FP | FN | TP | Validation F1 |
@@ -198,6 +237,13 @@ lag skips were recorded. Across them, 173 windows were scored without alerts.
 The 418/418 fraction describes completed attempts, not all intended scheduled
 work. These runs establish bounded benign integration; they are not a matched
 attack/mitigation comparison. Source: [Ali's evaluation](contributions/ali-evaluation.md).
+
+![Figure 3 Archived benign monitor only service response percentiles and achieved request rates](figures/ali-week5-benign-service.png)
+
+Figure 3 is Ali's existing results figure, checked against
+`reviews/ali-week5-benign-results.json` during assembly. It shows the requested
+5 requests/s separately from achieved load and reports successful-response
+latency in milliseconds. It contains no attack or automatic-mitigation trial.
 
 ### 5.4 New policy-session review
 
@@ -278,6 +324,24 @@ evaluation. Report disappointing or unavailable outcomes explicitly. Do not
 choose a new classifier or thresholds after viewing held-out results.
 
 ## References, attribution and final editing
+
+### Contribution attribution
+
+Ayden supplies architecture and ML methodology; Vince supplies infrastructure
+and shared packet processing; Mujtaba supplies workloads and the firewall
+lifecycle; Ali supplies experimental method and evidence review; Aadi supplies
+the dashboard and assembled narrative, figures and presentation outline.
+The [W5 source map](w5-assembly-checklist.md) identifies the collected documents
+and remaining owner reviews. Each component author must confirm attribution.
+
+### Appendix and reproducibility index
+
+- [Setup and user guide](setup-user-guide.md): operating modes and troubleshooting.
+- [Feature contract](feature-contract.md): exact ordered vector and units.
+- [Measurement formats](measurement-formats.md): run identities and metric definitions.
+- [Demo runbook](w6-demo-runbook.md): synthetic A1 versus gated live A2/B.
+- [Final handoff checklist](final-handoff-checklist.md): release and submission gates.
+- [Aadi's contribution](contributions/aadi-dashboard-report.md): frontend semantics and editorial scope.
 
 The review package uses numbered references for navigation pending confirmation
 of the course's required citation style. Project measurements below are linked

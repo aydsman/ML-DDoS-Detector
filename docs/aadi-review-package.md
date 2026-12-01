@@ -4,6 +4,8 @@ December 1, 2026. Prepared with Codex from PR #66's current evidence-limited dra
 
 ## Deliverables
 
+W5 assembly follow-up: see the [member-source map and acceptance checklist](w5-assembly-checklist.md). The report now embeds Ali's measured benign service figure, adds evaluation definitions/background, and includes Aadi's contribution and an appendix index. W4 PR #68 remains an unaccepted follow-up, not measured enforcement evidence.
+
 - [Assembled report](project-report-draft.md): added dashboard narrative, architecture figure, labelled mock screenshots and numbered reference list. Original evidence qualifications and pending results remain.
 - [Setup and user guide](setup-user-guide.md): mock, synthetic replay, recorded audit and live monitor prerequisites, operations and troubleshooting.
 - [Exact W4 backend support request](aadi-backend-support.md): lifecycle identity/verification, freshness, capabilities, bounded history and proposed authenticated control semantics. This is a proposal for backend agreement.
