@@ -37,8 +37,7 @@ def build(source, name):
             while i<len(lines) and not lines[i].startswith('```'):
                 code.append(lines[i]); i+=1
             if line == '```mermaid':
-                doc.add_picture(str(ROOT/'docs/figures/aadi-architecture.png'),width=Inches(6.6))
-                doc.add_paragraph('Architecture diagram. Solid processing stages are implemented; automatic source policy and live enforcement acceptance remain pending.',style='Caption')
+                pass  # The following Markdown image supplies the Word diagram.
             else:
                 p=doc.add_paragraph('\n'.join(code)); p.style='No Spacing'
                 for r in p.runs:r.font.name='Consolas';r.font.size=Pt(8)
@@ -63,7 +62,10 @@ def build(source, name):
             table=doc.add_table(rows=0,cols=len(rows[0]));table.style='Light Shading Accent 1'
             for row in rows:
                 cells=table.add_row().cells
+                trpr=cells[0]._tc.getparent().get_or_add_trPr()
+                trpr.append(OxmlElement('w:cantSplit'))
                 for j,value in enumerate(row):cells[j].text=value
+            table.rows[0]._tr.get_or_add_trPr().append(OxmlElement('w:tblHeader'))
             continue
         if line.startswith('#'):
             level=len(line)-len(line.lstrip('#')); title=plain(line.lstrip('#').strip())
@@ -71,8 +73,10 @@ def build(source, name):
             doc.add_paragraph(title,style='Title' if level==1 else f'Heading {min(level-1,3)}')
             i+=1;continue
         if line.startswith('- '):doc.add_paragraph(plain(line[2:]),style='List Bullet');i+=1;continue
+        if re.match(r'^\d+\. ',line):
+            doc.add_paragraph(plain(line));i+=1;continue
         para=[line];i+=1
-        while i<len(lines) and lines[i].strip() and not lines[i].startswith(('#','|','```','![','- ')):
+        while i<len(lines) and lines[i].strip() and not lines[i].startswith(('#','|','```','![','- ')) and not re.match(r'^\d+\. ',lines[i]):
             para.append(lines[i].strip());i+=1
         doc.add_paragraph(plain(' '.join(para)))
     path=OUT/name;doc.save(path);print(path)

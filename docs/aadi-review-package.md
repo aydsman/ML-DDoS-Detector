@@ -12,7 +12,7 @@ W5 assembly follow-up: see the [member-source map and acceptance checklist](w5-a
 - [Ten-slide technical review deck](page://page_61ab4f5f24788191b7b15d7c70b8d5c7): saved in Aadi's Spaces presentation. This is an owner viewer reference, not a claim that collaborator sharing has been granted. Slide content is reproduced below for review in GitHub.
 - Local generated Word drafts are under gitignored `output/documents/`, built with `tools/build_aadi_review.py`. The group-sharing Word document stays off GitHub.
 
-Word export status: generation succeeded, but the required `render_docx.py` verification failed because LibreOffice is not installed. An official package download made no progress and was stopped. These Word files are unverified local drafts and are not a submission-ready deliverable. The repository report and guide above are available for technical review now. The ten saved slide renders were visually inspected; an empty starter slide was removed.
+Word export status, W6: LibreOffice installation completed. Both Word drafts were rebuilt and rendered with `render_docx.py`; all nine report pages and both guide pages were visually inspected. The duplicate architecture export was removed, numbered references remain separate, and table rows cannot split across pages with repeated table headers. The historical full-height dashboard screenshot illustrates layout; the original repository image is available for detailed inspection. Conventional formatting remains provisional until the actual rubric is supplied. The ten saved slide renders were visually inspected; slide 7 was refreshed for PR #68 and inspected again. See the [W6 review checklist](w6-aadi-review-checklist.md).
 
 Regression checkpoint on this documentation branch: 597 Python tests passed, 4 skipped; all 39 frontend checks passed. This is a pre-review checkpoint, not a final-build sign-off. Report numbers were checked for consistent transcription against the contributor records, not remeasured from raw experiments. Final independent numerical approval remains Ali's task.
 
@@ -24,7 +24,7 @@ Regression checkpoint on this documentation branch: 597 Python tests passed, 4 s
 4. S2 validation: RF/MLP TN 300, TP 250 and no errors; rate TN 296, FP 4, TP 250. S3 is not reported.
 5. Different timing boundaries: RF/MLP laptop medians 21.807/1.162 ms; archived benign 418/418 attempted HTTP responses, 173 scored windows with no alerts. No mitigation-benefit claim.
 6. Bounded policy evidence: 1,863 reproduced scores, 47 matching inventory files, 61 benign live windows with no alerts. Raw recount and attack-load runtime remain pending.
-7. W4 support: current-run verified outcomes and agreed control API required. No historical record is displayed as current protection.
+7. W4 support: PR #68 supplies an opt-in bridge and labelled simulation; runtime wiring and independent Linux acceptance remain pending. No historical record is displayed as current protection.
 8. Portable A1 demonstration: synthetic model/replay, historical API data. A2/B require lab acceptance.
 9. Final gates: actual rubric, S3/release freeze, independent Linux/experiment acceptance, numerical audit, rehearsal and recording.
 10. Sources and technical review: project evidence, library/dataset context, owner approvals.
@@ -32,7 +32,7 @@ Regression checkpoint on this documentation branch: 597 Python tests passed, 4 s
 ## Decisions requested from Ayden
 
 1. Review the assembled narrative and explicit evidence limits against PR #66. Ali verifies numerical claims, Vince verifies source/runtime limits, and Mujtaba verifies lifecycle wording.
-2. Confirm or revise the proposed control API and examples. Until supplied and independently tested, W4 remains incomplete and the UI remains read-only.
+2. Review PR #68's opt-in control bridge and examples, agree runtime wiring and complete independent Linux acceptance. Development remains monitor-only; simulated controls do not establish live protection.
 3. Provide the actual course rubric, citation style, page limit, talk duration and submission file requirements. Conventional technical-report formatting is provisional.
 4. Choose the accepted final scope and revision. No S3 data was opened, model fitted, policy defaults changed, or firewall/traffic operation performed by this assembly.
 5. Obtain final-build regression and report-number audit, owner sign-offs, rehearsal and a real backup recording. Current passing tests do not certify those outcomes.
