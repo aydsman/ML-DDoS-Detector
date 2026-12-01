@@ -82,13 +82,33 @@ matching Python major.minor and exact ML dependency versions`. Install the
 package's pins together with the project requirements, using the handoff's
 `model-requirements.txt` (adjust the path to where you extracted it):
 
-```sh
-python -m pip install -r requirements.txt -r PATH_TO_HANDOFF/model-requirements.txt
-python -m pip check
+Run from the repository root using the same virtual-environment interpreter
+that will run the monitor. Activation is not required.
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt -r PATH_TO_HANDOFF/model-requirements.txt
+.\.venv\Scripts\python.exe -m pip check
 ```
 
-On the uv-managed lab VMs, use `uv pip install --python .venv/bin/python` with
-the same two files, as in [the lab setup](lab-setup.md#detector-runtime-on-the-server).
+Linux with a pip-enabled virtual environment:
+
+```sh
+./.venv/bin/python -m pip install -r requirements.txt -r PATH_TO_HANDOFF/model-requirements.txt
+./.venv/bin/python -m pip check
+```
+
+For a uv-managed environment without pip:
+
+```sh
+uv pip install --python .venv/bin/python -r requirements.txt -r PATH_TO_HANDOFF/model-requirements.txt
+uv pip check --python .venv/bin/python
+```
+
+Replace `PATH_TO_HANDOFF` with the extracted trusted handoff directory, quoting
+the full requirements-file path if it contains spaces. See also
+[the lab setup](lab-setup.md#detector-runtime-on-the-server).
 The package was fitted on controlled-lab S1 and checked on S2; S3 remains
 held out. It is not a CIC-trained model. The bounded trained-model Linux acceptance is recorded below.
 
