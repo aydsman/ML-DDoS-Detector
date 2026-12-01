@@ -87,6 +87,31 @@ state; that integration remains a separate handoff.
 
 ## 3. Lab and reproducibility
 
+### Dashboard presentation and user workflow
+
+Aadi's frontend separates data loading, response validation, status summaries,
+navigation and graph inspection. The same four read-only API responses drive
+all views. Refresh cycles do not overlap; failed or malformed candidates retain
+the previous successful snapshot with a stale warning. Source changes clear
+earlier records, preventing mock values from appearing under API provenance.
+The backend headers distinguish synthetic, replay, recorded and live input.
+The response assembly timestamp alone is not used as capture freshness.
+
+Figure 1 shows the accepted mock dashboard layout. Its example rates and scores
+are invented UI fixtures, not the results in Section 5. Figure 2 illustrates
+the historical confirmed-block table; it does not show a currently enforced rule.
+The available images predate this final report assembly and do not certify the
+final release build or the missing W4 control integration.
+
+![Figure 1 Mock dashboard layout from the Week 1 UI review](screenshots/dashboard-desktop.png)
+
+![Figure 2 Mock confirmed block record from the Week 2 UI review](screenshots/week2-blocks.png)
+
+The current setup/user guide is [setup-user-guide.md](setup-user-guide.md).
+The exact backend support required for W4 is documented in
+[aadi-backend-support.md](aadi-backend-support.md). Pending lifecycle/control
+integration remains a limitation rather than a completed feature.
+
 The lab uses protected server `10.10.10.10`, legitimate client `10.10.10.20`
 and controlled simulator `10.10.10.30` on the VirtualBox internal network.
 `enp0s8` is the lab interface. `enp0s3` is management/NAT and is excluded from
@@ -253,6 +278,31 @@ evaluation. Report disappointing or unavailable outcomes explicitly. Do not
 choose a new classifier or thresholds after viewing held-out results.
 
 ## References, attribution and final editing
+
+The review package uses numbered references for navigation pending confirmation
+of the course's required citation style. Project measurements below are linked
+to their original records and are not independently remeasured by this edit.
+
+1. ML-DDoS-Detector team, feature and API contracts, project repository, 2026:
+   [feature contract](feature-contract.md), [API contract](api-contract.md).
+2. Ayden, controlled-lab model comparison, 2026: [model comparison](model-comparison.md).
+3. Ali, evaluation contribution and archived benign results, 2026:
+   [evaluation](contributions/ali-evaluation.md), [data](reviews/ali-week5-benign-results.json).
+4. Ayden, bounded policy evidence review and December 1 follow-up, 2026:
+   [review](policy-evidence-owner-review.md). These records support only the stated bounds.
+5. Scikit-learn developers, StandardScaler documentation, accessed December 1, 2026:
+   https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html .
+   Background on feature scaling; no project timing or accuracy is inferred from library documentation.
+6. I. Sharafaldin, A. H. Lashkari, S. Hakak and A. A. Ghorbani,
+   Developing Realistic Distributed Denial of Service DDoS Attack Dataset and Taxonomy,
+   IEEE ICCST, 2019; official dataset page:
+   https://www.unb.ca/cic/datasets/ddos-2019.html . Background and candidate-data context only;
+   this project's accepted baseline is controlled-lab data, not a completed CIC benchmark.
+
+Editorial status December 1: Aadi's AI-assisted assembly adds the dashboard
+narrative, labelled figures, references, setup/user guide and presentation draft.
+Actual course-format acceptance, contributor approvals and final sign-off remain
+pending. Experimental status in this draft is deliberately unchanged.
 
 Primary project evidence: [design](design.md), [feature contract](feature-contract.md),
 [API contract](api-contract.md), [baseline](week2-pilot-baseline.md),

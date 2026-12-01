@@ -1,0 +1,36 @@
+# Aadi technical review package
+
+December 1, 2026. Prepared with Codex from PR #66's current evidence-limited draft. This is a review handoff, not final approval, course-format acceptance or a submission receipt.
+
+## Deliverables
+
+- [Assembled report](project-report-draft.md): added dashboard narrative, architecture figure, labelled mock screenshots and numbered reference list. Original evidence qualifications and pending results remain.
+- [Setup and user guide](setup-user-guide.md): mock, synthetic replay, recorded audit and live monitor prerequisites, operations and troubleshooting.
+- [Exact W4 backend support request](aadi-backend-support.md): lifecycle identity/verification, freshness, capabilities, bounded history and proposed authenticated control semantics. This is a proposal for backend agreement.
+- [Ten-slide technical review deck](page://page_61ab4f5f24788191b7b15d7c70b8d5c7): saved in Aadi's Spaces presentation. This is an owner viewer reference, not a claim that collaborator sharing has been granted. Slide content is reproduced below for review in GitHub.
+- Local generated Word drafts are under gitignored `output/documents/`, built with `tools/build_aadi_review.py`. The group-sharing Word document stays off GitHub.
+
+Word export status: generation succeeded, but the required `render_docx.py` verification failed because LibreOffice is not installed. An official package download made no progress and was stopped. These Word files are unverified local drafts and are not a submission-ready deliverable. The repository report and guide above are available for technical review now. The ten saved slide renders were visually inspected; an empty starter slide was removed.
+
+Regression checkpoint on this documentation branch: 597 Python tests passed, 4 skipped; all 39 frontend checks passed. This is a pre-review checkpoint, not a final-build sign-off. Report numbers were checked for consistent transcription against the contributor records, not remeasured from raw experiments. Final independent numerical approval remains Ali's task.
+
+## Presentation sequence
+
+1. ML DDoS Detector: scope, team and review status.
+2. Detection versus enforcement: aggregate model score and separate attribution.
+3. Shared pipeline: PCAP/Linux capture, one-second windows, audit/API/dashboard.
+4. S2 validation: RF/MLP TN 300, TP 250 and no errors; rate TN 296, FP 4, TP 250. S3 is not reported.
+5. Different timing boundaries: RF/MLP laptop medians 21.807/1.162 ms; archived benign 418/418 attempted HTTP responses, 173 scored windows with no alerts. No mitigation-benefit claim.
+6. Bounded policy evidence: 1,863 reproduced scores, 47 matching inventory files, 61 benign live windows with no alerts. Raw recount and attack-load runtime remain pending.
+7. W4 support: current-run verified outcomes and agreed control API required. No historical record is displayed as current protection.
+8. Portable A1 demonstration: synthetic model/replay, historical API data. A2/B require lab acceptance.
+9. Final gates: actual rubric, S3/release freeze, independent Linux/experiment acceptance, numerical audit, rehearsal and recording.
+10. Sources and technical review: project evidence, library/dataset context, owner approvals.
+
+## Decisions requested from Ayden
+
+1. Review the assembled narrative and explicit evidence limits against PR #66. Ali verifies numerical claims, Vince verifies source/runtime limits, and Mujtaba verifies lifecycle wording.
+2. Confirm or revise the proposed control API and examples. Until supplied and independently tested, W4 remains incomplete and the UI remains read-only.
+3. Provide the actual course rubric, citation style, page limit, talk duration and submission file requirements. Conventional technical-report formatting is provisional.
+4. Choose the accepted final scope and revision. No S3 data was opened, model fitted, policy defaults changed, or firewall/traffic operation performed by this assembly.
+5. Obtain final-build regression and report-number audit, owner sign-offs, rehearsal and a real backup recording. Current passing tests do not certify those outcomes.
