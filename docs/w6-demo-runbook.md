@@ -17,38 +17,51 @@ only presented if its own prerequisite line is satisfied.
 
 | Segment | What it shows | Prerequisite | Repeatable without the lab |
 | --- | --- | --- | --- |
-| A1 | Reference traffic is parsed, windowed and scored; the policy path produces no candidates under unset thresholds | Python 3.12 environment only | Yes: fixed pcap replay |
+| A1 | Reference traffic is parsed, windowed, scored and shown as recorded data in the dashboard | Python 3.12 environment only | Yes: fixed pcap replay |
 | A2 | The same pipeline on live lab traffic, monitor-only | Isolated lab, `enp0s8`, trusted model | No |
 | B | Requested block, verified install, expiry without new packets, unblock and reset | Approved settings (#49/#50), lab root | No |
 
-A1 is the fallback. If the lab is unavailable on the day, run A1 and present the
-retained B evidence, and say plainly that it is a replay.
+A1 is the fallback. If the lab is unavailable on the day, run A1. Present B evidence only if the team has actually accepted and retained it; otherwise state that enforcement acceptance is incomplete. Label A1 as a synthetic replay.
 
 ## A1: deterministic replay
 
-Create the output parent first; the monitor log is created exclusively and an
-existing file is refused. Use a new log name each run.
+A1 uses only modules already on `development`. It does not require draft #47
+and does not exercise the automatic policy or firewall. Run from the repository
+root using its Python 3.12 environment. The commands below create a new synthetic
+model; they never load or score the original held-out S3 data.
+
+Windows PowerShell (use a fresh output directory if one already exists):
 
 ```powershell
-# Detection: parse the fixture, score each window, write the audit log.
+New-Item -ItemType Directory -Force results/w6-demo | Out-Null
+.\.venv\Scripts\python.exe -m tools.create_training_demo results/w6-demo/source
+.\.venv\Scripts\python.exe -m ddos_detector.training train `
+  --records results/w6-demo/source/records.json `
+  --manifest results/w6-demo/source/manifest.json `
+  --output results/w6-demo/model --allow-synthetic
 .\.venv\Scripts\python.exe -m ddos_detector.monitor `
   --replay tests/fixtures/week2/synthetic-mixed-boundaries.pcap `
-  --victim 10.10.10.10 --model results/w4-smoke/model `
+  --victim 10.10.10.10 --model results/w6-demo/model `
   --log results/w6-demo/monitor-replay.jsonl
-
-# Same windows through the policy runner in monitor-only mode.
-.\.venv\Scripts\python.exe -m ddos_detector.mitigate `
-  --replay tests/fixtures/week2/synthetic-mixed-boundaries.pcap `
-  --model results/w4-smoke/model --config docs/policy-defaults.json `
-  --log results/w6-demo/mitigate-replay.jsonl
+.\.venv\Scripts\python.exe -m ddos_detector.api `
+  --audit-log results/w6-demo/monitor-replay.jsonl --port 8002
 ```
 
-Both are read-only over the fixture: no socket, no interface, no firewall
-transport and no journal are created in monitor-only mode. The model is
-`data_kind: synthetic`, so its scores check the wiring and are not evidence of
-detection accuracy. The committed thresholds in `docs/policy-defaults.json` are
-null, so no source can qualify and no block is requested. State that on screen
-rather than presenting an empty block list as a successful mitigation.
+For Linux, create the parent with `mkdir -p results/w6-demo`, use
+`./.venv/bin/python` for the same modules/arguments and replace PowerShell's
+backtick continuations with shell backslashes. No capture privileges are needed.
+The source/model directories and monitor log are created exclusively; do not
+silently overwrite an earlier rehearsal.
+
+Open `http://127.0.0.1:8002/frontend/?source=api` on that computer. Keep the API
+process running while viewing it; stop it with Ctrl+C. The log is a completed
+replay, so the dashboard must identify it as recorded/historical, not live.
+
+The model is `data_kind: synthetic`: its scores check the wiring and are not
+project detection-accuracy results. No interface, firewall transport or journal
+is used. Empty blocks mean this is monitor-only; they do not prove protection.
+An optional policy replay requires the separately reviewed #47 branch and its
+own configuration/evidence. It is deliberately outside this portable fallback.
 
 ## A2: live lab traffic (monitor-only)
 
@@ -56,25 +69,41 @@ Run from the repository root on `ddos-server`, on the internal interface, after
 confirming the address with `ip -br a` with Vince present.
 
 ```sh
-sudo PYTHONPATH=. .venv/bin/python -m ddos_detector.monitor \
-  --interface enp0s8 --victim 10.10.10.10 --window 1 \
-  --model results/<trusted-model> --duration 60 \
+mkdir -p results/w6-demo
+sudo PYTHONPATH=. .venv/bin/python -m ddos_detector.api \
+  --interface enp0s8 --victim 10.10.10.10 \
+  --model results/week2-model --duration 60 --port 8002 \
   --log results/w6-demo/live-$(date -u +%Y%m%d-%H%M%S).jsonl
 ```
 
-Also copy `deploy/monitor.env.example` to `deploy/monitor.env` and use
+First extract the trusted handoff into `results/week2-model` and install its
+`model-requirements.txt` using the same venv interpreter, following
+[the monitor setup](monitor.md#trained-model-transfer). A generic fresh install
+may resolve incompatible ML versions. Keep the API process alive and open
+`http://127.0.0.1:8002/frontend/?source=api` on the server (or through the existing
+team SSH tunnel). Before the first finalized window, health currently reports
+capture `error`/freshness `unavailable`; explain this known startup limitation.
+If it persists after incoming traffic, investigate rather than calling it ready.
+
+Optionally copy `deploy/monitor.env.example` to `deploy/monitor.env` and use
 `scripts/monitor-start.sh` / `scripts/monitor-stop.sh` if the segment should
 show the supported start/stop path instead of a foreground run. Those scripts
-are the subject of open draft PR #41 and still need an independent Linux
-re-test, so do not present them as verified.
+exist only on draft #41's `feature/w4-monitor-scripts` branch and still need an
+independent Linux re-test at its current revision. They are not a prerequisite
+for the foreground API command above; do not imply they are on `development`
+or have final acceptance.
 
 ## Workload settings
 
 | Segment | Traffic | Settings | Reason |
 | --- | --- | --- | --- |
-| A2 | Legitimate HTTP | `--rate 2 --duration 10 --concurrency 4` | Inside the reviewed 1-2 req/s starting range |
+| A2 | Legitimate HTTP | `--target http://10.10.10.10/ --rate 2 --duration 10 --concurrency 4` | Inside the reviewed 1-2 req/s starting range |
 | A2 / B | SYN attack | 160 packets/s, 60 s, port 80 | Matches the [#49](https://github.com/aydsman/ML-DDoS-Detector/issues/49) workload plan |
 | A2 / B | UDP attack | 160 packets/s, 60 s, port 9999 | Same plan, second protocol |
+
+On the client VM redirect the HTTP client's stdout to a new file; do not print
+its large final JSON report to the VirtualBox console. Retain its run directory
+and actual completed/failed/skipped request counts.
 
 Both attack settings are within the module limits (1-1000 packets/s, positive
 duration up to 60 s, at most 10,000 scheduled packets). At 160 packets/s for
@@ -98,28 +127,25 @@ recording no longer matches the presented scenario.
 | Input | SHA-256 |
 | --- | --- |
 | `tests/fixtures/week2/synthetic-mixed-boundaries.pcap` | `24fe5e4c1189fa69a0c89e4130673700a12f2345194d87878edd55ec80da366a` |
-| `results/w4-smoke/model/model.joblib` | `a607cec2673ff0dfb87a7f888733bf5ffd06840c96851e8c2ac96b7f0eb471f6` |
-| `docs/policy-defaults.json` | `75c410074c0fb7b62044a1bb42ae98c33f4e47c40a1a07e1d6b65c556585a973` |
+| `results/w6-demo/model/model.joblib` | `a607cec2673ff0dfb87a7f888733bf5ffd06840c96851e8c2ac96b7f0eb471f6` |
+
+The synthetic model pin assumes the documented Python/ML versions; record the
+actual regenerated model hash if its serialization differs and investigate the
+environment. A1 uses no policy configuration, so no policy checksum is asserted.
+Any later B configuration must identify its reviewed branch and exact bytes;
+never compare a Windows CRLF checkout hash to an LF Git blob.
 
 `results/` is gitignored, so the smoke model and every log stay local. Copy them
 into the demonstration folder manually and keep them off GitHub.
 
 ## Verified offline, November 30, 2026
 
-On `docs/mujtaba-w6-demo-runbook` off `development` (`e09be86`), Windows 11,
-Python 3.12.10:
-
-| Check | Command | Result |
-| --- | --- | --- |
-| Full suite | `pytest -q` | 621 passed, 4 skipped (optional lab/host-dependent) |
-| Lifecycle focus | `pytest tests/test_enforcement.py tests/test_mitigate.py tests/test_firewall.py tests/test_firewall_cli.py tests/test_firewall_recovery.py tests/test_scenarios.py tests/test_http_client_accounting.py -q` | 149 passed |
-| A1 detection replay | `ddos_detector.monitor --replay ...` | exit 0, 3 windows scored, `predicted_attack: 0`, terminal `status: completed` |
-| A1 policy replay | `ddos_detector.mitigate --replay ... --config docs/policy-defaults.json` | exit 0, `mode: monitor_only`, no transport or journal created |
-| Attack previews | `ddos_detector.scenarios --protocol syn/udp --rate 160 --duration 60` | `mode: plan_only`, `packet_budget: 9600` each, no socket opened |
-
-These cover parsing, windowing, scoring, policy eligibility, expiry, removal and
-reset **logic**. They do not cover live capture, real packet delivery, kernel
-rules or repeated lab trials.
+The earlier 621-pass/149-pass table and policy-replay result could not be
+attributed to this branch: `ddos_detector.mitigate` and its enforcement tests
+are only on draft #47. Those counts are withdrawn as evidence for this runbook.
+The owner correction limits A1 to the monitor/API path that exists on
+`development`; fresh checks are recorded in the PR review at their tested commit.
+No independent Linux or firewall acceptance is inferred from Windows checks.
 
 ## Still required before the demonstration
 
@@ -156,8 +182,8 @@ rules or repeated lab trials.
 
 - Record the terminal window and the dashboard, not a slide, so the log path,
   the model hash and the exit code are visible.
-- Capture A1 and one successful A2/B pass. If only the lab pass exists, the
-  backup is not usable without the lab.
+- Capture A1 and one successful A2/B pass. A1 can be recorded immediately. Mark A2/B pending until actual accepted lab
+  evidence and a recording exist; do not describe an absent backup as ready.
 - Keep the recording, the JSONL logs, the exported run directories and the
   ruleset before/after files in one folder under `results/w6-demo/`. That folder
   stays out of Git.
@@ -169,7 +195,7 @@ rules or repeated lab trials.
 
 The demonstration shows that the components run and that the lifecycle behaves
 as implemented. It does not show detection accuracy, a validated source-policy
-threshold, or that any mitigation improves availability. Benign and attack rates
-overlap in the current evidence, so segment B stays monitor-only until Ayden
-approves settings. Do not present the aggregate alert as a per-source verdict or
+threshold, or that any mitigation improves availability. The new policy recordings require independent acceptance and cannot establish
+broad benign/attack separation by themselves. Segment B stays monitor-only
+until Ayden approves supported settings and the Linux acceptance is recorded. Do not present the aggregate alert as a per-source verdict or
 an empty block list as successful protection.
