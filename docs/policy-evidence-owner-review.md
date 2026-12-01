@@ -73,18 +73,61 @@ window-end eligibility delays exclude real model processing, queueing,
 request/install latency and clock uncertainty. They are not live detection or
 block-delay measurements.
 
+## Source handoff follow-up, December 1
+
+The [source archive supplied on #49](https://github.com/aydsman/ML-DDoS-Detector/issues/49#issuecomment-7300887286)
+was checked against SHA-256
+`afde7fe87fb8bde12a80f6974dfa0529fe2e9d3902e1384ed4770d09f529c185`.
+The [separate machine-readable source review](reviews/owner-policy-source-review-2026-12-01.json)
+updates the November 30 export-only scope; it does not rewrite that historical record.
+
+- Across the two archives, 47 of the original 50 inventory entries were present
+  and their hashes matched. Both raw PCAPs and B's large stdout duplicate were
+  absent. Hashes of absent files are reported identities, not verified bytes.
+- All 12 attack CSVs reconcile with their run summaries and export identities:
+  A has 57,589 sent rows and 11 skipped schedule slots; B has 57,590 and 10.
+  Indices retain the skipped slots. Both client CSVs independently contain
+  18,600 successful 2xx responses and no recorded skips. This is narrow workload
+  verification, not evidence of service improvement under mitigation.
+- Both schedules and the source clock files match the export. A's endpoint
+  drift is +28.469/+16.387/+35.223 ms for server/client/attacker; B's is
+  -0.074/+0.560/+0.087 ms. A's server after-clock sample is 4,004.151 s
+  (66.74 minutes) after the last captured packet; B's is 115.597 s after.
+  All four NTP snapshots report chrony inactive and `NTP=no` on all three VMs.
+  These are endpoint observations, not continuous clock monitoring.
+- The incident narrative and journal were inspected. The journal also reports
+  corruption/replacement and a kernel-message buffer overrun, so it cannot
+  independently rule out missing events or clock excursions. The supplied
+  narrative places the console lockup after capture; that ordering is not
+  newly established by independent event instrumentation.
+- All ten reconciliation rows match supplied export source/protocol counts and
+  the provided sender CSV counts in the same uncorrected epoch second. The
+  supplied tshark script was read, not executed; its outer-header destination
+  check avoids counting quoted inner ICMP headers. Without the raw PCAPs,
+  the tshark column remains Vince's reported packet recount. HTTP requests
+  are not TCP packets, and same-second matching is not offset-corrected matching.
+- The separate live benign audit log independently contains 61 scored windows,
+  zero attack predictions and terminal `completed`. Processing delay is
+  min/median/max 1.008/1.009/1.228 s; scoring time is 2.4/2.6/5.6 ms.
+  The former includes the one-second window-close grace and is not inference
+  latency. Kernel drops and backlog remain null, not zero. There is no
+  attack-load live runtime log in this handoff.
+
 ## Decision and exact remaining handoff
 
 Keep committed settings null, scope verification false and startup monitor-only.
 The exports support further bounded analysis, but do not complete #49/#50:
 
-1. Vince supplies inspectable provenance matching the posted hashes: schedule,
-   before/after clock files, NTP state, sender/client run summaries and bounded
-   traceable CSV/packet samples, plus the session A incident journal. Raw files
-   stay private; preserve the two verified copies.
-2. Explain the approximately 65-minute delay before A's after-clock check and
-   retain evidence relevant to any clock step or excursion. Endpoint agreement
-   alone cannot establish intra-session clock behavior.
+1. The supplied schedules, workload CSVs, clock/NTP files and incident files
+   have now been checked as above. For an independent packet recount, Vince
+   still needs to provide the two existing raw PCAPs privately (or a separately
+   agreed traceable packet subset); preserve the verified source archive and
+   raw-data backups outside Git. B's omitted stdout duplicates the client
+   summary/CSV and is not required to reconcile those supplied records.
+2. Retain A's delayed after-clock check and incomplete incident journal as
+   limitations. Do not change endpoint agreement into proof that no clock step
+   or excursion occurred; request a new session if independent review finds
+   this assumption unacceptable for the intended claim.
 3. Supply real processing/queue/scoring age and clock evidence for the unchanged
    model in the relevant workload. Offline export timing and a benign-only
    startup check cannot justify the policy's maximum window age.

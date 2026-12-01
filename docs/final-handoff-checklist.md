@@ -1,7 +1,7 @@
 # Final handoff checklist
 
 Ayden coordinates; each item retains its actual owner. Prepared November 30,
-2026. Team planning target: December 1, 5 p.m. America/Toronto. The actual
+2026; source-review follow-up December 1. Team planning target: December 1, 5 p.m. America/Toronto. The actual
 course cutoff, submission destination and required files still need confirmation.
 
 ## Available review material
@@ -12,8 +12,14 @@ course cutoff, submission destination and required files still need confirmation
   and Ayden's settings decision. Default enforcement remains disabled.
 - [Latest regression/claims audit](reviews/ali-week6-regression-and-claims.md),
   merged in #64. This is a checkpoint, not final submission sign-off.
-- Setup #62 and demo #63 have owner-authored corrections with independent
-  re-review requested. The checksum correction in #61 also awaits Ali.
+- Demo #63 is merged into development after Vince approved its exact head and
+  the owner repeated A1 (78 focused tests, reproducible synthetic model/replay,
+  frontend and four API routes HTTP 200). This is preparation, not A2/B acceptance
+  or a completed recording. Setup #62 and checksum correction #61 await Ali's
+  independent re-review of the owner-authored fixes.
+- The December 1 source handoff review verifies 47 supplied inventory entries
+  and workload/clock evidence, plus the 61-window benign runtime log. Independent
+  packet recount and attack-load runtime evidence remain outstanding.
 
 ## Required before final release
 

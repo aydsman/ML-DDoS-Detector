@@ -183,6 +183,19 @@ B has 534 benign/318 attack and 80 excluded. All eligible windows agree with
 their supplied binary labels at the fixed model threshold. Underlying packet
 ground truth was not independently reconstructed from the four-file ZIP.
 
+On December 1, the owner also checked the separate source handoff: 47 supplied
+inventory files match their recorded hashes, all 12 attack CSVs reconcile with
+run summaries, and both client CSVs contain 18,600 successful responses. The
+supplied ten packet-reconciliation rows agree with exports/sender logs; raw
+PCAP bytes were not supplied, so the independent packet recount remains pending.
+A's after-clock check is 66.74 minutes after its last packet. The incomplete
+incident journal and endpoint NTP/clock snapshots do not establish continuous
+clock stability. The separate benign-only live log has 61 scored windows and
+zero alerts, with processing delay min/median/max 1.008/1.009/1.228 s and scoring
+2.4/2.6/5.6 ms. These measures have different boundaries; no attack-load age,
+backlog or kernel-loss result is established. See the
+[source review record](reviews/owner-policy-source-review-2026-12-01.json).
+
 Two illustrative, unapproved source-policy settings each qualify all six
 recorded incidents per session under the three-consecutive-window rule; the
 unset baseline and a stricter sensitivity control qualify none. No protected
