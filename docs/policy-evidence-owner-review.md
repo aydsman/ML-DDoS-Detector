@@ -6,6 +6,8 @@ and [#50](https://github.com/aydsman/ML-DDoS-Detector/issues/50), not approval t
 enable automatic mitigation. The [machine-readable review](reviews/owner-policy-export-review-2026-11-30.json)
 retains the artifact identities, candidates, every incident outcome and limitations.
 
+Latest evidence update: the [Drive follow-up below](#drive-raw-capture-and-attack-load-follow-up-december-1) independently recounts both raw PCAPs and the new attack-load runtime. Earlier missing-file statements describe their historical handoffs.
+
 ## Inputs and independent checks
 
 Vince's four-file export ZIP matches posted SHA-256
@@ -142,3 +144,94 @@ The exports support further bounded analysis, but do not complete #49/#50:
 The new sessions remain separate from original classifier S1/S2/S3. These checks
 do not recover lost original raw captures, approve CIC data, complete four-mode
 service experiments or authorize a held-out evaluation.
+
+
+## Drive raw-capture and attack-load follow-up, December 1
+
+This follow-up supersedes the earlier missing-PCAP and missing-attack-runtime
+handoff items, while preserving the historical reviews above. Ayden supplied
+Vince's shared `lab-sessions` folder; the original downloads remain outside Git.
+The [bounded raw/runtime review](reviews/owner-drive-evidence-review-2026-12-01.json)
+records archive/file identities, counts, methods and remaining acceptance gates.
+This is an AI-assisted owner review, not independent peer approval or submission
+prose. No downloaded script was executed, no model was fitted, and original
+classifier S3 was not opened. Only the previously trusted, hash-verified forest
+and metadata were loaded.
+
+### Original sessions now independently recounted
+
+All 50 files in the November 28 inventory are supplied and match, including
+both raw PCAPs and B's duplicate client stdout. Using the shared inbound frame
+normalization, the owner recreated every feature and source/protocol/known-flag
+count in all 1,863 exported windows from the actual packet bytes, then reproduced
+every original-model score and decision. Independent outer transport-header
+checks matched all twelve run-level SYN-only/UDP sender counts, without counting
+quoted ICMP inner headers. This extends, rather than substitutes for, the
+previous CSV/identity/clock checks. Label timing still relies on the documented
+endpoint-offset/no-unobserved-excursion assumption.
+
+| New session | Raw PCAP frames | Selected inbound packets | Recreated windows/scores |
+| --- | ---: | ---: | ---: |
+| Calibration A | 171,354 | 123,632 | 931 |
+| Validation B | 171,347 | 123,635 | 932 |
+
+**Timestamp wording correction:** the export manifest's first/last packet times
+refer to selected inbound packets, not all frames in the raw capture. A's raw
+capture ends 89.348 seconds after its last selected packet. The earlier
+4,004.151-second after-clock interval is measured from the last selected packet.
+It must not be described as an interval from the last raw frame. The delayed
+clock check and incomplete incident journal remain limitations.
+
+### New monitor-only workload and runtime evidence
+
+All 35 runtime inventory entries match for `policy-runtime-2026-12-01-a`.
+The 157,520-frame PCAP contains 114,424 selected inbound packets. The owner
+recreated the packet counts, features and forest predictions for all 701 live
+scored windows; the log terminates `completed`, with no late drops, discarded
+partial windows or gaps. Its 364 attack predictions are observed model outcomes,
+not a new accuracy result or original classifier S3 evaluation.
+
+All six offered runs remain at the recorded 160 packets/s setting: the raw
+outer-header recount agrees with all 57,589 successfully sent SYN/UDP packets;
+11 skipped schedule slots are retained. The client CSV contains 14,000 successful
+2xx responses in 14,000 attempts at about 20 requests/s. These are monitor-only
+workload results, not measured mitigation benefit or a matched four-mode trial.
+
+| Measured quantity | Median | p95 | Maximum |
+| --- | ---: | ---: | ---: |
+| Window end to scoring start, including 1 s close grace | 1.007 s | 1.042 s | 1.051 s |
+| Scoring duration only | 2.5 ms | 2.8 ms | 9.0 ms |
+| Monitor CPU, percent of one core (includes startup) | 0.991% | 2.972% | 66.388% |
+| Monitor RSS, Linux reported kB | 157,140 | 157,228 | 157,228 |
+
+The CPU/RSS totals reproduce all 754 retained samples / 753 CPU intervals.
+The reported p95/p99 use the lower observed order statistic; interpolation
+would give slightly different CPU tails. The approximate window-end-to-score-end
+maximum from logged time plus rounded scoring duration is 1.0538 s. It excludes
+log flushing, policy execution and firewall work, so it is not exact control or
+block-install latency. The observations support a bounded lab age discussion,
+not a guaranteed future maximum or numerical policy approval.
+
+Monitor-socket kernel drops are zero, tcpdump separately reports zero drops,
+and the retained interface RX-drop delta is zero. These scopes are not added
+together and do not establish total-path losslessness. Backlog remains null.
+Clock endpoint drift is server +5.228 ms, client +10.479 ms and attacker +7.498 ms;
+endpoints cannot exclude an intra-run clock excursion.
+
+The provided server script invokes the monitor directly; it does not test
+`monitor-start.sh` / `monitor-stop.sh`. The run log's revision field is blank;
+`revisions.txt` records clean monitor revision `9e8bf1d` after the run. The
+resource sampler records a PID but no process start identity. Preserve these
+provenance limits; do not infer full #41 start/stop or #51 lifecycle acceptance.
+
+### Remaining acceptance after this download
+
+The prior requests to supply the existing PCAP bytes and a real attack-load
+monitor log have been satisfied at owner-recount level. Do not request those
+same missing files again. Ali still needs to independently review current #54
+clock/exporter hardening and these numerical findings. #50 still needs an
+explicit supported lab settings/age decision, including narrow-source and clock
+limits; no committed null/defaults are changed here. #51 still needs verified
+current scope/allowlist, actual policy requests and duplicate/cap behavior,
+install/expiry, failure, cleanup, recovery and protected-client/management checks.
+The #68 simulation and unaccepted owner wiring do not supply that evidence.
