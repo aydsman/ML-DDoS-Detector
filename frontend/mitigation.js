@@ -53,13 +53,15 @@ async function control(operation,block_id) {
   const token=node().querySelector('#operator-token').value;
   if(!token){document.getElementById('control-result').textContent='Enter the operator token supplied by the local enforcement owner.';return;}
   busy=true;version++;
+  const controlVersion=version;
   node().querySelectorAll('button').forEach(b=>b.disabled=true);
   try {
     const r=await fetch('/api/mitigation/control',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${token}`,'Idempotency-Key':crypto.randomUUID()},body:JSON.stringify({operation,block_id,run_id:latest.run_id}),signal:AbortSignal.timeout(4000)});
     const d=await r.json();
+    if(controlVersion!==version)return;
     if(!r.ok)throw new Error(d.message??`Control request ${r.status}`);
     outcome=d.success?'Backend confirmed the requested operation. Existing blocks retain their expiry when automatic mode is disabled.':`Operation failed: ${d.error??'unconfirmed result'}`;
     render(d.snapshot);
-  }catch(e){clearMitigation(`Control outcome unavailable: ${e.message}. Inspect owner state before any retry.`);}
+  }catch(e){if(controlVersion===version)clearMitigation(`Control outcome unavailable: ${e.message}. Inspect owner state before any retry.`);}
   finally{busy=false;}
 }

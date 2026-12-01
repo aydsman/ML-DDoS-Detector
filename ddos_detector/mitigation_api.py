@@ -68,7 +68,7 @@ class MitigationController:
                 'mode':'unknown', 'records':[], 'history_truncated':False,
                 'provenance':self.provenance}
             fresh = self._at is not None and 0 <= self.clock()-self._at <= self.stale_after
-            data['freshness'] = 'current' if fresh else 'stale' if self._at else 'unavailable'
+            data['freshness'] = 'current' if fresh else 'stale' if self._at is not None else 'unavailable'
             data['capabilities'] = {'remove':fresh, 'disable_automatic':fresh and data['mode']=='automatic'}
             return data
 

@@ -221,7 +221,7 @@ def create_app(store=None, *, mitigation=None, control_token=None):
         if request.headers.get('origin') not in (None,str(request.base_url).rstrip('/')):
             return failure(403,'origin','Cross-origin control rejected')
         expected='Bearer '+control_token
-        if not secrets.compare_digest(request.headers.get('authorization',''),expected):
+        if not secrets.compare_digest(request.headers.get('authorization','').encode('utf-8'),expected.encode('utf-8')):
             return failure(401,'unauthorized','Operator authorization required')
         try:
             body=await request.json()
