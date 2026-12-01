@@ -2,6 +2,12 @@
 
 December 1, 2026. W5 delivers a complete review draft and presentation outline with remaining corrections identified. It does not require inventing unfinished evaluation results. The November 25 planning deadline has passed; this record states the actual assembly date.
 
+Course-guideline update, December 1: the generated assembly below is internal
+reference material, not an acceptable final report. The supplied guideline
+prohibits AI-generated reports. Team-authored prose, 10-25 pages at 14 points,
+single spacing and one column, plus a PPT/eight-minute presentation, are now
+known requirements. See [the course review](aadi-review-package.md#course-guideline-received-december-1).
+
 ## Contribution and evidence map
 
 | Contributor | Collected source | Assembled report coverage |
@@ -26,7 +32,7 @@ December 1, 2026. W5 delivers a complete review draft and presentation outline w
 
 | Item | Owner / prerequisite | Treatment in draft |
 | --- | --- | --- |
-| Actual rubric, page limit and citation style | Aadi/instructor brief | Conventional review format; not course-format approved |
+| Course authorship/format and remaining upload details | Team authors; Aadi checks received guideline | Internal generated notes only; team writes the submission, checks 10-25 pages/14 points/single spacing/one column and confirms unstated details |
 | Original held-out S3 results | Team freeze/prior-attempt confirmation #65; approved operator | Withheld, never replaced by S2 or new policy sessions |
 | Source policy approval and Linux lifecycle acceptance | Ayden #50; Vince/Mujtaba #49/#51 | Candidate-window evidence only; no live effectiveness claim |
 | Matched four-mode service results | Ali with workload/runtime owners | Explicitly not measured; no improvement percentage |

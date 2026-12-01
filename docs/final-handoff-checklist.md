@@ -1,13 +1,27 @@
 # Final handoff checklist
 
 Ayden coordinates; each item retains its actual owner. Prepared November 30,
-2026; source-review follow-up December 1. Team planning target: December 1, 5 p.m. America/Toronto. The actual
-course cutoff, submission destination and required files still need confirmation.
+2026; source-review follow-up December 1. Team planning target: December 1, 5 p.m. America/Toronto. The supplied course guideline gives December 9 as the report deadline; exact
+cutoff time, submission destination and file packaging remain unconfirmed.
+December 1 is the team's planning target, not the course report deadline.
+
+## Course requirements confirmed from supplied guideline
+
+- Report: 10-25 pages, one column, single spacing, 14-point font; due December 9.
+- Programming option: source code plus introduction, design, implementation and performance documentation.
+- Presentation: PPT, one presenter, eight minutes in the Week 12 class; others ready for Q&A/demo.
+- Team: 3-5 members; every member must be registered in the Brightspace team. Membership changes require instructor permission.
+- Grading: report 9 points, presentation 5, proposal 1; up to 3 bonus points. GA/TA grades all deliverables.
+- The guideline prohibits AI-generated reports and states a confirmed violation results in a zero course grade for all members. The current AI-assisted draft is reference material, not submission prose. Team members must author their report; formatting alone is insufficient.
+
+See [received-guideline review](aadi-review-package.md#course-guideline-received-december-1).
+The PDF does not specify citation style, margins, reference-page counting,
+exact cutoff time, presentation date/time or upload/package formats.
 
 ## Available review material
 
-- [Consolidated technical report draft](project-report-draft.md), for Aadi's
-  editing and course-format review; no final evaluation is invented.
+- [Consolidated technical report draft](project-report-draft.md), as internal
+  evidence/reference notes only; team-authored submission prose is required.
 - [Bounded policy evidence review](policy-evidence-owner-review.md), for Ali/Vince
   and Ayden's settings decision. Default enforcement remains disabled.
 - [Latest regression/claims audit](reviews/ali-week6-regression-and-claims.md),
@@ -34,8 +48,12 @@ course cutoff, submission destination and required files still need confirmation
   and recovery outcomes. Windows/macOS skips do not complete this item.
 - [ ] Complete accepted enforcement-state/API/dashboard integration with Aadi,
   or explicitly limit the demonstration and claims to monitor-only operation.
-- [ ] Aadi assembles the report, figures, references, slides and setup/user
-  instructions against the actual rubric. Each contributor verifies attribution.
+- [ ] Every member confirms Brightspace team registration.
+- [ ] Team members author the report themselves from understood evidence; Aadi
+  coordinates figures/references and verifies 10-25 pages, 14-point font, single
+  spacing and one column. Each contributor verifies attribution.
+- [ ] Prepare a PPT and select one eight-minute presenter for the Week 12 class;
+  other members prepare questions/demo. Verify the actual scheduled slot.
 - [ ] Freeze one actual candidate commit after reviewed merges. Ali reruns
   regression and audits the assembled report's numbers against that exact build.
 - [ ] Vince checks a fresh install/runtime and actual Linux demo environment.
