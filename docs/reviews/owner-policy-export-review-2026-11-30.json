@@ -1,0 +1,493 @@
+{
+  "date": "2026-11-30",
+  "scope": "Independent bounded-export reconciliation, original-model score reproduction and SourcePolicy-only chronological sensitivity checks",
+  "operator": "Ayden via Codex; AI-assisted owner review",
+  "archive_sha256": "b737a7d9da53196a8a5a7987215c773da86c4dc8a6d7c328110c758ff1be25c0",
+  "analysis_sha256": "7a95134cb127ddd92db9edc8afd8214191127d2f46a7c15059ab06f2106e1289",
+  "exporter_revision": "eb90aaec30e723489b875fe791fb70290e8ce22b",
+  "reviewed_exporter_head": "c014e4f7a9ae2030e3e8064e8c5b5ddc145e19af",
+  "policy_code_revision": "89cb7f4534e35f2e5a9d4d1011297f1e4f95e899",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.4",
+    "scikit_learn": "1.9.1",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0"
+  },
+  "model_sha256": "44f2ae879b63414c8af7d7c1165e7a0d462c9545f6190f7a8a7b2f00aa9e9fe7",
+  "model_threshold": 0.5,
+  "policy_candidates": {
+    "committed_unset_baseline": {
+      "packet_thresholds": {
+        "tcp": null,
+        "udp": null,
+        "icmp": null
+      },
+      "syn_threshold": null,
+      "min_share": null,
+      "consecutive": 3,
+      "status": "unapproved offline illustration"
+    },
+    "illustrative_gap_A": {
+      "packet_thresholds": {
+        "tcp": 200,
+        "udp": 100,
+        "icmp": null
+      },
+      "syn_threshold": 100,
+      "min_share": 0.1,
+      "consecutive": 3,
+      "status": "unapproved offline illustration"
+    },
+    "illustrative_gap_B": {
+      "packet_thresholds": {
+        "tcp": 300,
+        "udp": 150,
+        "icmp": null
+      },
+      "syn_threshold": 150,
+      "min_share": 0.5,
+      "consecutive": 3,
+      "status": "unapproved offline illustration"
+    },
+    "strict_sensitivity_control": {
+      "packet_thresholds": {
+        "tcp": 400,
+        "udp": 200,
+        "icmp": null
+      },
+      "syn_threshold": 200,
+      "min_share": 0.9,
+      "consecutive": 3,
+      "status": "unapproved offline illustration"
+    }
+  },
+  "sessions": [
+    {
+      "session_id": "policy-calibration-2026-11-28-a",
+      "session_uuid": "ccf0d72a-99c1-476f-bf0e-37b9bcd80ac3",
+      "role": "calibration",
+      "manifest_sha256": "10909cfbf6b04fdf3798e85849bd7de30af56c0b510c354ddbaf8a290e56de18",
+      "windows_sha256": "67a14e7327fbd9751e4ebb0b2eaed678016be36639db6ef282ed6c169e284724",
+      "complete_windows": 931,
+      "eligible": {
+        "benign": 533,
+        "attack": 311
+      },
+      "excluded_windows": 87,
+      "packet_totals": {
+        "selected_packets": 123632,
+        "attack_packets": 86384,
+        "benign_packets": 37248,
+        "unknown_packets": 0
+      },
+      "score_rows_reproduced": 931,
+      "source_and_selected_packet_counts_reconcile": true,
+      "feature_count_identities_reconcile": true,
+      "clock_bracketing_reconciles_from_manifest": true,
+      "candidate_checks": {
+        "committed_unset_baseline": {
+          "eligible_source_windows": 0,
+          "false_source_eligibilities": 0,
+          "protected_source_eligibilities": 0,
+          "incidents_qualified": 0,
+          "incidents_missed": 6,
+          "incidents": [
+            {
+              "run_id": "331c472f-a6c2-46ef-a62b-92b5ae5f00d6",
+              "protocol": "syn",
+              "qualified": false,
+              "first_eligible_window_end_delay_seconds": null
+            },
+            {
+              "run_id": "0ea9088e-12b8-420c-8793-da5b38f5f0d5",
+              "protocol": "udp",
+              "qualified": false,
+              "first_eligible_window_end_delay_seconds": null
+            },
+            {
+              "run_id": "e4b87e28-e2af-4e82-9c48-40fb1cee8c96",
+              "protocol": "syn",
+              "qualified": false,
+              "first_eligible_window_end_delay_seconds": null
+            },
+            {
+              "run_id": "2f24d36a-9204-43f9-9ad1-e243b2e0a5fc",
+              "protocol": "udp",
+              "qualified": false,
+              "first_eligible_window_end_delay_seconds": null
+            },
+            {
+              "run_id": "95765b52-0105-46a3-a573-2e13396fecd5",
+              "protocol": "syn",
+              "qualified": false,
+              "first_eligible_window_end_delay_seconds": null
+            },
+            {
+              "run_id": "4179047b-4cec-45f3-93ee-db676bc315d1",
+              "protocol": "udp",
+              "qualified": false,
+              "first_eligible_window_end_delay_seconds": null
+            }
+          ]
+        },
+        "illustrative_gap_A": {
+          "eligible_source_windows": 278,
+          "false_source_eligibilities": 0,
+          "protected_source_eligibilities": 0,
+          "incidents_qualified": 6,
+          "incidents_missed": 0,
+          "incidents": [
+            {
+              "run_id": "331c472f-a6c2-46ef-a62b-92b5ae5f00d6",
+              "protocol": "syn",
+              "qualified": true,
+              "first_eligible_window_end_delay_seconds": 5.940989017486572
+            },
+            {
+              "run_id": "0ea9088e-12b8-420c-8793-da5b38f5f0d5",
+              "protocol": "udp",
+              "qualified": true,
+              "first_eligible_window_end_delay_seconds": 5.5224010944366455
+            },
+            {
+              "run_id": "e4b87e28-e2af-4e82-9c48-40fb1cee8c96",
+              "protocol": "syn",
+              "qualified": true,
+              "first_eligible_window_end_delay_seconds": 6.149639129638672
+            },
+            {
+              "run_id": "2f24d36a-9204-43f9-9ad1-e243b2e0a5fc",
+              "protocol": "udp",
+              "qualified": true,
+              "first_eligible_window_end_delay_seconds": 5.797940015792847
+            },
+            {
+              "run_id": "95765b52-0105-46a3-a573-2e13396fecd5",
+              "protocol": "syn",
+              "qualified": true,
+              "first_eligible_window_end_delay_seconds": 6.4618141651153564
+            },
+            {
+              "run_id": "4179047b-4cec-45f3-93ee-db676bc315d1",
+              "protocol": "udp",
+              "qualified": true,
+              "first_eligible_window_end_delay_seconds": 6.119716167449951
+            }
+          ]
+        },
+        "illustrative_gap_B": {
+          "eligible_source_windows": 278,
+          "false_source_eligibilities": 0,
+          "protected_source_eligibilities": 0,
+          "incidents_qualified": 6,
+          "incidents_missed": 0,
+          "incidents": [
+            {
+              "run_id": "331c472f-a6c2-46ef-a62b-92b5ae5f00d6",
+              "protocol": "syn",
+              "qualified": true,
+              "first_eligible_window_end_delay_seconds": 5.940989017486572
+            },
+            {
+              "run_id": "0ea9088e-12b8-420c-8793-da5b38f5f0d5",
+              "protocol": "udp",
+              "qualified": true,
+              "first_eligible_window_end_delay_seconds": 5.5224010944366455
+            },
+            {
+              "run_id": "e4b87e28-e2af-4e82-9c48-40fb1cee8c96",
+              "protocol": "syn",
+              "qualified": true,
+              "first_eligible_window_end_delay_seconds": 6.149639129638672
+            },
+            {
+              "run_id": "2f24d36a-9204-43f9-9ad1-e243b2e0a5fc",
+              "protocol": "udp",
+              "qualified": true,
+              "first_eligible_window_end_delay_seconds": 5.797940015792847
+            },
+            {
+              "run_id": "95765b52-0105-46a3-a573-2e13396fecd5",
+              "protocol": "syn",
+              "qualified": true,
+              "first_eligible_window_end_delay_seconds": 6.4618141651153564
+            },
+            {
+              "run_id": "4179047b-4cec-45f3-93ee-db676bc315d1",
+              "protocol": "udp",
+              "qualified": true,
+              "first_eligible_window_end_delay_seconds": 6.119716167449951
+            }
+          ]
+        },
+        "strict_sensitivity_control": {
+          "eligible_source_windows": 0,
+          "false_source_eligibilities": 0,
+          "protected_source_eligibilities": 0,
+          "incidents_qualified": 0,
+          "incidents_missed": 6,
+          "incidents": [
+            {
+              "run_id": "331c472f-a6c2-46ef-a62b-92b5ae5f00d6",
+              "protocol": "syn",
+              "qualified": false,
+              "first_eligible_window_end_delay_seconds": null
+            },
+            {
+              "run_id": "0ea9088e-12b8-420c-8793-da5b38f5f0d5",
+              "protocol": "udp",
+              "qualified": false,
+              "first_eligible_window_end_delay_seconds": null
+            },
+            {
+              "run_id": "e4b87e28-e2af-4e82-9c48-40fb1cee8c96",
+              "protocol": "syn",
+              "qualified": false,
+              "first_eligible_window_end_delay_seconds": null
+            },
+            {
+              "run_id": "2f24d36a-9204-43f9-9ad1-e243b2e0a5fc",
+              "protocol": "udp",
+              "qualified": false,
+              "first_eligible_window_end_delay_seconds": null
+            },
+            {
+              "run_id": "95765b52-0105-46a3-a573-2e13396fecd5",
+              "protocol": "syn",
+              "qualified": false,
+              "first_eligible_window_end_delay_seconds": null
+            },
+            {
+              "run_id": "4179047b-4cec-45f3-93ee-db676bc315d1",
+              "protocol": "udp",
+              "qualified": false,
+              "first_eligible_window_end_delay_seconds": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "session_id": "policy-validation-2026-11-28-b",
+      "session_uuid": "0d0500a2-0f14-44a6-8aef-e5d98eefa4d1",
+      "role": "validation",
+      "manifest_sha256": "8cdb13b40f2d2963041c6f75588c9bfe87793135ec9a7fdfe02cb7835ef07920",
+      "windows_sha256": "56730a5679ce0d13ca6938f3e48ff33c81102a95afa453a8b1ce78ee7b4d50bb",
+      "complete_windows": 932,
+      "eligible": {
+        "benign": 534,
+        "attack": 318
+      },
+      "excluded_windows": 80,
+      "packet_totals": {
+        "selected_packets": 123635,
+        "attack_packets": 86386,
+        "benign_packets": 37249,
+        "unknown_packets": 0
+      },
+      "score_rows_reproduced": 932,
+      "source_and_selected_packet_counts_reconcile": true,
+      "feature_count_identities_reconcile": true,
+      "clock_bracketing_reconciles_from_manifest": true,
+      "candidate_checks": {
+        "committed_unset_baseline": {
+          "eligible_source_windows": 0,
+          "false_source_eligibilities": 0,
+          "protected_source_eligibilities": 0,
+          "incidents_qualified": 0,
+          "incidents_missed": 6,
+          "incidents": [
+            {
+              "run_id": "a4b6d8fd-63d0-4da4-b772-62a55fd9f656",
+              "protocol": "syn",
+              "qualified": false,
+              "first_eligible_window_end_delay_seconds": null
+            },
+            {
+              "run_id": "74e3ed89-687c-4f69-a442-c8fa232c6352",
+              "protocol": "udp",
+              "qualified": false,
+              "first_eligible_window_end_delay_seconds": null
+            },
+            {
+              "run_id": "837dfea1-5cfb-44f5-8465-d1455ec0c780",
+              "protocol": "syn",
+              "qualified": false,
+              "first_eligible_window_end_delay_seconds": null
+            },
+            {
+              "run_id": "c376ecb0-c1da-4182-a4b6-9aaf406dd422",
+              "protocol": "udp",
+              "qualified": false,
+              "first_eligible_window_end_delay_seconds": null
+            },
+            {
+              "run_id": "97e821bc-4b96-4756-912c-37e766546317",
+              "protocol": "syn",
+              "qualified": false,
+              "first_eligible_window_end_delay_seconds": null
+            },
+            {
+              "run_id": "150419e8-1da5-4eec-b84e-7e5e3337c38f",
+              "protocol": "udp",
+              "qualified": false,
+              "first_eligible_window_end_delay_seconds": null
+            }
+          ]
+        },
+        "illustrative_gap_A": {
+          "eligible_source_windows": 294,
+          "false_source_eligibilities": 0,
+          "protected_source_eligibilities": 0,
+          "incidents_qualified": 6,
+          "incidents_missed": 0,
+          "incidents": [
+            {
+              "run_id": "a4b6d8fd-63d0-4da4-b772-62a55fd9f656",
+              "protocol": "syn",
+              "qualified": true,
+              "first_eligible_window_end_delay_seconds": 5.647676467895508
+            },
+            {
+              "run_id": "74e3ed89-687c-4f69-a442-c8fa232c6352",
+              "protocol": "udp",
+              "qualified": true,
+              "first_eligible_window_end_delay_seconds": 6.295596361160278
+            },
+            {
+              "run_id": "837dfea1-5cfb-44f5-8465-d1455ec0c780",
+              "protocol": "syn",
+              "qualified": true,
+              "first_eligible_window_end_delay_seconds": 5.924602508544922
+            },
+            {
+              "run_id": "c376ecb0-c1da-4182-a4b6-9aaf406dd422",
+              "protocol": "udp",
+              "qualified": true,
+              "first_eligible_window_end_delay_seconds": 5.572553396224976
+            },
+            {
+              "run_id": "97e821bc-4b96-4756-912c-37e766546317",
+              "protocol": "syn",
+              "qualified": true,
+              "first_eligible_window_end_delay_seconds": 6.22172737121582
+            },
+            {
+              "run_id": "150419e8-1da5-4eec-b84e-7e5e3337c38f",
+              "protocol": "udp",
+              "qualified": true,
+              "first_eligible_window_end_delay_seconds": 5.873279571533203
+            }
+          ]
+        },
+        "illustrative_gap_B": {
+          "eligible_source_windows": 294,
+          "false_source_eligibilities": 0,
+          "protected_source_eligibilities": 0,
+          "incidents_qualified": 6,
+          "incidents_missed": 0,
+          "incidents": [
+            {
+              "run_id": "a4b6d8fd-63d0-4da4-b772-62a55fd9f656",
+              "protocol": "syn",
+              "qualified": true,
+              "first_eligible_window_end_delay_seconds": 5.647676467895508
+            },
+            {
+              "run_id": "74e3ed89-687c-4f69-a442-c8fa232c6352",
+              "protocol": "udp",
+              "qualified": true,
+              "first_eligible_window_end_delay_seconds": 6.295596361160278
+            },
+            {
+              "run_id": "837dfea1-5cfb-44f5-8465-d1455ec0c780",
+              "protocol": "syn",
+              "qualified": true,
+              "first_eligible_window_end_delay_seconds": 5.924602508544922
+            },
+            {
+              "run_id": "c376ecb0-c1da-4182-a4b6-9aaf406dd422",
+              "protocol": "udp",
+              "qualified": true,
+              "first_eligible_window_end_delay_seconds": 5.572553396224976
+            },
+            {
+              "run_id": "97e821bc-4b96-4756-912c-37e766546317",
+              "protocol": "syn",
+              "qualified": true,
+              "first_eligible_window_end_delay_seconds": 6.22172737121582
+            },
+            {
+              "run_id": "150419e8-1da5-4eec-b84e-7e5e3337c38f",
+              "protocol": "udp",
+              "qualified": true,
+              "first_eligible_window_end_delay_seconds": 5.873279571533203
+            }
+          ]
+        },
+        "strict_sensitivity_control": {
+          "eligible_source_windows": 0,
+          "false_source_eligibilities": 0,
+          "protected_source_eligibilities": 0,
+          "incidents_qualified": 0,
+          "incidents_missed": 6,
+          "incidents": [
+            {
+              "run_id": "a4b6d8fd-63d0-4da4-b772-62a55fd9f656",
+              "protocol": "syn",
+              "qualified": false,
+              "first_eligible_window_end_delay_seconds": null
+            },
+            {
+              "run_id": "74e3ed89-687c-4f69-a442-c8fa232c6352",
+              "protocol": "udp",
+              "qualified": false,
+              "first_eligible_window_end_delay_seconds": null
+            },
+            {
+              "run_id": "837dfea1-5cfb-44f5-8465-d1455ec0c780",
+              "protocol": "syn",
+              "qualified": false,
+              "first_eligible_window_end_delay_seconds": null
+            },
+            {
+              "run_id": "c376ecb0-c1da-4182-a4b6-9aaf406dd422",
+              "protocol": "udp",
+              "qualified": false,
+              "first_eligible_window_end_delay_seconds": null
+            },
+            {
+              "run_id": "97e821bc-4b96-4756-912c-37e766546317",
+              "protocol": "syn",
+              "qualified": false,
+              "first_eligible_window_end_delay_seconds": null
+            },
+            {
+              "run_id": "150419e8-1da5-4eec-b84e-7e5e3337c38f",
+              "protocol": "udp",
+              "qualified": false,
+              "first_eligible_window_end_delay_seconds": null
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "live_enforcement_approved": false,
+  "committed_defaults_changed": false,
+  "original_s3_accessed": false,
+  "models_refitted": false,
+  "firewall_accessed": false,
+  "maximum_window_age_approved": false,
+  "decision": "Retain monitor-only and null committed numerical defaults pending missing runtime/source evidence and independent review",
+  "limits": [
+    "Four supplied export files were inspected; raw pcaps, activity/request CSVs, clock-source files, NTP logs and incident journal were not supplied in this ZIP. Their hashes/observations are reported provenance, not newly verified raw evidence.",
+    "Scores were independently reproduced from supplied feature vectors, not features reconstructed from original packets.",
+    "Endpoint clock samples bracket capture, but cannot prove absence of an unobserved clock step; session A's after-check is about 65 minutes late following a reported console incident.",
+    "The sequences contain one legitimate TCP client and one attacker at one offered load per attack type. No benign UDP/ICMP, distributed attack or non-allowlisted legitimate client population supports broad false-blocking claims.",
+    "SourcePolicy candidates are not actual block requests. No adapter, capacity reservation, duplicate suppression, confirmed install, expiry or recovery outcome was simulated or claimed here.",
+    "Candidate eligibility delays use saved window-end times and reported onset, excluding actual live scoring/queue/firewall delay. No source-policy maximum age can be approved from offline replay timing.",
+    "All considered candidates and the failing sensitivity control are retained. The new validation session does not become training data, and original classifier S3 remains untouched."
+  ]
+}
