@@ -235,3 +235,53 @@ limits; no committed null/defaults are changed here. #51 still needs verified
 current scope/allowlist, actual policy requests and duplicate/cap behavior,
 install/expiry, failure, cleanup, recovery and protected-client/management checks.
 The #68 simulation and unaccepted owner wiring do not supply that evidence.
+
+## Concrete settings proposal and actual-code check — December 1
+
+[policy-settings-proposal.json](policy-settings-proposal.json) makes the existing
+Gap B candidate concrete for independent review: TCP >300 packets/s **or**
+TCP SYN-only >150/s; UDP >150 packets/s; source/protocol share >=0.5; three
+consecutive complete, eligible attack-predicted windows. ICMP remains disabled.
+The proposed maximum age is 2 seconds; retain 300-second non-renewing blocks and
+20 reservations. The rate and SYN gates are OR, not AND. The 42 packets/s
+aggregate comparison classifier is a separate method, not a source threshold.
+
+The settings are a narrow-lab proposal, not approved automatic defaults. A
+2-second age budget exceeds the observed attack-load timing and prior benign
+maximum but is not a guaranteed future bound. Controller time includes work
+excluded from the recorded scoring timings. Future/over-age windows must be
+rejected with streak resets; overload does not justify silently raising the
+budget. No backlog bound, broad legitimate-source performance or actual block
+latency is established.
+
+[The reproducible check](../tools/reviews/check_policy_proposal.py) ran against
+the actual #47 policy code at `89cb7f4534e35f2e5a9d4d1011297f1e4f95e899` and the
+hash-verified original A/B exports, whose raw-byte reconciliation is above. It
+preserves all chronological rows and resets excluded-window streaks. It
+reproduces **278/294 eligible source windows**, covering **6/6 recorded incidents
+in each session**, with only simulator `10.10.10.30` qualifying. There are no
+protected-source or non-attack-labelled eligibilities in these narrow sessions.
+These are candidate windows, not independent incidents, requests or confirmed
+blocks; the protected client alone cannot estimate general false-block rates.
+All previously considered alternatives remain in the November 30 record.
+
+An in-memory transport exercise verifies the proposed 2-second gate rejects
+stale/future windows, resets streaks, installs once on the third subsequent valid
+window, suppresses repeat renewal and releases the reservation after confirmed
+300-second expiry. It creates zero real rules. The proposal wrapper is rejected
+by the runtime parser, and its unapproved settings/scope cannot enable automatic
+mode. Results: [bounded check](reviews/owner-policy-proposal-check-2026-12-01.json).
+
+To reproduce, use the compatible Python 3.12 environment, put the exact #47
+checkout on `PYTHONPATH`, and invoke this branch's
+`tools/reviews/check_policy_proposal.py --sessions <private-original-sessions>
+--proposal docs/policy-settings-proposal.json --output <new-local-result.json>`.
+The sessions path contains both November 28 session directories. Do not run the
+downloaded shell scripts. This command neither loads a model nor accesses S3 or
+a real firewall. Separate existing enforcement/runner regressions at the same
+#47 head passed **47 checks** on December 1; live Linux acceptance is separate.
+
+Ali must review current #54 clock hardening and this proposal/evidence before
+an actual settings approval reference is recorded. Vince/Mujtaba then perform
+#51's real scoped acceptance with accepted single-owner integration. Committed
+runtime defaults remain null and startup remains monitor-only.
