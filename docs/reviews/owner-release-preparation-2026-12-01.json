@@ -1,0 +1,119 @@
+{
+  "source_revision": "174698b87513525c9611c8dd7d05a6cb31359484",
+  "kind": "synthetic_replay_only",
+  "original_s3_accessed": false,
+  "live_capture_or_firewall_run": false,
+  "team_rehearsal_or_recording": false,
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "commands": [
+    {
+      "module": "tools.create_training_demo",
+      "returncode": 0
+    },
+    {
+      "module": "ddos_detector.training",
+      "returncode": 0
+    },
+    {
+      "module": "ddos_detector.monitor",
+      "returncode": 0
+    }
+  ],
+  "events": 5,
+  "final_event": {
+    "record_type": "monitor_status",
+    "monitor_only": true,
+    "logged_at": 1796142420.0663285,
+    "status": "completed",
+    "reason": null,
+    "source_mode": "replay",
+    "data_kind": "synthetic",
+    "model_sha256": "a607cec2673ff0dfb87a7f888733bf5ffd06840c96851e8c2ac96b7f0eb471f6",
+    "windows": 3,
+    "scored": 3,
+    "not_scored": 0,
+    "late_dropped": 0,
+    "skips": {
+      "not_inbound": 2,
+      "non_ip": 1
+    },
+    "partial_windows_discarded": 0,
+    "gaps": [],
+    "max_processing_delay_s": null,
+    "backlog": null,
+    "kernel_drops": null,
+    "coverage_note": "Processing status is not proof of complete capture; backlog/kernel drops are unmeasured."
+  },
+  "model_sha256": "a607cec2673ff0dfb87a7f888733bf5ffd06840c96851e8c2ac96b7f0eb471f6",
+  "pcap_sha256": "24fe5e4c1189fa69a0c89e4130673700a12f2345194d87878edd55ec80da366a",
+  "checked_on": "2026-12-01",
+  "source_archive": {
+    "sha256": "0b8a0b524adbf3c83a1860f761b4b1190d06256a2fa04b615c5dcccfedcdd743",
+    "entries": 191,
+    "private_artifact_path_scan": "passed"
+  },
+  "regression": {
+    "python_passed": 597,
+    "python_skipped": 4,
+    "frontend_passed": 39,
+    "environment_scope": "Extracted source ZIP, existing compatible Python 3.12 venv on Windows; not a fresh dependency install or Linux acceptance"
+  },
+  "http_checks": [
+    {
+      "route": "/frontend/",
+      "status": 200,
+      "source": null,
+      "data_kind": null
+    },
+    {
+      "route": "/api/health",
+      "status": 200,
+      "source": "recorded_replay",
+      "data_kind": "synthetic"
+    },
+    {
+      "route": "/api/metrics",
+      "status": 200,
+      "source": "recorded_replay",
+      "data_kind": "synthetic"
+    },
+    {
+      "route": "/api/detections",
+      "status": 200,
+      "source": "recorded_replay",
+      "data_kind": "synthetic"
+    },
+    {
+      "route": "/api/blocks",
+      "status": 200,
+      "source": "recorded_replay",
+      "data_kind": "synthetic"
+    }
+  ],
+  "browser_checks": [
+    "All four destinations opened with recorded synthetic provenance",
+    "Sidebar expansion and navigation",
+    "Keyboard End graph inspection returns actual latest reading",
+    "Exact packet-rate table: 4, 4, 1 with omitted interval preserved",
+    "Byte rate remains unavailable rather than zero",
+    "Three aggregate records retain unknown source",
+    "Zero block records do not imply active protection"
+  ],
+  "backup_images": {
+    "overview": "b91b828a9fd73b0a092cfe2af4acb4a0113489b6a780ed33471a9c5b27a3530a",
+    "blocks": "c8a2c3d2bb6ff0783a2e984a8461f104f94a0299f4b59afd95405bf50d7302c7"
+  },
+  "limitations": [
+    "No S3 scoring",
+    "No real attack, live capture or firewall commands",
+    "No completed team rehearsal or video recording",
+    "No independent review of owner-authored fixes inferred",
+    "Not a final approved release or submission"
+  ]
+}
