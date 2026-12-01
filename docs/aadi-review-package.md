@@ -14,6 +14,13 @@ W5 assembly follow-up: see the [member-source map and acceptance checklist](w5-a
 
 Word export status, W6: LibreOffice installation completed. Both Word drafts were rebuilt and rendered with `render_docx.py`; all nine report pages and both guide pages were visually inspected. The duplicate architecture export was removed, numbered references remain separate, and table rows cannot split across pages with repeated table headers. The historical full-height dashboard screenshot illustrates layout; the original repository image is available for detailed inspection. Conventional formatting remains provisional until the actual rubric is supplied. The ten saved slide renders were visually inspected; slide 7 was refreshed for PR #68 and inspected again. See the [W6 review checklist](w6-aadi-review-checklist.md).
 
+Owner source-review follow-up, December 1: Linux/uv and explicit-venv instructions
+were corrected and the final editorial paragraph was brought into line with the
+assembled draft. Regenerate and inspect Word exports after these edits before
+calling them the latest handoff. The Spaces deck could not be opened through
+Ayden's current Pages connection; the ten-slide repository outline was available
+for technical review, while direct artifact inspection/sharing remains pending.
+
 Regression checkpoint on this documentation branch: 597 Python tests passed, 4 skipped; all 39 frontend checks passed. This is a pre-review checkpoint, not a final-build sign-off. Report numbers were checked for consistent transcription against the contributor records, not remeasured from raw experiments. Final independent numerical approval remains Ali's task.
 
 ## Presentation sequence

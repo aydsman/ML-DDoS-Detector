@@ -376,9 +376,10 @@ Primary project evidence: [design](design.md), [feature contract](feature-contra
 [Mujtaba's traffic/firewall contribution](contributions/mujtaba-traffic-mitigation.md),
 and [Ali's evaluation contribution](contributions/ali-evaluation.md).
 
-Aadi must align this draft with the actual course rubric and reference style,
-provide the dashboard/setup narrative and labelled screenshots, and obtain team
-review. Add required external literature/dataset/library citations after checking
-their sources. Replace pending result rows only with reviewed evidence. Keep
+Aadi must align this assembled draft with the actual course rubric and reference
+style and obtain team review. The dashboard narrative and labelled screenshots
+are present; subsequent source corrections require refreshed exports. Confirm
+any additional literature citations required by the rubric. Replace pending
+result rows only with reviewed evidence. Keep
 the group-sharing Word summary off GitHub. This draft is not a submission receipt
 or approval to promote development to main.

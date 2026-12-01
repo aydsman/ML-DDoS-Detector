@@ -10,6 +10,7 @@ Prepared December 1, 2026. Review package, not final submission approval.
 - [x] Preserve source links and explicit limits on validation, timing, historical/mock screenshots and unfinished experiments.
 - [x] Update the existing ten-slide review presentation for PR #68; inspect the changed slide. Full slide outline is in `aadi-review-package.md` for reviewers without Spaces access.
 - [x] Keep group-sharing Word files and generated previews outside Git.
+- [ ] Rebuild and re-inspect the Word exports after the owner's December 1 Linux/venv guide and editorial source corrections. Earlier nine/two-page render observations apply to Aadi's preceding source revision, not automatically to these edits.
 
 Local handoff files: `output/documents/ML-DDoS-Detector-report-review.docx` and `output/documents/ML-DDoS-Detector-user-guide-review.docx`. Share these directly with the team; local paths are not collaborator download links. The editable deck is linked from the review package; collaborator access must be confirmed separately. Rebuild documents if the source changes.
 

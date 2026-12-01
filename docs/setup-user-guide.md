@@ -24,7 +24,24 @@ py -3.12 -m venv .venv
 node --test tests/frontend-*.mjs
 ```
 
-On Linux use `python3.12` and `./.venv/bin/python`. Node is needed for frontend tests, not for viewing the dashboard. Generic requirements are not a guarantee of saved-model compatibility: install the trusted handoff's pinned `model-requirements.txt` into the same venv before loading that model. See [monitor setup](monitor.md#trained-model-transfer). Keep raw captures/models and generated output outside Git.
+On Linux with Python 3.12 already installed, create the venv with `python3.12`
+and use `./.venv/bin/python` for installation and execution. The Ubuntu 26.04
+lab image does not supply that executable by default; use the documented uv
+alternative instead:
+
+```sh
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python -r requirements.txt
+uv pip check --python .venv/bin/python
+```
+
+Node is needed for frontend tests, not for viewing the dashboard. Generic
+requirements are not a guarantee of saved-model compatibility. Install the
+trusted handoff's pinned `model-requirements.txt` into the same interpreter,
+following [monitor setup](monitor.md#trained-model-transfer) and correction
+[#62](https://github.com/aydsman/ML-DDoS-Detector/pull/62). For a uv venv without
+pip, supply both requirements files to `uv pip install --python .venv/bin/python`.
+Keep raw captures/models and generated output outside Git.
 
 ## Portable synthetic demonstration
 
@@ -42,7 +59,7 @@ Then open `http://127.0.0.1:8002/frontend/?source=api`. The server must remain r
 
 ## Live and recorded runs
 
-Use [live API operation](monitor.md#live-capture-with-the-dashboard) on the verified Linux server. Confirm topology with Vince first: protected `10.10.10.10`, legitimate client `10.10.10.20`, simulator `10.10.10.30`, lab `enp0s8`; management/NAT is separate. Use the trusted model and a new log. Saved audits use `python -m ddos_detector.api --audit-log PATH --port 8002` and remain recorded/historical.
+Use [live API operation](monitor.md#live-capture-with-the-dashboard) on the verified Linux server. Confirm topology with Vince first: protected `10.10.10.10`, legitimate client `10.10.10.20`, simulator `10.10.10.30`, lab `enp0s8`; management/NAT is separate. Use the trusted model and a new log. Saved audits use `./.venv/bin/python -m ddos_detector.api --audit-log PATH --port 8002` on Linux, or `.\.venv\Scripts\python.exe` with the same arguments on Windows, and remain recorded/historical. Activation is not assumed.
 
 No lab activity is performed by this guide. A2/live results and enforcement segment B need owner acceptance; follow [the runbook](w6-demo-runbook.md) and [release checklist](final-handoff-checklist.md).
 
