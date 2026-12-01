@@ -189,6 +189,7 @@ Start here if you are not sure where your work belongs. The "Main owner" column 
 | `ddos_detector/config.py` | Shared settings (window length, data folder) and the feature name list. | Vince |
 | `ddos_detector/scenarios.py` | Bounded SYN/UDP lab scenarios, offline preview, paced sending, interruption handling and run records. | Mujtaba |
 | `docs/scenarios.md` | Scenario commands, record schema and pending isolated-lab acceptance checks. | Mujtaba, Ali (evaluation review) |
+| `docs/w6-demo-runbook.md` | Chosen demonstration scenarios, pinned replay inputs, offline verification results and the remaining rehearsal/backup-recording steps. | Mujtaba |
 | `ddos_detector/http_client.py` | Legitimate HTTP client: capped rates, local/lab targets, bounded concurrency, epoch timestamps, and incremental draft JSON/CSV exports. See [client instructions](docs/http-client.md). | Mujtaba |
 | `ddos_detector/pcap.py`, `frames.py`, `aggregate.py`, `offline.py` | Classic pcap reader, Ethernet/inbound frame parser, streaming window aggregator, and the offline command-line entry point. | Vince |
 | `ddos_detector/live.py`, `capture.py` | Live pipeline (frames in, window records out, with an unavailable status on capture failure), its replay/live command line, and the Linux AF_PACKET frame source. | Vince |
