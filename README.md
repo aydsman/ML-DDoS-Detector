@@ -67,27 +67,9 @@ and native SVG charts, with no frontend build step.
 
 ## Architecture
 
-```mermaid
-flowchart TB
-    subgraph Lab["Isolated Linux lab"]
-        Client["Legitimate HTTP client"] --> Server["Protected server"]
-        Simulator["Controlled SYN / UDP simulator"] --> Server
-    end
-    Server --> Capture["Live capture / saved PCAP"]
-    Capture --> Features["Shared normalization and aggregation<br/>1 s windows · 12 features"]
-    Features --> Model["Saved model<br/>aggregate-window prediction"]
-    Model --> Audit["Audit records + bounded API store"]
-    Features -. "source diagnostics" .-> Policy["Separate source policy<br/>reviewed settings required"]
-    Model -. "aggregate gate" .-> Policy
-    Policy -. "automatic path: acceptance pending" .-> Firewall["Scoped nftables lifecycle"]
-    Firewall -->|"confirmed state"| Audit
-    Audit --> API["FastAPI"]
-    API --> Dashboard["Overview · Traffic · Detections · Blocks"]
-    classDef core fill:#183a3b,stroke:#71b7ae,color:#eef8f6;
-    classDef pending fill:#3e3028,stroke:#caa078,color:#fff1df;
-    class Features,Model,Audit,API,Dashboard core;
-    class Policy,Firewall pending;
-```
+<p align="center">
+  <img src="docs/assets/architecture.svg" alt="Legitimate client and controlled simulator feed a protected server. Live capture or PCAP passes through shared one-second, twelve-feature extraction and aggregate model scoring into audit records, FastAPI and the four-view dashboard. Source diagnostics and model decisions also gate a separate source policy; automatic requests to the scoped firewall remain pending acceptance. Confirmed firewall state feeds the audit store." width="100%">
+</p>
 
 Offline replay and live capture share the same normalization, windowing and
 feature arithmetic. Model scores describe an aggregate window; separate
@@ -122,6 +104,9 @@ original held-out S3 has no approved final result reported here.
 | Random Forest | score ≥0.5 | 300 | 0 | 0 | 250 | 1.0000 |
 | StandardScaler + MLP | score ≥0.5 | 300 | 0 | 0 | 250 | 1.0000 |
 | Aggregate rate rule | >42 packets/s | 296 | 4 | 0 | 250 | 0.9921 |
+
+TN/TP are correctly classified benign/attack windows; FP/FN are false alarms
+and missed attack windows.
 
 The learned models' equal S2 scores do not establish broader generalization.
 The primary choice retains the exercised Random Forest path; the MLP and rate
