@@ -44,7 +44,7 @@ confirm it rather than assuming extra presentation time.
 
 - Prefer the portable A1 synthetic replay on the tested development revision.
   It needs no VM/firewall and does not use original S3. See
-  [A1](w6-demo-runbook.md#a1-deterministic-replay).
+  [A1 at tested development 174698b](https://github.com/aydsman/ML-DDoS-Detector/blob/174698b87513525c9611c8dd7d05a6cb31359484/docs/w6-demo-runbook.md#a1-deterministic-replay).
 - Show the mode/freshness label first, then Overview, one Traffic reading,
   Detections and Blocks. Empty blocks mean no records in that run.
 - If the server or projector fails, use retained labelled screenshots from the
