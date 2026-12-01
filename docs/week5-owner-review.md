@@ -15,9 +15,31 @@ The proposal document has two byte representations: the November 26 Windows owne
 
 The [bounded machine-readable record](reviews/week5-owner-verification-2026-11-26.json) contains hashes and scope. Local staging is `results/week5-owner-staging-2026-11-26` in the Week 5 preparation checkout; its private path map and actual artifacts are not committed. Copy that verified directory privately if another machine needs it, then rehash before use. It is not an approved evaluation release.
 
+## December 1 owner candidate decision and remaining release gate
+
+Under Ayden's request to complete the available owner work, retain the existing
+Random Forest at 0.5 as the primary classifier. Keep the saved MLP at 0.5 and
+the strict aggregate `packet_rate > 42` rule as comparisons. This follows
+[Ali's candidate/protocol review](https://github.com/aydsman/ML-DDoS-Detector/pull/52#pullrequestreview-6083217879)
+and the eight artifact identities in [the proposed inventory](week5-model-candidates.json).
+The decision preserves the exercised integration path. The S2 tie does not
+establish an accuracy advantage; the measured laptop MLP inference is faster.
+Do not switch candidates or adjust thresholds after S3 outcomes are revealed.
+
+Ayden explicitly confirmed on December 1 that he has not personally run a
+model/rule on original S3 or seen its prediction/accuracy results. The response
+is recorded in [#65](https://github.com/aydsman/ML-DDoS-Detector/issues/65#issuecomment-7317534033).
+Other members' personal histories remain unresolved. This decision does not
+certify unseen status across the team or release S3. The committed candidate
+JSON remains `status: proposed`, `approval_ref: null`; no approved freeze is
+created until the complete release checklist is satisfied. The clean operator
+revision, current staged hashes, one-run output/attempt ledger and independent
+outcome review remain prerequisites. No real estimator/S3 was opened for this
+decision. The separate source-policy settings remain null/unapproved.
+
 ## Still required before S3
 
-1. Record the final classifier choice and candidate configuration before inspecting S3. If Week 4 policy evidence could change that choice, keep S3 withheld.
+1. Preserve the December 1 primary/comparison choice and fixed inventory above. Confirm the unchanged staged bytes and reviewed release scope before authorizing S3; any unresolved candidate change keeps S3 withheld.
 2. Confirm with the team that no prior held-out attempt exists. Record a single operator, clean tested code revision, environment and fresh output path in the external release ledger. A local output search cannot establish what happened on other machines.
 3. Create an actually approved freeze tied to the review and verified artifacts. Do not relabel the committed proposal as approved merely because its hashes match.
 4. Run the one planned three-method S3 comparison and preserve every outcome/exclusion. Independently review it, then finalize the result tables and report contribution. Do not retune or select a different model using S3.
