@@ -1,3 +1,12 @@
+# Remaining team actions — one finish checklist
+
+**Current instructions:** use the [owner-approved finish plan](finish-plan.md) and [issue #74](https://github.com/aydsman/ML-DDoS-Detector/issues/74). They replace the separate preliminary approval stages below. Each person has one final package; use one consolidated final QA report and credit passed evidence across weekly cards. Work in final integration PR #68. Optional cleanup and further CIC collection are not completion blockers.
+
+Mujtaba's personal #65 answer is received. Only Aadi's response and Ali's personal clarification remain. Existing policy/runtime files are supplied; Ali's private account/access is still needed. Ayden may make the supported lab settings decision from existing owner evidence, with Ali's independent checks folded into final QA. W5 classifier evaluation can progress alongside W4 after its own history/freeze decision.
+
+<details>
+<summary>Historical December 1 snapshot — evidence retained; older process gates superseded by #74</summary>
+
 # Remaining owner-task handoffs — December 1, 2026
 
 This is a work checklist, not final report prose or a claim that any review,
@@ -141,3 +150,5 @@ needed. Uploading the evidence does not complete independent acceptance. See
 - [W5 readiness record](reviews/owner-week5-readiness-2026-12-01.json)
 - [Source/demo preparation record](reviews/owner-release-preparation-2026-12-01.json)
 - [Eight-minute rehearsal preparation](demo-rehearsal.md)
+
+</details>

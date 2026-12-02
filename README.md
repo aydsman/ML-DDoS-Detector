@@ -29,6 +29,8 @@
 
 ## The project
 
+> **Team: finish-first workflow is active.** Read [the fixed finish checklist](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/finish-plan.md) and [team announcement #74](https://github.com/aydsman/ML-DDoS-Detector/issues/74). One integration PR (#68), one final acceptance round, and no optional cleanup blocking completion.
+
 ML-DDoS-Detector studies how a protected server can observe inbound traffic,
 identify suspicious aggregate activity and request temporary, scoped firewall
 blocks when separate source-policy conditions are satisfied. The lab contains
@@ -253,6 +255,7 @@ frontend/            Dashboard and local visual assets
 tests/               Python and frontend checks; small synthetic fixtures
 tools/               Data preparation, comparisons, benchmarks and review helpers
 docs/                Contracts, lab guides, bounded evidence and contributor notes
+AGENTS.md            Owner-approved completion instructions for coding assistants
 .github/workflows/   Continuous integration
 data/                Private local datasets and captures — ignored by Git
 results/             Generated models, run logs and evaluations — ignored by Git
@@ -264,7 +267,7 @@ scored records; `api.py` serves dashboard state; `firewall*.py` handles the
 scoped manual lifecycle. `docs/feature-contract.json` records feature order and
 `docs/api-examples.json` provides the fabricated dashboard fixture.
 
-`CLAUDE.md` records coding-assistant conventions; `.python-version` selects
+`AGENTS.md` and `CLAUDE.md` record coding-assistant conventions; `.python-version` selects
 the shared Python minor version. Automatic enforcement code currently lives
 on the separately reviewed #47 branch.
 
