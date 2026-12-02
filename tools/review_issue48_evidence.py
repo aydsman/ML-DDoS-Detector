@@ -1,4 +1,7 @@
-"""Reconcile the fixed issue #48 handoff; does not run supplied scripts or live traffic."""
+"""
+One-off review script for issue #48 evidence reconciliation.
+Not a test; no tests exist for this script. Reproduces past review evidence only.
+"""
 import argparse
 from collections import Counter, defaultdict
 import csv

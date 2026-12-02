@@ -1,12 +1,6 @@
-"""Reproduce two PR #29 label/provenance bugs using synthetic offline fixtures.
-
-Run with the project Python 3.12 environment:
-    python tools/reviews/reproduce_pr29_label_findings.py \
-        --snapshot /path/to/review-pr29-83e62f2 --output /path/to/new-output
-
-The reviewed join source is hash-pinned before import. No network activity,
-source edits, real dataset inspection or training occurs. All generated files
-stay under the explicitly selected fresh output directory.
+"""
+One-off review script reproducing two PR #29 label/provenance bugs using synthetic offline fixtures.
+Not a test; no tests exist for this script. Review evidence only — not an approval or general-purpose validator.
 """
 import argparse
 import contextlib

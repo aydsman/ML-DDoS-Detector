@@ -1,8 +1,6 @@
-"""Reproduce Ali's internal-consistency audit of PR #29 at the pinned review head.
-
-Reads JSON and the unmodified training loader from --snapshot. Raw dataset
-files are neither read nor verified. This is review evidence, not an approval
-or a general-purpose validator for future candidate schemas.
+"""
+One-off review script reproducing Ali's internal-consistency audit of PR #29 at the pinned review head.
+Not a test; no tests exist for this script. Review evidence only — not an approval or general-purpose validator.
 """
 import argparse
 from collections import Counter, defaultdict
