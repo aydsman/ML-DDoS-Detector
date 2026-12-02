@@ -29,7 +29,7 @@ def utc_timestamp(value):
 class DashboardStore:
     """Hold recent observations from one monitor run per server process."""
 
-    def __init__(self, history_limit=300, stale_after=5.0, clock=time.time):
+    def __init__(self, history_limit=300, stale_after=5.0, clock=time.time, *, monitor_only=True):
         if type(history_limit) is not int or not 1 <= history_limit <= 3600:
             raise ValueError("history_limit must be an integer between 1 and 3600")
         if type(stale_after) not in (int, float) or not math.isfinite(stale_after) or stale_after <= 0:
@@ -46,11 +46,14 @@ class DashboardStore:
         self._model = None
         self._last_window_end = None
         self._started_at = None
+        if type(monitor_only) is not bool:
+            raise ValueError("monitor_only must be a boolean")
+        self._monitor_only = monitor_only
 
     def ingest(self, event, record=None):
         """Receive typed monitor output and its original window, if applicable."""
-        if event.get("monitor_only") is not True:
-            raise ValueError("Expected a monitor-only event")
+        if event.get("monitor_only") is not self._monitor_only:
+            raise ValueError("Unexpected monitor-only event flag for this run")
         utc_timestamp(event["logged_at"])
         with self._lock:
             kind = event.get("record_type")

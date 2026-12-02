@@ -37,6 +37,12 @@ class MitigationController:
         self._at = None
         self._requests = OrderedDict()
         self._identities = {}
+        self._active = True
+
+    def stop(self):
+        """A stopped producer cannot accept controls or imply fresh protection."""
+        with self.lock:
+            self._active = False
 
     def publish(self):
         """Called after owner reconciliation/tick, under the same owner gate."""
@@ -75,8 +81,10 @@ class MitigationController:
                 'schema_version':'1', 'run_id':self.run_id, 'observed_at':None,
                 'mode':'unknown', 'records':[], 'history_truncated':False,
                 'provenance':self.provenance}
-            fresh = self._at is not None and 0 <= self.clock()-self._at <= self.stale_after
+            fresh = self._active and self._at is not None and 0 <= self.clock()-self._at <= self.stale_after
             data['freshness'] = 'current' if fresh else 'stale' if self._at is not None else 'unavailable'
+            if not self._active:
+                data['freshness'] = 'unavailable'
             data['capabilities'] = {'remove':fresh, 'disable_automatic':fresh and data['mode']=='automatic'}
             return data
 

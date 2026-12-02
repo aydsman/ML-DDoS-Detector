@@ -1,5 +1,72 @@
 # W4 source policy and temporary enforcement
 
+**Current completion entry point:** final integration PR #68 combines the existing policy,
+monitor scripts and dashboard controls. The owner-delegated narrow-lab settings
+decision is [policy-lab-decision.json](policy-lab-decision.json); the guarded
+[local configuration template](policy-lab-template.json) keeps `monitor_only`
+and `allowlist.verified=false`. The original null defaults are unchanged.
+The older preliminary-review wording below is superseded by [#74](https://github.com/aydsman/ML-DDoS-Detector/issues/74).
+Real Linux acceptance remains to be performed; local tests use an in-memory firewall.
+
+## One integrated Linux run
+
+Use the final `codex/aadi-w4-mitigation` branch, Python 3.12 and its requirements.
+Do not run a separate monitor, API process or firewall CLI against the same journal.
+The existing `scripts/monitor-start.sh` / `monitor-stop.sh` remain the monitor-only
+script checks in the shared acceptance session; stop that process before the
+integrated automatic trial below.
+
+1. Verify actual `enp0s8`, protected destination, legitimate-client and management
+   routes/peers. Copy `docs/policy-lab-template.json` into `results/firewall/approved-policy.json`.
+   Update that LOCAL copy with the verified allowlist, set its `verified` flag true,
+   and set `mode` to `automatic` only for the explicit scoped trial. Retain the
+   decision reference and original RF hash; record the local config hash. Do not
+   change committed defaults or use the synthetic demo model for automatic mode.
+2. Generate a private operator token on the server (do not commit or include it in
+   the evidence archive):
+
+   ```sh
+   mkdir -p results/firewall
+   .venv/bin/python -c "import secrets; from pathlib import Path; Path('results/operator-token').write_text(secrets.token_urlsafe(32))"
+   chmod 600 results/operator-token
+   ```
+
+3. Start ONE runtime; use a new audit filename and the retained journal:
+
+   ```sh
+   sudo .venv/bin/python -m ddos_detector.mitigate \
+     --interface enp0s8 --execute --model results/approved-model \
+     --config results/firewall/approved-policy.json \
+     --state results/firewall/state.sqlite --log results/integrated-trial-01.jsonl \
+     --duration 900 --dashboard-port 8000 --control-token-file results/operator-token
+   ```
+
+4. On the server, open `http://127.0.0.1:8000/frontend/?source=api`. From another
+   computer, use the lab's existing SSH management connection with port forwarding
+   (`-L 8000:127.0.0.1:8000`) and open that loopback URL locally. HTTP is not exposed
+   to the lab/Internet. Enter the operator token only in the existing control input.
+   Keep the established network isolation: do not enable NAT during bounded traffic
+   simply to view the dashboard. If management is disconnected for the trial, use
+   the VM console to save the loopback API responses and inspect them afterwards.
+5. Use the fixed W4 cases from #74 in the same session: normal client; bounded
+   SYN/UDP; confirmed block versus request; duplicate/no-renewal/cap; idle expiry;
+   failed removal/permission; interruption/cleanup/recovery; legitimate-client and
+   management reachability. Reuse unchanged valid cases. Preserve run IDs,
+   revision/model/config identities, audit/journal, capture/client evidence and
+   actual results. Ali records one consolidated QA report. Do not claim unperformed
+   cases passed, loss-free capture, broad false-block accuracy or mitigation benefit.
+
+The live owner delivers the same original automatic-run window flag, typed
+policy evidence, confirmed adapter records and current mode to the four v1 views.
+Producer tick/handle, controls and publication share one lock. Removal resets
+source streaks only after confirmed absence; disabling automatic mode keeps
+existing deadlines. Stale/stopped owners disable controls and do not imply
+current protection. Source rows retain a resolvable aggregate score reference.
+The mixed enforcement audit is still not accepted by the separate monitor-only
+`api --audit-log` importer; use this same-process entry point for automatic runs.
+
+## Earlier implementation notes
+
 Owner: Mujtaba. Implementation prepared November 19, 2026, on
 `feature/mujtaba-w4-enforcement`, building on W3 PR #36. This implements the
 policy-to-firewall path; automatic lab acceptance remains pending validated
