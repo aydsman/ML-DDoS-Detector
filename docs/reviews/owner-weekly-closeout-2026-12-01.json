@@ -1,0 +1,67 @@
+{
+  "checked_on": "2026-12-01",
+  "source_revision": "8916464adcbb46a0e7054cfb09c10cd98989a347",
+  "scope": "Owner Windows checkpoint after approved #62/#54 merges; not final release or Linux lab acceptance",
+  "regression": {
+    "python_passed": 641,
+    "python_skipped": 4,
+    "python_failed": 0,
+    "frontend_passed": 39,
+    "frontend_failed": 0
+  },
+  "source_archive": {
+    "name": "ML-DDoS-Detector-source-8916464-lf.zip",
+    "bytes": 2416044,
+    "sha256": "a10b40300085176f5d80808ac1ff749264f18d883ff45d2d2d0f567d625d9a0c",
+    "tracked_blobs_verified": 189,
+    "all_blobs_equal_to_git_tree": true,
+    "private_artifact_scan": "passed; only tracked test fixtures may be PCAPs"
+  },
+  "synthetic_demo": {
+    "scored_windows": 3,
+    "model_sha256": "a607cec2673ff0dfb87a7f888733bf5ffd06840c96851e8c2ac96b7f0eb471f6",
+    "monitor_only": true,
+    "http_checks": [
+      {
+        "route": "/frontend/",
+        "status": 200,
+        "source": null,
+        "data_kind": null
+      },
+      {
+        "route": "/api/health",
+        "status": 200,
+        "source": "recorded_replay",
+        "data_kind": "synthetic"
+      },
+      {
+        "route": "/api/metrics",
+        "status": 200,
+        "source": "recorded_replay",
+        "data_kind": "synthetic"
+      },
+      {
+        "route": "/api/detections",
+        "status": 200,
+        "source": "recorded_replay",
+        "data_kind": "synthetic"
+      },
+      {
+        "route": "/api/blocks",
+        "status": 200,
+        "source": "recorded_replay",
+        "data_kind": "synthetic"
+      }
+    ]
+  },
+  "original_classifier_s3_accessed": false,
+  "real_firewall_or_live_capture": false,
+  "team_rehearsal": false,
+  "submission_performed": false,
+  "limits": [
+    "Existing compatible Python 3.12 environment used, not fresh dependency install",
+    "Four optional fixture checks skipped; one existing HTTPX/Starlette deprecation warning",
+    "Source ZIP is a checkpoint, not the final report/PPT/submission bundle",
+    "No final S3 accuracy, automatic mitigation, actual Linux acceptance or rehearsal claimed"
+  ]
+}

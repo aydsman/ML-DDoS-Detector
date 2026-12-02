@@ -2,6 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Owner-approved finish workflow
+
+Read [AGENTS.md](AGENTS.md), [docs/finish-plan.md](docs/finish-plan.md) and [issue #74](https://github.com/aydsman/ML-DDoS-Detector/issues/74) first. Finish the fixed deliverables in final integration PR #68; use one consolidated final acceptance round. Older optional preliminary review gates are superseded. Do not introduce new experiments, cosmetic cleanup or approval stages as completion requirements. Keep honest data-state/evidence boundaries and actual course requirements. The team authors the final report.
+
 ## Project
 
 COMP-3670 team project (team completion target 2026-12-01; verify any separate course submission deadline against the assignment): ML detection of SYN/UDP floods on a protected Linux server, temporary firewall blocks, and a local web dashboard. All active work is on `development`; `main` only receives reviewed weekly promotions, so a stale local `main` looks like an empty project. Work is tracked in GitHub issues (the decision and evidence record) and on the Trello board linked in README.md. README.md has the team roles and a repository map. Add new top-level files to that map.

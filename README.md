@@ -1,396 +1,321 @@
 <a id="readme-top"></a>
 
-<!-- PROJECT HEADER -->
-<br />
-<div align="center">
-  <h1 align="center">ML-DDoS-Detector</h1>
+<p align="center">
+  <img src="docs/assets/readme-banner.svg" alt="ML-DDoS-Detector — network traffic, ML detection and measured response. Twelve features, one-second windows, four dashboard views." width="100%">
+</p>
 
-  <p align="center">
-    Machine-learning detection of SYN and UDP floods, with temporary firewall mitigation and a local web dashboard.
-    <br />
-    COMP-3670 team project
-    <br />
-    <br />
-    <a href="docs/design.md"><strong>Explore the design docs &raquo;</strong></a>
-    <br />
-    <br />
-    <a href="docs/lab-setup.md">VM lab setup</a>
-    &middot;
-    <a href="docs/api-contract.md">API contract</a>
-    &middot;
-    <a href="https://trello.com/b/7nOJyLqY/ml-ddos-detector">Trello board</a>
-    &middot;
-    <a href="https://github.com/aydsman/ML-DDoS-Detector/issues">Issues</a>
-  </p>
+<p align="center">
+  <strong>Machine learning for SYN and UDP flood detection in an isolated Linux lab.</strong><br>
+  Shared packet processing, traceable model predictions and a local glass dashboard.
+</p>
 
-  <p align="center">
-    <img alt="Python 3.12" src="https://img.shields.io/badge/python-3.12-blue?style=for-the-badge&logo=python&logoColor=white">
-    <img alt="Status: planning" src="https://img.shields.io/badge/status-in%20development-orange?style=for-the-badge">
-    <a href="https://github.com/aydsman/ML-DDoS-Detector/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/aydsman/ML-DDoS-Detector/ci.yml?branch=development&style=for-the-badge&label=CI"></a>
-  </p>
-</div>
+<p align="center">
+  <a href="https://github.com/aydsman/ML-DDoS-Detector/actions/workflows/ci.yml"><img src="https://github.com/aydsman/ML-DDoS-Detector/actions/workflows/ci.yml/badge.svg?branch=development" alt="Development branch CI"></a>
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&amp;logoColor=white" alt="Python 3.12">
+  <img src="https://img.shields.io/badge/status-in_development-C69B75" alt="Status: in development">
+  <img src="https://img.shields.io/badge/default_mode-monitor_only-508A83" alt="Default mode: monitor only">
+</p>
 
-<!-- TABLE OF CONTENTS -->
-<details>
-  <summary>Table of contents</summary>
-  <ol>
-    <li>
-      <a href="#about-the-project">About the project</a>
-      <ul>
-        <li><a href="#built-with">Built with</a></li>
-        <li><a href="#planned-architecture">Planned architecture</a></li>
-      </ul>
-    </li>
-    <li>
-      <a href="#getting-started">Getting started</a>
-      <ul>
-        <li><a href="#prerequisites">Prerequisites</a></li>
-        <li><a href="#installation">Installation</a></li>
-        <li><a href="#run-the-tests">Run the tests</a></li>
-      </ul>
-    </li>
-    <li><a href="#repository-map">Repository map</a></li>
-    <li><a href="#usage">Usage</a></li>
-    <li><a href="#roadmap">Roadmap</a></li>
-    <li><a href="#contributing">Contributing</a></li>
-    <li><a href="#team">Team</a></li>
-    <li><a href="#lab-scope">Lab scope</a></li>
-    <li><a href="#acknowledgments">Acknowledgments</a></li>
-  </ol>
-</details>
+<p align="center">
+  <a href="#quick-start"><strong>Quick start</strong></a> &nbsp;·&nbsp;
+  <a href="#dashboard">Dashboard</a> &nbsp;·&nbsp;
+  <a href="#architecture">Architecture</a> &nbsp;·&nbsp;
+  <a href="#project-status">Project status</a> &nbsp;·&nbsp;
+  <a href="#documentation">Documentation</a> &nbsp;·&nbsp;
+  <a href="https://trello.com/b/7nOJyLqY/ml-ddos-detector">Team board</a>
+</p>
 
-<!-- ABOUT THE PROJECT -->
-## About the project
+---
 
-Planning and early implementation. The detector, mitigation and evaluation are not yet complete.
+## The project
 
-An isolated lab contains a legitimate client, a controlled attack simulator, and a protected Linux server. The server captures packets, extracts window features, runs aggregate-window inference, and evaluates separate per-source attribution rules before requesting temporary firewall blocks. Startup defaults to monitor-only; enforcement requires validated policy settings. A local browser dashboard uses the backend API to show traffic, detections, actions, and system health.
+> **Team: finish-first workflow is active.** Read [the fixed finish checklist](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/finish-plan.md) and [team announcement #74](https://github.com/aydsman/ML-DDoS-Detector/issues/74). One integration PR (#68), one final acceptance round, and no optional cleanup blocking completion.
 
-The first milestone is to demonstrate normal traffic, a controlled attack, detection, a temporary block, and measured legitimate-client recovery, then compare four setups: no defense, monitor-only operation, simple rules, and ML mitigation.
+ML-DDoS-Detector studies how a protected server can observe inbound traffic,
+identify suspicious aggregate activity and request temporary, scoped firewall
+blocks when separate source-policy conditions are satisfied. The lab contains
+a protected Linux server, a legitimate HTTP client and a controlled SYN/UDP
+traffic simulator.
 
-See [the detection and mitigation design](docs/design.md) for IP-byte counting, aggregate detection, source attribution, and the pending dataset and policy decisions.
+| Observe | Detect | Verify |
+| --- | --- | --- |
+| Parse inbound IPv4 traffic into shared one-second windows and twelve features. | Score windows with a saved Random Forest; compare against a scaled MLP and a simple rate rule. | Keep model evidence, source attribution, firewall confirmations and data freshness distinct. |
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+**Active work is on [`development`](https://github.com/aydsman/ML-DDoS-Detector/tree/development).**
+`main` receives reviewed milestone promotions. The current monitor/API path is
+monitor-only; automatic policy approval and integrated Linux acceptance remain
+open. This repository is a controlled-lab research prototype.
 
-### Built with
+## Dashboard
 
-* [![Python][Python-badge]][Python-url]
-* Scapy, pandas, NumPy, scikit-learn (Random Forest first, then an MLP comparison)
-* FastAPI and Uvicorn for the backend API
-* iptables for mitigation
-* HTML, CSS, JavaScript and Chart.js for the dashboard
-* Ubuntu Linux VMs, Wireshark or tcpdump, pytest, Git and GitHub
+<p align="center">
+  <img src="docs/assets/dashboard-preview.jpg" alt="Dashboard Overview with the sunset skyline, translucent panels, compact sidebar, system health and packet/byte rate charts. The screen is explicitly labelled sample data and mock mode." width="100%">
+</p>
 
-Offline training and live capture must share the same feature definitions.
+<p align="center"><sub>Actual dashboard capture · fabricated sample scenario · the displayed health, detections and blocks illustrate the interface.</sub></p>
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+| View | What it shows |
+| --- | --- |
+| **Overview** | System health and the latest aggregate inbound traffic. |
+| **Traffic** | Packet and byte rates, timestamps, graph inspection and exact-value tables. |
+| **Detections** | Aggregate predictions and available source-attribution evidence. |
+| **Blocks** | Firewall-confirmed records and their recorded timing. Historical records retain their provenance. |
 
-### Planned architecture
+The UI identifies mock, synthetic, recorded and live input. Loading, empty,
+measured-zero, unavailable, stale and failed-request states remain distinct.
+Missing intervals stay missing; a historical block does not establish current
+protection. The frontend uses plain HTML/CSS/JavaScript, local Manrope fonts
+and native SVG charts, with no frontend build step.
 
-```mermaid
-flowchart TD
-    C[Legitimate client] --> S[Protected Linux server]
-    T[Controlled attack simulator] --> S
-    S --> P[Packet capture and feature extraction]
-    P --> M[ML inference and mitigation policy]
-    M --> F[Firewall enforcement]
-    F -->|Filters incoming traffic| S
-    P --> B[Backend API and event logs]
-    M --> B
-    F --> B
-    B <--> D[Local web dashboard]
+## Architecture
+
+<p align="center">
+  <img src="docs/assets/architecture.svg" alt="Legitimate client and controlled simulator feed a protected server. Live capture or PCAP passes through shared one-second, twelve-feature extraction and aggregate model scoring into audit records, FastAPI and the four-view dashboard. Source diagnostics and model decisions also gate a separate source policy; automatic requests to the scoped firewall remain pending acceptance. Confirmed firewall state feeds the audit store." width="100%">
+</p>
+
+Offline replay and live capture share the same normalization, windowing and
+feature arithmetic. Model scores describe an aggregate window; separate
+source rules govern attribution and enforcement. The dotted automatic path
+still requires accepted settings and real lab verification. See
+[the design](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/design.md) and [API contract](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/api-contract.md).
+
+## Project status
+
+Development checkpoint: **December 1, 2026**. Test results and lab acceptance apply to their
+recorded revisions and scopes.
+
+| Component | Current position |
+| --- | --- |
+| Packet processing | Implemented shared PCAP/live pipeline and twelve-feature contract, with parity checks. |
+| Models | Saved Random Forest, scaled MLP and rate-rule comparison; controlled-lab S2 validation recorded. |
+| Monitor + API | Benign trained-model live integration accepted at its recorded revision; replay and audit-log inputs supported. |
+| Dashboard | Four views, sample/API sources, exact values, provenance and failure-state handling implemented. |
+| Manual firewall lifecycle | Scoped nftables operations have revision-specific lab evidence. |
+| Automatic mitigation | Runner in [draft #47](https://github.com/aydsman/ML-DDoS-Detector/pull/47); settings review [#50](https://github.com/aydsman/ML-DDoS-Detector/issues/50), Linux acceptance [#51](https://github.com/aydsman/ML-DDoS-Detector/issues/51) and control integration [#68](https://github.com/aydsman/ML-DDoS-Detector/pull/68) remain pending. |
+| Final evaluation | Fixed candidate choice recorded; actual freeze, one shared S3 evaluation and independent results review remain gated by [#65](https://github.com/aydsman/ML-DDoS-Detector/issues/65). |
+| Final delivery | Team-authored report, actual presentation rehearsal and final release/package acceptance remain open. |
+
+### Evaluation scope
+
+The recorded comparison uses **550 eligible S2 validation windows** from the
+controlled lab: 300 benign and 250 attack. These are validation findings;
+original held-out S3 has no approved final result reported here.
+
+| Method | Threshold | TN | FP | FN | TP | Validation F1 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Random Forest | score ≥0.5 | 300 | 0 | 0 | 250 | 1.0000 |
+| StandardScaler + MLP | score ≥0.5 | 300 | 0 | 0 | 250 | 1.0000 |
+| Aggregate rate rule | >42 packets/s | 296 | 4 | 0 | 250 | 0.9921 |
+
+TN/TP are correctly classified benign/attack windows; FP/FN are false alarms
+and missed attack windows.
+
+The learned models' equal S2 scores do not establish broader generalization.
+The primary choice retains the exercised Random Forest path; the MLP and rate
+rule remain fixed comparisons. The rate classifier's cutoff is separate from
+source-blocking thresholds. See [comparison and timing methods](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/model-comparison.md)
+and [the final-evaluation protocol](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/week5-evaluation-plan.md).
+
+Original classifier-session raw captures were lost; reviewed exports and
+identifiable model artifacts survive. New policy-calibration/validation sessions
+are separate recordings. Their raw packet and attack-load monitor evidence was
+owner-recounted in [#66](https://github.com/aydsman/ML-DDoS-Detector/pull/66), with
+independent review still pending. Current ML findings use controlled-lab data;
+public CIC dataset acceptance remains open in [#3](https://github.com/aydsman/ML-DDoS-Detector/issues/3).
+
+## Quick start
+
+**You need Git and Python 3.12.** The local sample dashboard and synthetic replay
+need no VM. Live packet capture and firewall experiments require the isolated
+Linux lab. Each machine has its own virtual environment.
+
+```sh
+git clone --branch development https://github.com/aydsman/ML-DDoS-Detector.git
+cd ML-DDoS-Detector
 ```
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-<!-- GETTING STARTED -->
-## Getting started
-
-Everything needed to run the current feature tests is below. No VM is needed for the feature tests, API planning, or frontend work. Full live capture and Linux firewall integration are tested in the isolated Linux lab described in [the lab setup notes](docs/lab-setup.md).
-
-### Prerequisites
-
-* Python 3.12. The repository's `.python-version` records the shared minor version; that file does not install Python by itself. Use an updated 3.12 patch release for your platform.
-* Git
-
-Each teammate creates their own `.venv` and installs dependencies locally.
-
-### Installation
-
-1. Clone the repository on the `development` branch
-
-   ```sh
-   git clone --branch development https://github.com/aydsman/ML-DDoS-Detector.git
-   cd ML-DDoS-Detector
-   ```
-
-   For an existing checkout, save or commit your local changes first, then:
-
-   ```sh
-   git switch development
-   git pull --ff-only origin development
-   ```
-
-2. Create the virtual environment and install dependencies
-
-   **Windows PowerShell**
-
-   ```powershell
-   py -3.12 -m venv .venv
-   .\.venv\Scripts\python.exe --version
-   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-   ```
-
-   If `py -3.12` cannot find a uv-managed installation, run `py -0p` to list installed runtimes. For the uv-managed Python 3.12.15 installation use `py -V:Astral/CPython3.12.15 -m venv .venv`. If `.venv` already exists, use its Python directly. The explicit executable paths avoid requiring PowerShell activation or execution-policy changes.
-
-   **Linux**
-
-   ```sh
-   python3.12 -m venv .venv
-   ./.venv/bin/python --version
-   ./.venv/bin/python -m pip install -r requirements.txt
-   ```
-
-3. In VS Code, open the repository folder and run `Python: Select Interpreter`. Choose `.venv/Scripts/python.exe` on Windows or `.venv/bin/python` on Linux, and confirm the Git branch is `development`.
-
-### Run the tests
-
-From the repository root:
+<details open>
+<summary><strong>Windows · PowerShell</strong></summary>
 
 ```powershell
-# Windows PowerShell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe --version
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m http.server 8000 --bind 127.0.0.1
+```
+
+If `.venv` already exists, use its interpreter directly. If the launcher cannot
+find Python 3.12, inspect `py -0p` and use the matching installed interpreter;
+for a uv-managed 3.12.15 installation, the launcher form is
+`py -V:Astral/CPython3.12.15 -m venv .venv`. In VS Code, select
+`.venv/Scripts/python.exe` with **Python: Select Interpreter**.
+
+</details>
+
+<details>
+<summary><strong>Linux · shell</strong></summary>
+
+```sh
+python3.12 -m venv .venv
+./.venv/bin/python --version
+./.venv/bin/python -m pip install -r requirements.txt
+./.venv/bin/python -m http.server 8000 --bind 127.0.0.1
+```
+
+Select `.venv/bin/python` in VS Code. Python 3.12 venv support must be installed.
+
+Ubuntu 26.04, which the lab VMs run, has no `python3.12`, so the first command
+fails with `command not found`. Use [uv](https://docs.astral.sh/uv/) instead, as
+in [the lab setup](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/lab-setup.md#detector-runtime-on-the-server):
+
+```sh
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python -r requirements.txt
+uv pip check --python .venv/bin/python
+```
+
+</details>
+
+Open **[the local sample dashboard](http://127.0.0.1:8000/frontend/)**.
+Keep the server running while viewing it; **Ctrl+C** stops it. This address
+works on the computer running the server. The sample loads fabricated data and
+starts no capture, model inference or firewall action.
+
+### Try the backend
+
+From another terminal, using the same environment:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn ddos_detector.api:app --host 127.0.0.1 --port 8002
+```
+
+On Linux, replace the executable with `./.venv/bin/python`. Open
+**[the API-backed dashboard](http://127.0.0.1:8002/frontend/?source=api)**.
+This starts an **empty store**; it does not start capture. To supply model-scored
+records, follow the
+[portable synthetic replay](https://github.com/aydsman/ML-DDoS-Detector/blob/174698b87513525c9611c8dd7d05a6cb31359484/docs/w6-demo-runbook.md#a1-deterministic-replay),
+[monitor guide](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/monitor.md) or [API producer instructions](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/api-contract.md).
+
+For saved team models, install the trusted handoff's `model-requirements.txt`
+and verify artifact hashes. General development dependencies are unpinned;
+a fresh install alone does not establish compatibility with an existing model.
+
+## Verification
+
+Run from the repository root:
+
+```powershell
+# Python suite — Windows
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
 ```sh
-# Linux
+# Python suite — Linux
 ./.venv/bin/python -m pytest -q
+
+# Frontend checks — either platform, with Node.js installed
+node --test tests/frontend-api.mjs tests/frontend-validation.mjs tests/frontend-status.mjs tests/frontend-graphs.mjs tests/frontend-refresh.mjs
 ```
 
-The current tests cover the feature extractor and window grouping, the version-one feature contract checks, packet normalization, the legitimate HTTP client (pacing, error handling and exports), and offline checks for the bounded SYN/UDP scenario runner. Passing them does not validate live scenario delivery, detection, model quality, lab integration, or firewall mitigation. Dependency versions are not locked yet, so installations can resolve different package versions.
+[GitHub Actions](https://github.com/aydsman/ML-DDoS-Detector/actions/workflows/ci.yml)
+checks dependency consistency and runs the Python suite on pushes to
+`development`/`main` and PRs targeting them. Frontend checks run separately.
+Lab/platform-dependent skips remain explicit. Passing software tests does not
+establish traffic-delivery accuracy, unseen model performance or mitigation
+benefit. CI does not deploy or automatically merge the project.
 
-### Automated checks
+## Technology
 
-[GitHub Actions](https://github.com/aydsman/ML-DDoS-Detector/actions/workflows/ci.yml) runs CI on pushes to `development` and `main`, and on pull requests targeting either branch. The workflow uses an isolated Ubuntu runner, reads the Python version from `.python-version`, installs `requirements.txt`, checks dependency consistency, and runs the pytest suite. Passing CI only verifies the tests currently present; it does not replace the isolated lab experiments. No deployment or automatic merge is configured.
+| Layer | Tools |
+| --- | --- |
+| Runtime and ML | Python 3.12 · NumPy · pandas · scikit-learn · joblib |
+| Packet processing | Shared Python extractor · Linux AF_PACKET · PCAP · Scapy/tshark verification |
+| Backend | FastAPI · Uvicorn · bounded in-memory dashboard store · JSONL audit records |
+| Frontend | HTML · CSS · JavaScript · native SVG charts · local Manrope |
+| Lab and enforcement | Ubuntu Linux · VirtualBox · internal lab network · nftables |
+| Quality and collaboration | pytest · Node.js tests · GitHub Actions · GitHub Issues · Trello |
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+## Documentation
 
-<!-- REPOSITORY MAP -->
-## Repository map
+| Start here to… | Guide |
+| --- | --- |
+| Understand the system | [Design](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/design.md) · [API contract](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/api-contract.md) · [Feature contract](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/feature-contract.md) |
+| Build or check the lab | [Lab setup](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/lab-setup.md) · [Traffic scenarios](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/scenarios.md) · [HTTP client](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/http-client.md) |
+| Train or inspect models | [Training](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/training.md) · [Accepted lab baseline](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/week2-pilot-baseline.md) · [Model comparison](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/model-comparison.md) |
+| Run the monitor or dashboard | [Monitor and transfer](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/monitor.md) · [Frontend guide](https://github.com/aydsman/ML-DDoS-Detector/blob/development/frontend/README.md) |
+| Review evidence and policy | [Policy design](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/policy-proposal.md) · [Measurement definitions](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/measurement-formats.md) · [QA plan](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/test-plan.md) |
+| Finish the project | [Remaining team actions](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/remaining-team-actions.md) · [Evaluation plan](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/week5-evaluation-plan.md) · [Rehearsal preparation](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/demo-rehearsal.md) |
 
-Start here if you are not sure where your work belongs. The "Main owner" column follows the roles in the [Team](#team) table.
+<details>
+<summary><strong>Repository map</strong></summary>
 
-| Path | What it is | Main owner |
-| --- | --- | --- |
-| `ddos_detector/` | Python package. Shared code for offline training and live capture. | Vince (feature extraction), Ayden (training, inference, API) |
-| `ddos_detector/features.py` | The single feature extractor and window grouping. Offline and live processing must both use it. | Vince |
-| `ddos_detector/normalize.py` | Shared raw-packet normalization (IPv4 only) for offline PCAP and live capture; skip reasons are counted. | Vince |
-| `ddos_detector/contracts.py` | Version-one feature input checks: exact names, order, finite nonnegative values. | Ayden |
-| `ddos_detector/config.py` | Shared settings (window length, data folder) and the feature name list. | Vince |
-| `ddos_detector/scenarios.py` | Bounded SYN/UDP lab scenarios, offline preview, paced sending, interruption handling and run records. | Mujtaba |
-| `docs/scenarios.md` | Scenario commands, record schema and pending isolated-lab acceptance checks. | Mujtaba, Ali (evaluation review) |
-| `docs/w6-demo-runbook.md` | Chosen demonstration scenarios, pinned replay inputs, offline verification results and the remaining rehearsal/backup-recording steps. | Mujtaba |
-| `ddos_detector/http_client.py` | Legitimate HTTP client: capped rates, local/lab targets, bounded concurrency, epoch timestamps, and incremental draft JSON/CSV exports. See [client instructions](docs/http-client.md). | Mujtaba |
-| `ddos_detector/pcap.py`, `frames.py`, `aggregate.py`, `offline.py` | Classic pcap reader, Ethernet/inbound frame parser, streaming window aggregator, and the offline command-line entry point. | Vince |
-| `ddos_detector/live.py`, `capture.py` | Live pipeline (frames in, window records out, with an unavailable status on capture failure), its replay/live command line, and the Linux AF_PACKET frame source. | Vince |
-| `ddos_detector/monitor.py` | Monitor-only runner: scores each finished window with a saved model and logs predictions to JSONL. Never blocks traffic. | Vince (wiring), Ayden (model and scoring) |
-| `tools/verify_pcap_features.py` | Recomputes every window's features from tshark or scapy output and compares them with the package. | Vince |
-| `tests/` | pytest suite covering feature extraction, window grouping, packet normalization, feature contracts, live and offline capture, HTTP client accounting and exports, and offline scenario checks. | Ali (QA), everyone adds tests for their own code |
-| `docs/design.md` | Design decisions: dataset, 1 second window, feature list, leakage rules, open items. | Ayden, Vince |
-| `docs/policy-proposal.md` | Proposed attribution/block policy, lab interface and allowlist, window rule, SYN/ACK decision (issue #5). Defaults in `docs/policy-defaults.json`. | Vince, Ayden |
-| `docs/test-plan.md` | Week 1 QA scenarios, acceptance checks, prerequisites, and owner review decisions. | Ali |
-| `docs/measurement-formats.md` | Proposed metric definitions, collection methods, and experiment record format. | Ali, component owners review |
-| `docs/templates/run-record.template.json` | Empty experiment record template; real run artifacts remain local and ignored. | Ali |
-| `docs/lab-setup.md` | How to build the isolated three-VM lab, verify capture, and move it to another PC. | Vince |
-| `docs/aadi-handoff.md` | Where Aadi starts on the dashboard and documentation. | Aadi |
-| `docs/dashboard-plan.md` | Backend and dashboard planning agreement. | Ayden, Aadi |
-| `docs/api-contract.md` | Proposed API field contract. Takes precedence over older examples. | Ayden |
-| `docs/api-examples.json` | Mock JSON responses for building the dashboard. | Ayden, Aadi |
-| `frontend/` | Local mock dashboard; see [startup and checks](frontend/README.md). | Aadi |
-| `docs/report-outline.md` | Report outline, contributor responsibilities, and evidence checklist. | Aadi, all contributors |
-| `docs/contributions/` | Per-contributor report drafts (lab and packet processing, ML methodology, traffic and mitigation). | Each author |
-| `CLAUDE.md` | Guidance for AI coding assistants: commands, architecture, deliberate design choices and lab rules. Keep it in step with this README. | Whole team |
-| `.github/workflows/ci.yml` | GitHub Actions CI. | Whole team |
-| `requirements.txt` | Python dependencies. `.python-version` records Python 3.12. | Whole team |
-| `data/` | Local datasets and captures. Gitignored, so it will not appear in a fresh clone. | Local only |
-
-Not in the repository yet: live packet capture, model training, the backend API, firewall mitigation, and experiment scripts. Add new code under `ddos_detector/` unless the team agrees otherwise, and mention the new file in this table.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-<!-- USAGE -->
-## Usage
-
-There is no end-to-end pipeline to run yet. What you can do today:
-
-* Run the feature-extraction tests (see [Run the tests](#run-the-tests)).
-* Preview the [bounded SYN/UDP scenarios](docs/scenarios.md) offline. Live sending is restricted to the isolated Linux attacker VM. Vince's lab recheck of Ctrl+C during ARP and the evaluation-format review remain pending.
-* Review the [QA test plan](docs/test-plan.md) and [measurement formats](docs/measurement-formats.md) before recording experiment results. Later collection decisions and lab evidence remain pending.
-* Try the [HTTP client locally](docs/http-client.md), with a configurable request rate and duration and optional JSON/CSV exports. PR #7 is merged after review; retain each lab run's tested revision and evidence.
-* Build the isolated lab and verify packet capture with [the lab setup notes](docs/lab-setup.md).
-* Build the dashboard against the mock responses in [`docs/api-examples.json`](docs/api-examples.json), starting from [Aadi's handoff](docs/aadi-handoff.md). See also the [backend and frontend planning draft](docs/dashboard-plan.md) and the [API field contract](docs/api-contract.md).
-
-### Offline extraction and verification
-
-Extract per-window features from a saved classic Ethernet pcap (pcapng must be converted first, e.g. `editcap -F pcap in.pcapng out.pcap`):
-
-```powershell
-.\.venv\Scripts\python.exe -m ddos_detector.offline capture.pcap --victim 10.10.10.10 --window 1 --out records.csv
+```text
+ddos_detector/       Shared capture, features, models, monitor, API and firewall code
+frontend/            Dashboard and local visual assets
+tests/               Python and frontend checks; small synthetic fixtures
+tools/               Data preparation, comparisons, benchmarks and review helpers
+docs/                Contracts, lab guides, bounded evidence and contributor notes
+AGENTS.md            Owner-approved completion instructions for coding assistants
+.github/workflows/   Continuous integration
+data/                Private local datasets and captures — ignored by Git
+results/             Generated models, run logs and evaluations — ignored by Git
 ```
 
-It prints windows, packets, skip counts by reason and `late_dropped`; `--out` (`.csv` or `.jsonl`) is optional and nothing is written without it. Columns: `window_start`, `window_end` (epoch seconds), the 12 features in contract order, `packet_count`, `capped`, `untracked_source_packets`. Only IPv4 packets addressed to the victim count. A bad pcap exits with code 2. Empty windows are not written, because the aggregator cannot tell a quiet link from a capture gap.
+Core paths: `frames.py` → `normalize.py` → `aggregate.py` → `features.py`;
+`training.py` / `training_data.py` handle saved models; `monitor.py` produces
+scored records; `api.py` serves dashboard state; `firewall*.py` handles the
+scoped manual lifecycle. `docs/feature-contract.json` records feature order and
+`docs/api-examples.json` provides the fabricated dashboard fixture.
 
-To check the output against an independent computation (tshark by default; set `TSHARK` or pass `--tshark` if it is not in `C:\Program Files\Wireshark`):
+`AGENTS.md` and `CLAUDE.md` record coding-assistant conventions; `.python-version` selects
+the shared Python minor version. Automatic enforcement code currently lives
+on the separately reviewed #47 branch.
 
-```powershell
-.\.venv\Scripts\python.exe -m tools.verify_pcap_features capture.pcap
-.\.venv\Scripts\python.exe -m tools.verify_pcap_features --engine scapy capture.pcap
-```
+</details>
 
-Both references skip IPv4 records whose Total Length is smaller than their own header (the package's `bad_length`) and keep valid truncated captures and non-first fragments with their declared length and unknown TCP flags. The scapy engine prints each skipped packet; tshark does not output such records at all, so it prints nothing for them.
-
-Raw captures stay under the gitignored `data/` folder and are never committed; tests that need real captures or tshark skip themselves when they are absent.
-
-### Live capture
-
-`ddos_detector/live.py` feeds raw Ethernet frames through the same frame parser, skip counters and window aggregator as the offline command, so identical frames give identical records (checked by `tests/test_live.py` on the synthetic and lab pcaps).
-
-Replay a saved pcap through the live pipeline (works on Windows, needs no privileges or network):
-
-```powershell
-.\.venv\Scripts\python.exe -m ddos_detector.live --replay data\lab-runs\pr16-syn-run1\syn1.pcap --out records.jsonl
-```
-
-Capture on a Linux VM (AF_PACKET, standard library only; needs root or CAP_NET_RAW, and the repository copied into a Python 3.12+ environment). This has not been run live yet:
-
-```sh
-sudo ./.venv/bin/python -m ddos_detector.live --interface enp0s8 --victim 10.10.10.10 --duration 60 --out records.jsonl
-```
-
-Windows close once a packet or the clock passes their end plus `grace_seconds`, so a quiet link still closes windows. Records are written as they close, only when `--out` is given. On stop, the window still in progress is dropped rather than emitted half-measured.
-
-If the frame source fails, the status becomes `unavailable`: windows with incomplete coverage are discarded, nothing is zero-filled, and the gap (start, reason, discarded windows) is reported. The command then exits with code 1. Unavailable data is not the same as measured zero traffic; see the feature contract.
-
-### Monitor-only run
-
-Scores each window with a saved model and appends one JSON line per window to a new log file. It never touches a firewall. The log refuses to overwrite an existing file, and the run refuses to start on an unusable model.
-
-Replay a saved pcap (any OS; the model folder comes from the training commands above):
-
-```powershell
-.\.venv\Scripts\python.exe -m ddos_detector.monitor --replay capture.pcap --model results\w2-demo-model --log predictions.jsonl --victim 10.10.10.10
-```
-
-Live on the Linux VM (root or CAP_NET_RAW; **not yet run on a real interface**). Stop with Ctrl+C or `--duration`:
-
-```bash
-sudo ./.venv/bin/python -m ddos_detector.monitor --interface enp0s8 --model results/w2-demo-model --log predictions.jsonl --victim 10.10.10.10 --duration 60
-```
-
-Each line has `window_start`, `window_end`, `packet_count`, `scored`, `attack_score`, `predicted_attack`, `decision_threshold`, `model_sha256`, `processing_delay_s` (live only; `null` on replay) and `scoring_s`. A window that cannot be scored has `scored: false` and a reason. Processing backlog is not measured yet. A demo model is synthetic, so its scores only check the wiring.
-
-Usage examples for live capture, training, and mitigation will be added as those parts land.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-<!-- ROADMAP -->
-## Roadmap
-
-- [x] Design decisions: dataset, 1 second window, feature list, leakage rules
-- [x] Shared feature extractor with tests, and CI
-- [x] Isolated three-VM lab with verified packet capture
-- [ ] Legitimate-traffic generator on the client VM
-- [ ] Bounded SYN/UDP scenarios verified in the lab (runner and offline tests implemented)
-- [ ] PCAP reader and labelling
-- [ ] Offline Random Forest model, then MLP comparison
-- [ ] Live capture on the protected server
-- [ ] Backend API
-- [ ] iptables mitigation with block expiry and cleanup
-- [ ] Dashboard
-- [ ] Four-way experiment: no defense, monitor-only, simple rules, ML mitigation
-- [ ] Final report and presentation
-
-Weekly packages and deadlines are tracked on the [Trello board](https://trello.com/b/7nOJyLqY/ml-ddos-detector). Technical decisions and bugs go in [GitHub Issues](https://github.com/aydsman/ML-DDoS-Detector/issues).
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-<!-- CONTRIBUTING -->
-## Contributing
-
-Use Trello to assign and track tasks, and GitHub Issues for technical decisions and bugs:
-
-**Backlog -> Ready -> In progress -> Review/testing -> Done**
-
-Each task has one accountable owner, a deadline, a deliverable, dependencies, and a verifiable completion condition. Aim for one to three working sessions per task and review the board twice a week.
-
-Work and integration happen on `development`. Once changes have been tested and reviewed, promote them to `main` through a pull request. `main` contains the tested version.
-
-**Promotion schedule:** At each weekly milestone, open a `development` -> `main` pull request once the milestone's required task PRs are reviewed and merged and the combined checks pass. A date alone does not trigger a merge: unresolved required work or failing checks postpones promotion. Keep incomplete features on their task branches and record later-scope work explicitly. Promotion requires review and passing CI; it is not an automatic deployment. Keep both permanent branches.
-
-Policy selected by Ayden in [issue #14](https://github.com/aydsman/ML-DDoS-Detector/issues/14).
-
-1. Pull the latest `development`
-2. Create your feature branch (`git switch -c feature/short-name`)
-3. Commit your changes with a clear message
-4. Push the branch and open a pull request into `development`
-5. Wait for CI to pass and for a teammate to review
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-<!-- TEAM -->
 ## Team
 
-| Member | Role | Responsibilities |
+| Member | Role | Focus |
 | --- | --- | --- |
-| Ayden | Lead Architect and ML Server Engineer | Architecture, training, inference, mitigation policy, backend API |
-| Aadi | Documentation and Frontend Engineer | Dashboard, documentation, report coordination, presentation materials |
-| Mujtaba | Client and Mitigation Engineer | Legitimate and controlled attack traffic, firewall enforcement, block expiry and cleanup |
-| Ali | QA and Performance Engineer | Testing, experiment ground truth, measurements, charts and evaluation results |
-| Vince | Infrastructure and Integration Engineer | Linux VM network, packet capture, shared feature extraction and deployment integration |
+| **Ayden** | Lead Architect & ML Server Engineer | Architecture, training, inference, source policy and backend API |
+| **Aadi** | Documentation & Frontend Engineer | Dashboard, documentation, report coordination and presentation materials |
+| **Mujtaba** | Client & Mitigation Engineer | Legitimate/controlled attack traffic, enforcement, expiry and cleanup |
+| **Ali** | QA & Performance Engineer | Tests, ground truth, measurements, charts and independent result review |
+| **Vince** | Infrastructure & Integration Engineer | Linux VM network, capture, shared extraction and deployment integration |
 
-Each member writes the explanation of their own component. Aadi assembles and edits the report.
+Each member authors their own final report contribution; Aadi coordinates
+assembly. The final course report is team-written. Repository review notes and
+generated reference drafts are not the submitted report.
 
-Project link: [github.com/aydsman/ML-DDoS-Detector](https://github.com/aydsman/ML-DDoS-Detector)
+## Contributing
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+```text
+task branch → reviewed PR → development → tested milestone PR → main
+```
 
-<!-- LAB SCOPE -->
-## Lab scope
+Pull the latest `development`, use a short task branch, and open a PR back to
+`development`. A teammate reviews the changes and CI must pass. Promote a
+weekly milestone only when its required PRs and combined checks are complete;
+a calendar date alone does not trigger promotion or deployment. Keep both
+permanent branches. See [the agreed workflow](https://github.com/aydsman/ML-DDoS-Detector/issues/14).
 
-Traffic generation and mitigation experiments are intended for the isolated project lab only. Never send attack traffic to anything outside the lab network.
+Tasks move through **Backlog → Ready → In progress → Review/testing → Done**
+on [Trello](https://trello.com/b/7nOJyLqY/ml-ddos-detector). Use
+[GitHub Issues](https://github.com/aydsman/ML-DDoS-Detector/issues) for technical
+decisions, defects and verifiable acceptance evidence.
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+## Lab scope and data
 
-<!-- ACKNOWLEDGMENTS -->
-## Acknowledgments
+Traffic generation and firewall experiments belong only on the isolated project
+network. The management interface is outside capture/block scope. Raw PCAPs,
+datasets, model packages, VM images, full run logs and group-sharing Word files
+stay in the private handoff or ignored local directories. Commit code, bounded
+review records and non-sensitive documentation assets.
 
-* [Best-README-Template](https://github.com/othneildrew/Best-README-Template) for the README layout
-* [CIC-DDoS2019](https://www.unb.ca/cic/datasets/ddos-2019.html) for the dataset used in training
+---
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-<!-- MARKDOWN LINKS & IMAGES -->
-[Python-badge]: https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white
-[Python-url]: https://www.python.org/
-
-## Feature contract
-
-See [the version-one ML feature contract](docs/feature-contract.md) and [ordered machine-readable feature definitions](docs/feature-contract.json) for component boundaries, feature order/types/units, and missing-data rules. This is a design draft pending the capture/dataset checks in issue #5 and Aadi's frontend review.
-
-See [Ayden's week-one status](docs/week1-status.md) for prepared deliverables and explicit remaining dependencies, and [dataset selection/label rules](docs/dataset-plan.md) before starting training.
-
-### Week 2 measurement and fixture checks
-
-Ali's [baseline collection and review guide](docs/week2-baselines.md) provides repeated
-legitimate-client collection, JSON/CSV validation and per-run success/latency
-statistics. [Saved synthetic packet fixtures](docs/week2-feature-fixtures.md) have
-independently calculated expectations for all twelve features. Actual VM baseline
-and paired lab-capture evidence remain required before the Week 2 QA card is complete.
-
-### Offline baseline training (Week 2)
-
-See [the training guide](docs/training.md) for labelled-window preparation, deterministic Random Forest training, validation metrics and model save/reload. A synthetic demo checks the code without downloading data. Verified data/labels/splits and extraction evidence are still required before real training or accuracy claims.
-
-### Monitor-only scoring
-
-See [the monitor runner and backend handoff](docs/monitor.md) for replay/live entry points, typed audit records, failure semantics and the direct-state-store integration decision. This remains monitor-only; no API or firewall connection is claimed.
+<p align="center">
+  <strong>COMP-3670 · ML-DDoS-Detector</strong><br>
+  <sub>Shared measurements. Traceable decisions. Explicit limitations.</sub><br><br>
+  <a href="#readme-top">Back to top ↑</a>
+</p>
