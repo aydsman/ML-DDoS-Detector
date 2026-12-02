@@ -25,7 +25,7 @@ known requirements. See [the course review](aadi-review-package.md#course-guidel
 - Figures 1 and 2: historical mock UI screenshots; no experimental values inferred.
 - Figure 3: Ali's archived benign service figure; requested and achieved rates remain distinct.
 - Tables: S2 confusion counts/F1, laptop inference timing, actual benign HTTP attempts/latency/rates, final-outcome status.
-- [Presentation outline](aadi-review-package.md#presentation-sequence): ten sections; saved deck is linked in that handoff. Timing remains provisional pending course instructions.
+- [Presentation outline](aadi-review-package.md#presentation-sequence): ten sections; saved deck is linked in that handoff. The course requires one eight-minute presenter; use the existing timed rehearsal plan and verify the actual PPT/export and delivery.
 - [Setup/user guide](setup-user-guide.md) and contributor attribution are available for review.
 
 ## Missing evidence and corrections
@@ -36,7 +36,7 @@ known requirements. See [the course review](aadi-review-package.md#course-guidel
 | Original held-out S3 results | Team freeze/prior-attempt confirmation #65; approved operator | Withheld, never replaced by S2 or new policy sessions |
 | Source policy approval and Linux lifecycle acceptance | Ayden #50; Vince/Mujtaba #49/#51 | Candidate-window evidence only; no live effectiveness claim |
 | Matched four-mode service results | Ali with workload/runtime owners | Explicitly not measured; no improvement percentage |
-| Capture provenance/runtime age under attack load | Vince and source owners | Raw recount, clock stability, drops/backlog limits retained |
+| Capture provenance/runtime age under attack load | Owner recount in #66; Ali independent review needs private access | Original policy and attack-load monitor files are supplied and owner-recounted; retain clock, drops/backlog and post-run revision limits |
 | W4 current-state/control integration | PR #68 owner wiring and Linux checks | Simulation and pending runtime acceptance identified |
 | Final build numerical audit and approvals | Ali plus all contributors after revision freeze | Checkpoint only, no final sign-off |
 | Rehearsal, recording, final Word layout and submission | W6 owner reviews and actual rubric | Separate finalization gates, not claimed by W5 assembly |

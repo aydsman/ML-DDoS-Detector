@@ -45,7 +45,7 @@ Keep raw captures/models and generated output outside Git.
 
 ## Portable synthetic demonstration
 
-Follow [A1 in the verified demo runbook](w6-demo-runbook.md#a1-deterministic-replay). It creates synthetic training input and a separate synthetic model, replays the fixed repository fixture, and serves the completed audit. Use a new output directory and log for each run; do not overwrite retained evidence or use original S3.
+Follow [A1 in the verified demo runbook](https://github.com/aydsman/ML-DDoS-Detector/blob/174698b87513525c9611c8dd7d05a6cb31359484/docs/w6-demo-runbook.md#a1-deterministic-replay). It creates synthetic training input and a separate synthetic model, replays the fixed repository fixture, and serves the completed audit. Use a new output directory and log for each run; do not overwrite retained evidence or use original S3.
 
 Then open `http://127.0.0.1:8002/frontend/?source=api`. The server must remain running while the browser is used. Each teammate runs their own server; another person's localhost is not a shareable URL. Stop the foreground server with Ctrl+C. A1 must be labelled synthetic and historical, including in screenshots and narration.
 
@@ -61,7 +61,7 @@ Then open `http://127.0.0.1:8002/frontend/?source=api`. The server must remain r
 
 Use [live API operation](monitor.md#live-capture-with-the-dashboard) on the verified Linux server. Confirm topology with Vince first: protected `10.10.10.10`, legitimate client `10.10.10.20`, simulator `10.10.10.30`, lab `enp0s8`; management/NAT is separate. Use the trusted model and a new log. Saved audits use `./.venv/bin/python -m ddos_detector.api --audit-log PATH --port 8002` on Linux, or `.\.venv\Scripts\python.exe` with the same arguments on Windows, and remain recorded/historical. Activation is not assumed.
 
-No lab activity is performed by this guide. A2/live results and enforcement segment B need owner acceptance; follow [the runbook](w6-demo-runbook.md) and [release checklist](final-handoff-checklist.md).
+No lab activity is performed by this guide. A2/live results and enforcement segment B need owner acceptance; follow [the tested runbook](https://github.com/aydsman/ML-DDoS-Detector/blob/174698b87513525c9611c8dd7d05a6cb31359484/docs/w6-demo-runbook.md) and [release checklist](final-handoff-checklist.md).
 
 ## Troubleshooting
 

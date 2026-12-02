@@ -47,6 +47,15 @@ requires separate formatting and inspection against the received guideline. The 
 Ayden's current Pages connection; the ten-slide repository outline was available
 for technical review, while direct artifact inspection/sharing remains pending.
 
+Latest owner follow-up: #61/#62/#54 are merged, with independent approval for
+the #62 setup and #54 offline exporter/clock fixes. The repository outline below
+is refreshed for the actual owner raw/runtime recount; the saved private deck
+has not been edited or inspected by this follow-up. Aadi must export/share and
+refresh that actual PPT. No generated report source or Word export was rewritten.
+Ali's private original/model access and independent numerical acceptance remain
+open. Combined development `8916464` passes 641 Python / 39 frontend checks
+with four optional Python skips; this is separate from the older branch checkpoint.
+
 Regression checkpoint on this documentation branch: 597 Python tests passed, 4 skipped; all 39 frontend checks passed. This is a pre-review checkpoint, not a final-build sign-off. Report numbers were checked for consistent transcription against the contributor records, not remeasured from raw experiments. Final independent numerical approval remains Ali's task.
 
 ## Presentation sequence
@@ -56,7 +65,7 @@ Regression checkpoint on this documentation branch: 597 Python tests passed, 4 s
 3. Shared pipeline: PCAP/Linux capture, one-second windows, audit/API/dashboard.
 4. S2 validation: RF/MLP TN 300, TP 250 and no errors; rate TN 296, FP 4, TP 250. S3 is not reported.
 5. Different timing boundaries: RF/MLP laptop medians 21.807/1.162 ms; archived benign 418/418 attempted HTTP responses, 173 scored windows with no alerts. No mitigation-benefit claim.
-6. Bounded policy evidence: 1,863 reproduced scores, 47 matching inventory files, 61 benign live windows with no alerts. Raw recount and attack-load runtime remain pending.
+6. Bounded owner policy/runtime evidence: 50 original + 35 runtime inventory files match; raw packets reproduce 1,863 policy and 701 attack-load monitor windows. Runtime client has 14,000/14,000 successful responses; processing-delay median/p95/max is 1.007/1.042/1.051 s including grace. These are owner-recounted monitor-only observations; Ali's independent original/model review needs access, and clock/backlog/revision limitations remain.
 7. W4 support: PR #68 supplies an opt-in bridge and labelled simulation; runtime wiring and independent Linux acceptance remain pending. No historical record is displayed as current protection.
 8. Portable A1 demonstration: synthetic model/replay, historical API data. A2/B require lab acceptance.
 9. Final gates: team-authored report in the supplied format, PPT/eight-minute delivery, S3/release freeze or disclosed limits, independent acceptance and numerical audit.

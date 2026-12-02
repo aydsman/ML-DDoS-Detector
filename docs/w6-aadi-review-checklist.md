@@ -38,7 +38,7 @@ Local handoff files: `output/documents/ML-DDoS-Detector-report-review.docx` and 
 | Owner | Outstanding action |
 | --- | --- |
 | Aadi / course coordinator | Apply the received guideline and team-authorship requirement; confirm the unstated citation/file/deadline details. |
-| Ayden | Technical review of PR #67, agree final scope and freeze revision after reviewed merges. |
+| Ayden | Owner technical review is recorded on #67 and stale checklist/outline status refreshed; actual deck inspection, final scope and release freeze remain pending. |
 | Ali | Independently verify assembled numbers and run final regression against that frozen revision. |
 | Vince | Confirm infrastructure narrative, fresh setup and actual Linux runtime acceptance. |
 | Mujtaba | Confirm lifecycle wording, workload evidence and accepted demonstration scope. |

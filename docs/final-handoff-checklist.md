@@ -29,11 +29,17 @@ exact cutoff time, presentation date/time or upload/package formats.
 - Demo #63 is merged into development after Vince approved its exact head and
   the owner repeated A1 (78 focused tests, reproducible synthetic model/replay,
   frontend and four API routes HTTP 200). This is preparation, not A2/B acceptance
-  or a completed recording. Setup #62 and checksum correction #61 await Ali's
-  independent re-review of the owner-authored fixes.
-- The December 1 source handoff review verifies 47 supplied inventory entries
-  and workload/clock evidence, plus the 61-window benign runtime log. Independent
-  packet recount and attack-load runtime evidence remain outstanding.
+  or a completed recording. #61 is owner-merged, while setup #62 and offline
+  exporter/clock #54 are independently approved and merged.
+- The latest owner #66 review checks all 50 original plus 35 runtime inventory
+  files, recreates 1,863 policy and 701 runtime windows from original packets,
+  and retains clock/provenance/workload limits. Ali's independent original-byte,
+  model and numerical review needs private access; the verified package is
+  uploaded to Ayden's Restricted Drive folder, awaiting Ali's actual account.
+- Current combined development `8916464` passes 641 Python tests (4 optional
+  skipped), 39 frontend checks and synthetic A1/HTTP verification. Its portable
+  189-file source ZIP matches every Git blob. See merged #70 for the bounded
+  owner record. This does not certify this documentation branch or final build.
 
 ## Required before final release
 
