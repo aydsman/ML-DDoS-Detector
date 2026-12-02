@@ -19,6 +19,10 @@ Coordinator/editor: Aadi. Week 1 draft, October 26, 2026. Confirm the instructor
 | 12. Conclusion | Verified achievements, limitations, future work | Aadi; all review |
 | References and appendices | Citations, run instructions, configuration, feature/API definitions, test evidence, contribution table | Everyone; Aadi consolidates |
 
+## Consolidated review draft, November 30
+
+[The technical report draft](project-report-draft.md) consolidates available component evidence for Aadi to edit. [The new policy evidence review](policy-evidence-owner-review.md) distinguishes reproduced saved-window results from unapproved live settings. [The final handoff checklist](final-handoff-checklist.md) records actual owners and remaining release gates. These are review material, not final submission acceptance.
+
 ## Contribution handoff
 
 [Ali’s experimental method, available results, and figure](contributions/ali-evaluation.md) are ready for report sections 9 and 10. Preserve the observed-load denominators and the distinction between monitored benign runs, validation and final evaluation.

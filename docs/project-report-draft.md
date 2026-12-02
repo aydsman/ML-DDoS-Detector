@@ -1,0 +1,270 @@
+# ML-DDoS-Detector: technical report draft
+
+COMP-3670 team project. Consolidated November 30, 2026 by Ayden with Codex
+assistance from the existing contributor sections. Contributors: Ayden, Aadi,
+Mujtaba, Ali and Vince. Aadi remains the report editor.
+
+**Review draft, not a final approved submission.** This draft describes the
+implemented prototype and available measurements. The course rubric, final
+format, citations, submitted code revision, final classifier evaluation,
+integrated mitigation acceptance and presentation recording still require
+completion or explicit limitation statements. The review basis is development
+`fa01132`, with later proposed documentation/evidence identified by PR number.
+
+## Abstract
+
+The project implements a local network-observability prototype for detecting
+aggregate SYN/UDP attack activity and preparing temporary source-scoped
+mitigation in an isolated Linux lab. A shared packet-processing path extracts
+twelve features from inbound IPv4 traffic in epoch-aligned one-second windows.
+A saved Random Forest supplies aggregate predictions to a read-only API and
+four-view dashboard. A scaled MLP and an aggregate rate rule provide offline
+comparisons. A separate nftables adapter implements verified temporary blocks
+and recovery bookkeeping; the automatic source-policy runner remains under
+review and monitor-only by default.
+
+Both learned models classified all 550 eligible S2 validation windows correctly
+in the narrow controlled-lab split. These validation results are not final-test
+accuracy or evidence of real-world generalization. Three archived benign runs
+recorded 418 successful HTTP responses in 418 attempts and 173 scored windows
+without alerts. Newly supplied policy-session exports passed bounded owner
+reconciliation and score reproduction, but do not establish live mitigation
+benefit. Original classifier S3, matched four-mode experiments and final live
+acceptance remain pending. This report therefore distinguishes working
+components and measured integration from the unfinished end-to-end evaluation.
+
+## 1. Objective and scope
+
+The intended end-to-end demonstration is normal traffic, an independently
+recorded incident, aggregate detection, justified source attribution, a
+firewall-confirmed temporary block and measured legitimate-client recovery.
+An aggregate attack score alone does not identify which source should be
+blocked. Source rules, protected addresses and actual enforcement observations
+are separate parts of the design.
+
+All live experiments belong to the isolated lab. The implemented scope is
+inbound IPv4 TCP, UDP and ICMP addressed to the protected server. SYN/UDP are
+the studied incident classes. The project does not establish general protection
+against all DDoS traffic, distributed/spoofed sources or internet-scale attacks.
+
+## 2. Architecture and implementation
+
+```mermaid
+flowchart LR
+  P[Saved PCAP or Linux lab capture] --> F[Shared frame selection and normalization]
+  F --> W[Epoch-aligned one-second windows]
+  W --> M[Saved aggregate-window classifier]
+  M --> A[Read-only API and four-view dashboard]
+  W --> S[Separate per-source diagnostics]
+  M --> Q[Source policy: draft, settings unapproved]
+  S --> Q
+  Q --> N[Scoped nftables lifecycle: live automatic acceptance pending]
+```
+
+`pcap.py` reads saved captures, while `capture.py` supplies Linux AF_PACKET
+frames. Parsing, normalization, aggregation and feature arithmetic are shared
+between offline and live paths. Selection/skip reasons and bounded source
+state prevent silent expansion of the input scope. Packet size is IPv4 Total
+Length, including IP/transport headers and excluding link-layer headers.
+
+Windows are start-inclusive/end-exclusive, aligned to Unix seconds, with a
+one-second grace period. Missing observations are not fabricated as zero
+traffic. Capped or incomplete windows retain their limitations and are not
+treated as valid model inputs. See the [feature contract](feature-contract.md)
+and [design](design.md) for exact definitions.
+
+The twelve fixed feature names are `packet_rate`, `byte_rate`, `syn_count`,
+`syn_ack_ratio`, `syn_no_ack_share`, `pkt_size_mean`, `pkt_size_std`,
+`unique_src_ips`, `src_ip_entropy`, `tcp_share`, `udp_share` and `icmp_share`.
+IPs, ports and timestamps are not model features. Per-source packet/SYN
+diagnostics remain outside that model vector.
+
+The dashboard provides Overview, Traffic, Detections and Blocks. It preserves
+units, exact values, gaps, sample/replay provenance, stale data and connection
+failure. Historical block records are not proof that a firewall rule remains
+active. Its current monitor-only API does not yet consume automatic enforcement
+state; that integration remains a separate handoff.
+
+## 3. Lab and reproducibility
+
+The lab uses protected server `10.10.10.10`, legitimate client `10.10.10.20`
+and controlled simulator `10.10.10.30` on the VirtualBox internal network.
+`enp0s8` is the lab interface. `enp0s3` is management/NAT and is excluded from
+capture/enforcement scope. Vince owns topology, capture and environment records;
+Mujtaba owns workload and firewall components. Actual experiment environments
+must retain their own revision and VM settings rather than combining facts
+from different runs.
+
+Python 3.12 is the project runtime. The trusted saved-model package requires
+NumPy 2.5.4, scikit-learn 1.9.1, SciPy 1.18.1 and joblib 1.6.0. A fresh
+unpinned install can be incompatible, so the restricted handoff requirements
+must be installed into the same venv used by the monitor. See [lab setup](lab-setup.md),
+[monitor operation](monitor.md) and setup correction
+[#62](https://github.com/aydsman/ML-DDoS-Detector/pull/62).
+
+Original raw lab captures were lost in the November 21 host reset. Reviewed
+window exports, the split manifest, model packages and selected reconciliation
+evidence survive. Their identities remain checkable, but full original capture
+re-extraction cannot be claimed. New policy sessions use new identities and do
+not replace original classifier S1/S2/S3. Raw data/models remain outside Git.
+
+## 4. Data, models and leakage control
+
+The accepted controlled-lab baseline uses whole-session S1 training, S2
+validation and original S3 held-out assignments. Training has 553 eligible
+windows; S2 has 550. Boundary/mixed/unknown and invalid/capped records follow
+the reviewed exclusions. Whole sessions remain separate; preprocessing is
+fitted only on training rows.
+
+The Random Forest uses 100 trees, seed 3670, balanced class weights, one worker
+and threshold 0.5. The comparison pipeline fits a StandardScaler and a
+16-unit MLP on training data. Its declared validation threshold candidates
+tie, selecting 0.5 under the fixed tie breakers. The aggregate rate comparison
+uses strict `packet_rate > 42`, derived from the highest benign training rate.
+That aggregate cutoff is not a source-blocking threshold.
+
+The current recommendation is to retain the existing Random Forest integration
+and report MLP/rate comparisons. This favors the exercised monitor/API path,
+not greater accuracy or lower latency. Final pre-S3 selection and the approved
+freeze remain unresolved. Team prior-attempt confirmation is tracked in
+[#65](https://github.com/aydsman/ML-DDoS-Detector/issues/65).
+
+CIC-DDoS2019 remains a separate unaccepted data source under
+[#3](https://github.com/aydsman/ML-DDoS-Detector/issues/3). The controlled-lab
+results must not be described as CIC-trained or as a completed public benchmark.
+
+## 5. Results supported by the current evidence
+
+### 5.1 S2 validation
+
+| Method | TN | FP | FN | TP | Validation F1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Random Forest, 0.5 | 300 | 0 | 0 | 250 | 1.0000 |
+| Scaled MLP, 0.5 | 300 | 0 | 0 | 250 | 1.0000 |
+| Aggregate rate >42 packets/s | 296 | 4 | 0 | 250 | 0.9921 |
+
+The rate rule's benign false-positive rate is 4/300, or 1.33%. The learned-model
+tie on one selected validation session does not establish superior generalization.
+Source: [model comparison](model-comparison.md).
+
+### 5.2 Existing inference timing
+
+| Method | Warm calls | Median | p95 |
+| --- | ---: | ---: | ---: |
+| Random Forest | 2,750 | 21.807 ms | 38.519 ms |
+| Scaled MLP | 2,750 | 1.162 ms | 2.195 ms |
+
+These November 21 i7-8650U Windows-laptop measurements time warm batch-size-one
+prediction; they exclude capture, window accumulation, feature extraction,
+validation/logging, API delivery and firewall work. Background load/power state
+were uncontrolled. They are not VM or end-to-end latency. Source:
+[benchmark record](reviews/inference-benchmark-2026-11-21.json).
+
+### 5.3 Archived benign monitor/API integration
+
+| Run | HTTP 200 / attempts | Successful-response p50 / p95 | Achieved requests/s |
+| --- | ---: | --- | ---: |
+| 01 | 205/205 | 2.17 / 3.65 ms | 2.53 |
+| 02 | 113/113 | 2.27 / 4.18 ms | 1.59 |
+| 03 | 100/100 | 2.28 / 3.85 ms | 2.00 |
+
+All three configured 5 requests/s, but actual achieved workloads differed and
+lag skips were recorded. Across them, 173 windows were scored without alerts.
+The 418/418 fraction describes completed attempts, not all intended scheduled
+work. These runs establish bounded benign integration; they are not a matched
+attack/mitigation comparison. Source: [Ali's evaluation](contributions/ali-evaluation.md).
+
+### 5.4 New policy-session review
+
+The owner independently reconciled the supplied November 28 export archive and
+reproduced all 1,863 supplied model scores from its feature vectors. Calibration
+A has 533 eligible benign/311 attack windows and 87 excluded windows; validation
+B has 534 benign/318 attack and 80 excluded. All eligible windows agree with
+their supplied binary labels at the fixed model threshold. Underlying packet
+ground truth was not independently reconstructed from the four-file ZIP.
+
+On December 1, the owner also checked the separate source handoff: 47 supplied
+inventory files match their recorded hashes, all 12 attack CSVs reconcile with
+run summaries, and both client CSVs contain 18,600 successful responses. The
+supplied ten packet-reconciliation rows agree with exports/sender logs; raw
+PCAP bytes were not supplied, so the independent packet recount remains pending.
+A's after-clock check is 66.74 minutes after its last packet. The incomplete
+incident journal and endpoint NTP/clock snapshots do not establish continuous
+clock stability. The separate benign-only live log has 61 scored windows and
+zero alerts, with processing delay min/median/max 1.008/1.009/1.228 s and scoring
+2.4/2.6/5.6 ms. These measures have different boundaries; no attack-load age,
+backlog or kernel-loss result is established. See the
+[source review record](reviews/owner-policy-source-review-2026-12-01.json).
+
+Two illustrative, unapproved source-policy settings each qualify all six
+recorded incidents per session under the three-consecutive-window rule; the
+unset baseline and a stricter sensitivity control qualify none. No protected
+client qualifies. These are saved-window policy candidates, not actual block
+requests or measured firewall outcomes. There is no benign UDP/ICMP or diverse
+non-allowlisted client population supporting a general false-block claim.
+See [the complete owner review](policy-evidence-owner-review.md).
+
+### 5.5 Software regression
+
+Ali's [November 30 checkpoint](reviews/ali-week6-regression-2026-11-30.json)
+records 594 Python passes/seven optional skips and 39 frontend passes on macOS.
+The owner reproduced 597 Python passes/four skips and all 39 frontend checks on
+Windows while reviewing #64; dependency checks passed. Counts differ by optional
+platform coverage. Skips are unavailable coverage, not Linux lab acceptance.
+
+## 6. Mitigation and experiment status
+
+The manual adapter owns a dedicated nftables table and verifies scoped install,
+removal and expiry observations. A persistent journal retains reservations and
+original deadlines through recovery; uncertain outcomes remain unresolved.
+A crash can leave rules present until the recovery process runs. This is not
+kernel-side autonomous expiry. The draft automatic runner is
+[#47](https://github.com/aydsman/ML-DDoS-Detector/pull/47).
+
+The planned comparison is no defense, monitor-only, rule-based mitigation and
+ML mitigation under matched actual workloads, reset conditions and instrumentation.
+Those matched trials are not complete. Source settings, maximum window age,
+independent Linux lifecycle acceptance and confirmed-event dashboard integration
+remain gated by [#49](https://github.com/aydsman/ML-DDoS-Detector/issues/49),
+[#50](https://github.com/aydsman/ML-DDoS-Detector/issues/50) and
+[#51](https://github.com/aydsman/ML-DDoS-Detector/issues/51).
+
+| Required final outcome | Current status |
+| --- | --- |
+| Original S3 RF/MLP/rate results | Withheld pending #65 and approved freeze |
+| Live false blocks, install delay, expiry and recovery | Final integrated acceptance pending |
+| Matched four-mode service improvement | Not measured |
+| VM CPU/RSS and capture coverage under relevant trials | Incomplete |
+| Final Linux start/stop runbook at current #41 head | Independent retest pending |
+| Full team rehearsal and backup recording | Pending |
+
+## 7. Discussion and conclusion
+
+The working contribution is a shared, tested extraction/inference/API/dashboard
+pipeline, saved-model comparisons, auditable workload records and scoped manual
+firewall lifecycle. Its evidence supports narrow validation and benign
+integration conclusions. It does not yet support a claim of complete automatic
+DDoS protection or measured availability improvement.
+
+Major limitations are one lab topology, correlated selected windows, narrow
+source/workload diversity, incomplete public-data acceptance, lost original raw
+captures, unobserved end-to-end loss/resource quantities and unfinished final
+evaluation. Report disappointing or unavailable outcomes explicitly. Do not
+choose a new classifier or thresholds after viewing held-out results.
+
+## References, attribution and final editing
+
+Primary project evidence: [design](design.md), [feature contract](feature-contract.md),
+[API contract](api-contract.md), [baseline](week2-pilot-baseline.md),
+[evaluation protocol](week5-evaluation-plan.md),
+[Vince's infrastructure contribution](contributions/vince-infrastructure.md),
+[Ayden's ML contribution](contributions/ayden-ml-methodology.md),
+[Mujtaba's traffic/firewall contribution](contributions/mujtaba-traffic-mitigation.md),
+and [Ali's evaluation contribution](contributions/ali-evaluation.md).
+
+Aadi must align this draft with the actual course rubric and reference style,
+provide the dashboard/setup narrative and labelled screenshots, and obtain team
+review. Add required external literature/dataset/library citations after checking
+their sources. Replace pending result rows only with reviewed evidence. Keep
+the group-sharing Word summary off GitHub. This draft is not a submission receipt
+or approval to promote development to main.
