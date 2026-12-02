@@ -4,6 +4,23 @@ This is a work checklist, not final report prose or a claim that any review,
 evaluation, rehearsal or submission has occurred. Ayden's W4–W6 cards remain
 In progress. Check the current PR head again before approving anything.
 
+## Latest completed owner work
+
+Approved setup PR #62 and exporter/clock PR #54 are merged. Development
+checkpoint `8916464` passes 641 Python tests (4 optional skips) and 39 frontend
+checks. Its 189-file portable source ZIP matches every Git blob. Synthetic A1
+scores three windows and serves the frontend/four API routes with recorded,
+synthetic provenance. This is a source checkpoint, not a completed rehearsal,
+final release or submission.
+
+Ali's requested original archives, trusted RF package/pins, checksums and
+portable reproduction aid are packaged and uploaded to a separate restricted
+folder in Ayden's Drive. The aid reproduces all 1,863 policy and 701 runtime
+windows. Only Ayden currently has access; Ali's actual Google account is still
+needed. Uploading the evidence does not complete independent acceptance. See
+[the evidence handoff](reviewer-evidence-handoff.md) and
+[current owner closeout](weekly-owner-closeout-2026-12-01.md).
+
 ## What is ready
 
 - **W4:** rule/MLP baselines, actual-code policy checks, original policy-session
@@ -18,22 +35,25 @@ In progress. Check the current PR head again before approving anything.
   The actual evaluator refuses the pending freeze before dataset parsing or
   model loading, with or without its confirmation switch. No original S3
   evaluation has been run by this work; see the bounded readiness JSON.
-- **W6:** source-checkpoint extraction/regression, labelled synthetic replay,
-  four-page/API checks, fallback screenshots and an eight-minute rehearsal
-  outline are prepared in #61. The checkpoint is development `174698b`, not a
-  final source release incorporating pending PRs. Owner fixes in #54/#61/#62/
-  #68 are published for independent review; they are not self-approved.
+- **W6:** the current source/regression/A1 checkpoint is development `8916464`,
+  following merged #61/#62/#54; fallback screenshots and the eight-minute
+  rehearsal outline remain prepared. #54 and #62 have independent approval;
+  #61 was owner-merged. #68 still needs independent current-head review and
+  live integration acceptance. No final rehearsal or release is claimed.
 
 ## Ali
 
-1. Independently review the current #54 clock/exporter fixes and #66's raw
-   reconciliation, exact numerical proposal, age budget and limitations.
-   Record any disagreement or accept the supported scope explicitly. The old
-   comment resolving earlier findings is not current-head approval.
-2. Re-review the corrected checksum handoff in #61 and Python setup in #62;
-   resolve the existing changes-requested reviews only after checking the fixes.
-3. Personally reply to #65 about original S3 runs/results, including failed or
-   unsaved attempts. After actual release, independently verify the one final
+1. Provide the actual Google account through the existing private team channel
+   so Ayden can grant access to the prepared reviewer folder. Then independently
+   review #66's original raw/runtime/model evidence, numerical proposal, age
+   budget and limitations. The #54 offline tooling fixes are already independently
+   approved by Ali and merged; that review need not be repeated as a merge gate.
+2. Setup #62 is independently approved and merged; #61 was owner-merged.
+   Independently review final results and the actual selected final build when
+   ready. Owner checks do not replace that final QA.
+3. Clarify personal S3 runs/results outside the assisted-work record in #65,
+   including failed or unsaved attempts. Ali's existing response covers assisted
+   work only. After actual release, independently verify the one final
    evaluation's denominators, exclusions and results for the team's report.
 4. Participate in the final claims review and timed rehearsal. A lab-capable
    independent reviewer must also perform #41's current-head Linux start/stop
@@ -41,7 +61,9 @@ In progress. Check the current PR head again before approving anything.
 
 ## Vince
 
-1. Personally reply to #65. Existing policy PCAPs and the attack-load monitor
+1. Vince's personal #65 response is received. Preserve the stated uncertainty
+   from the lost older local files; do not turn it into proof of no prior test.
+   Existing policy PCAPs and the attack-load monitor
    handoff have already been supplied and owner-recounted; do not recreate or
    resend them merely because older checklist text calls them missing.
 2. With Mujtaba, verify and record the current interface, protected destination,
@@ -90,11 +112,13 @@ In progress. Check the current PR head again before approving anything.
 - Ayden records the actual W4 decision/review reference after independent
   review. The proposal file is deliberately not executable configuration;
   committed defaults remain null/monitor-only in the meantime.
-- All four teammates provide their own #65 responses; Ayden's personal "no"
-  is already recorded. If anyone has run/viewed S3, preserve the attempt and
-  resolve how it affects the held-out claim before proceeding. Then name one
-  operator, lock the final reviewed revision and one fresh output, approve
-  the real freeze, rehash inputs and run the one planned comparison. No
+- Ayden's personal "no" and Vince's qualified recollection are recorded. Ali
+  clarifies personal activity beyond his assisted-work response; Aadi/Mujtaba
+  still provide personal #65 responses. Preserve any prior attempt and the
+  host-reset uncertainty. The private ledger designates Ayden, with Codex
+  execution assistance, and tested checkpoint `8916464`; it is not an approved
+  release. After responses are resolved, verify the actual final revision and
+  fresh output, approve the real freeze, rehash inputs and run one comparison. No
   retuning or model switch based on S3; Ali reviews all outcomes.
 - Ayden writes his final architecture/ML section himself using the verified
   evidence, and supplies the actual Brightspace course/submission link.
