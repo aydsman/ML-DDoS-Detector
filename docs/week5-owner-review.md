@@ -46,7 +46,7 @@ decision. The separate source-policy settings remain null/unapproved.
 
 ## Separate Week 4 gate
 
-Vince must correct the exporter and supply new policy-calibration/validation sessions (#49/#54). Ayden then validates settings (#50); Vince and Mujtaba supply fresh Linux acceptance (#51). These recordings do not replace historical S1/S2/S3. Four-mode service/mitigation experiments remain pending this evidence. No thresholds, protection benefit or recovery result are invented here.
+The exporter/clock fixes in #54 are independently approved and merged, and Vince's new policy-calibration/validation plus attack-load runtime files have been supplied and owner-recounted. Ali's independent #66 review still needs access to the private original bytes/model. Ayden's #50 numerical proposal is review-only; Vince and Mujtaba still supply fresh Linux acceptance in #51 after the settings decision. The recordings do not replace historical S1/S2/S3. Four-mode service/mitigation experiments remain pending. No protection benefit or recovery result is invented here.
 
 ## What can be rehearsed now
 
