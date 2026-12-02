@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-30",
+  "tested_commit": "e09be8683c3d5f8214ff10f9b2393e13cfe3242c",
+  "stage": "development regression checkpoint",
+  "platform": "macOS arm64",
+  "python": "3.12.15",
+  "node": "24.11.1",
+  "python_passed": 594,
+  "python_skipped": 7,
+  "python_failed": 0,
+  "frontend_passed": 39,
+  "frontend_failed": 0,
+  "dependency_check": "No broken requirements found",
+  "skip_evidence": [
+    "SKIPPED [1] tests/test_frames.py:152: lab pcap not present",
+    "SKIPPED [1] tests/test_live.py:85: got empty parameter set for (pcap)",
+    "SKIPPED [1] tests/test_offline.py:100: tshark not found",
+    "SKIPPED [1] tests/test_offline.py:106: got empty parameter set for (pcap)",
+    "SKIPPED [1] tests/test_offline.py:111: tshark not found",
+    "SKIPPED [1] tests/test_verify_pcap_features.py:80: tshark not found",
+    "SKIPPED [1] tests/test_verify_pcap_features.py:94: tshark not found"
+  ],
+  "final_release_signoff": "pending"
+}

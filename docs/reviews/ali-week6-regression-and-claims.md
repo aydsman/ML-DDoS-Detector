@@ -35,3 +35,11 @@ For the demo, the frontend tests exercise current, recorded, stale and unavailab
 - In the infrastructure section, reconcile the packet-count discrepancy identified in [PR #53](https://github.com/aydsman/ML-DDoS-Detector/pull/53) with the dated [rebuild record](https://github.com/aydsman/ML-DDoS-Detector/issues/49#issuecomment-7206990025).
 - Match any final classifier numbers to the reviewed release output from [PR #52](https://github.com/aydsman/ML-DDoS-Detector/pull/52). The existing S2 numbers are validation results.
 - Confirm the Linux demo behavior from the completed [monitor retest](https://github.com/aydsman/ML-DDoS-Detector/pull/41) and [policy acceptance](https://github.com/aydsman/ML-DDoS-Detector/issues/51). Use the saved benign monitor evidence for claims at that scope until these are available.
+
+## November 30 regression checkpoint
+
+Development at `e09be8683c3d5f8214ff10f9b2393e13cfe3242c` passed 594 Python tests and 39 frontend tests on macOS arm64, Python 3.12.15 and Node 24.11.1. Seven Python cases skipped because optional lab captures or tshark were unavailable. The dependency check passed. [Machine-readable check record](ali-week6-regression-2026-11-30.json).
+
+I reconciled 418 successful HTTP responses in 418 attempts, 173 scored windows and zero alerts across the three benign sessions using [the saved measurement record](ali-week5-benign-results.json). The rate rule metrics recompute to F1 0.9921 and a 1.33% benign false-positive rate from the [comparison counts](../model-comparison.md). The timing round counts and weighted means agree with the [2,750 calls per model](inference-benchmark-2026-11-21.json). These numbers describe their recorded workloads and revisions.
+
+Final sign-off remains pending. GitHub had no tagged release and the repository contained the outline and contributor sections. The assembled report and final submission build were unavailable for comparison. [Demo PR #63](https://github.com/aydsman/ML-DDoS-Detector/pull/63) still has open review findings about matching its fallback to the tested code and configuration. [Linux policy acceptance #51](https://github.com/aydsman/ML-DDoS-Detector/issues/51) and the [independent monitor retest #41](https://github.com/aydsman/ML-DDoS-Detector/pull/41) remain open. The classifier release proposal still awaits approval before held-out scoring.
