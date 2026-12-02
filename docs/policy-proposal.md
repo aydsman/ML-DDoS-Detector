@@ -249,7 +249,7 @@ Proposal: keep the twelve version-one features unchanged for the first validatio
 | Offline/live adapter parity and coverage evidence | Vince, Ali | Not provided by this proposal |
 
 
-## Owner decisions â€” November 8
+## Owner decisions — November 8
 
 Ayden accepts the documented share denominator and bookkeeping design, including pending-slot reservations, no eviction, confirmed-removal expiry, fresh streaks after expiry and mode changes, no timer renewal, numeric-IP tie breaking and allowlist checks plus lab-interface scoping. Unknown installation/removal outcomes retain their cap reservation until verified reconciliation. Returning to monitor-only stops new automatic requests but does not silently claim existing blocks removed; confirmation and expiry still apply. This accepts a design, not working enforcement.
 

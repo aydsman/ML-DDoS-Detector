@@ -79,6 +79,7 @@ automatic expiry is not implemented.
 
 Implementation: `ddos_detector/firewall*.py`; commands and recovery procedure:
 [firewall adapter guide](../firewall-adapter.md).
+PR #36 merged Nov 20.
 
 ## Evidence and limits
 
@@ -86,7 +87,7 @@ Implementation: `ddos_detector/firewall*.py`; commands and recovery procedure:
 | --- | --- | --- |
 | W1/W2 tests and merged PRs | Pacing, accounting, export and controlled-stop behavior | Software tests do not prove server receipt or service availability |
 | Vince's [November 17 lab report](https://github.com/aydsman/ML-DDoS-Detector/pull/36#issuecomment-6958519180), `2895768` | Reported scoped rule, attacker blocking, legitimate HTTP/SSH reachability, expiry, cleanup, permission failure, interruption and crash recovery | One run per case, one source/block, Python 3.14.4 rather than the project target 3.12; collaborator-reported evidence |
-| Ayden's `aa327a4` and regression tests | Active-rule polling and startup-interrupt fixes, after the reported lab run | Updated-head Linux retest and review remain pending |
+| Ayden's `aa327a4` and regression tests | Active-rule polling and startup-interrupt fixes, after the reported lab run | PR #36 merged Nov 20; updated-head retest belongs to W4/#51 |
 
 The monitor currently classifies aggregate windows and the dashboard serves
 monitor-only data. An aggregate attack score is not a per-source verdict.

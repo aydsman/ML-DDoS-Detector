@@ -43,3 +43,24 @@ jobs:
 
       - name: Run tests
         run: python -m pytest -q
+
+  frontend-tests:
+    name: Frontend tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v4.4.0
+        with:
+          node-version: '20'
+
+      - name: Run frontend tests
+        run: |
+          cd tests
+          node --test frontend-api.mjs frontend-validation.mjs frontend-status.mjs frontend-graphs.mjs frontend-refresh.mjs

@@ -34,7 +34,7 @@ PR #27's inspection utility is merged. [PR #29](https://github.com/aydsman/ML-DD
 
 ## November 4 independent-review status
 
-The [latest bounded handoff](https://github.com/aydsman/ML-DDoS-Detector/issues/3#issuecomment-6621822689) uses Vince's existing files; no additional bulk download is needed. Start with reported SYN candidate suffixes 0618â€“0620 and a small named training-side UDP selection. Supply exact member names/hashes, inspection scripts and reproducible packet/flow/window evidence before Ali's independent review. Do not adopt the packet scan's apparent victim/source identities or an inferred four-hour schedule shift as ground truth.
+The [latest bounded handoff](https://github.com/aydsman/ML-DDoS-Detector/issues/3#issuecomment-6621822689) uses Vince's existing files; no additional bulk download is needed. Start with reported SYN candidate suffixes 0618—0620 and a small named training-side UDP selection. Supply exact member names/hashes, inspection scripts and reproducible packet/flow/window evidence before Ali's independent review. Do not adopt the packet scan's apparent victim/source identities or an inferred four-hour schedule shift as ground truth.
 
 The official description confirms raw PCAPs and labelled flow CSVs, but the readable schedule does not establish calendar dates or timezone. The November 4 read-only download-page retrieval returned a registration form/server error, so it did not verify direct archive links or publisher sizes/hashes. Vince's report remains useful collaborator evidence; this retrieval result does not invalidate his downloads.
 

@@ -1,4 +1,4 @@
-# Final report outline â€” ML-DDoS-Detector
+# Final report outline — ML-DDoS-Detector
 
 Coordinator/editor: Aadi. Week 1 draft, October 26, 2026. Confirm the instructor's rubric, length, format, and citation requirements before final assembly. Each member writes their own component; Aadi consolidates and edits.
 
@@ -7,7 +7,7 @@ Coordinator/editor: Aadi. Week 1 draft, October 26, 2026. Confirm the instructor
 | Title page and abstract | Course, team, objectives and evidence-supported findings; write abstract last | Aadi; all verify |
 | 1. Introduction | Problem, objectives, isolated-lab scope, SYN/UDP focus, success criteria | Aadi, Ayden |
 | 2. Background | DDoS detection approaches, model rationale, dataset and library citations | Ayden; all supply references |
-| 3. Architecture | Capture Ã¢â€ â€™ aggregate features Ã¢â€ â€™ inference Ã¢â€ â€™ source attribution Ã¢â€ â€™ mitigation; API/dashboard boundaries and diagram | Ayden, Vince; Aadi assembles |
+| 3. Architecture | Capture → aggregate features → inference → source attribution → mitigation; API/dashboard boundaries and diagram | Ayden, Vince; Aadi assembles |
 | 4. Lab and reproducibility | VM topology, versions, interfaces, setup commands, verified captures | Vince |
 | 5. Dataset and features | Verified files, labels, provenance, window definitions, exclusions, independent splits, leakage prevention | Vince, Ayden; Ali checks ground truth |
 | 6. Model | Random Forest training, preprocessing, settings/seeds, validation threshold, saved artifacts; MLP only if implemented | Ayden |
