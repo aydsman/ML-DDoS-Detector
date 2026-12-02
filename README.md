@@ -254,6 +254,8 @@ ddos_detector/       Shared capture, features, models, monitor, API and firewall
 frontend/            Dashboard and local visual assets
 tests/               Python and frontend checks; small synthetic fixtures
 tools/               Data preparation, comparisons, benchmarks and review helpers
+scripts/             Monitor start/stop scripts for the lab server (docs/monitor.md)
+deploy/              Example monitor settings file (monitor.env.example)
 docs/                Contracts, lab guides, bounded evidence and contributor notes
 AGENTS.md            Owner-approved completion instructions for coding assistants
 .github/workflows/   Continuous integration
