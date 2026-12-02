@@ -29,6 +29,9 @@
 
 ## The project
 
+> **Team: finish-first workflow is active.** Read [the fixed finish checklist](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/finish-plan.md) and [team announcement #74](https://github.com/aydsman/ML-DDoS-Detector/issues/74). One integration PR (#68), one final acceptance round, and no optional cleanup blocking completion.
+
+
 ML-DDoS-Detector studies how a protected server can observe inbound traffic,
 identify suspicious aggregate activity and request temporary, scoped firewall
 blocks when separate source-policy conditions are satisfied. The lab contains
