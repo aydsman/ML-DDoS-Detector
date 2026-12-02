@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc">
+  <title id="title">ML-DDoS-Detector architecture</title>
+  <desc id="desc">Client and simulator traffic enter a protected server. Live capture or PCAP uses a shared one-second twelve-feature pipeline. Aggregate model predictions enter audit records and FastAPI for the four-view dashboard. Separate source rules and a model gate can request scoped firewall actions; automatic acceptance is pending. Confirmed firewall state returns to the audit store.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101822"/><stop offset="1" stop-color="#25252d"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#86c8bf"/></marker>
+    <marker id="copper" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#d2ac85"/></marker>
+  </defs>
+  <rect width="1200" height="780" rx="20" fill="url(#bg)"/>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <text x="45" y="44" fill="#bac8d6" font-size="14" letter-spacing="2.2">SYSTEM ARCHITECTURE</text>
+    <text x="1154" y="44" text-anchor="end" fill="#9ca8b9" font-size="13">Shared processing · separate enforcement decisions</text>
+    <rect x="40" y="68" width="1120" height="166" rx="16" fill="#182330" stroke="#3b4b5e"/>
+    <text x="64" y="98" fill="#b9c9d8" font-size="14" letter-spacing="1.5">ISOLATED LAB NETWORK</text>
+    <g font-size="19" text-anchor="middle" fill="#eef5f6">
+      <rect x="66" y="127" width="287" height="73" rx="12" fill="#243340" stroke="#526273"/>
+      <text x="209" y="158">Legitimate HTTP client</text><text x="209" y="183" fill="#b6c5cf" font-size="14">normal workload</text>
+      <rect x="402" y="127" width="305" height="73" rx="12" fill="#233d3e" stroke="#86c8bf"/>
+      <text x="555" y="158">Protected Linux server</text><text x="555" y="183" fill="#b7d7d3" font-size="14">inbound IPv4 traffic</text>
+      <rect x="771" y="127" width="360" height="73" rx="12" fill="#342d2b" stroke="#9d826d"/>
+      <text x="951" y="158">Controlled traffic simulator</text><text x="951" y="183" fill="#d9c0aa" font-size="14">SYN / UDP scenarios</text>
+    </g>
+    <g fill="none" stroke="#86c8bf" stroke-width="2" marker-end="url(#arrow)"><path d="M353 163h49"/><path d="M771 163h-64"/><path d="M555 200v56H300v24"/></g>
+    <g fill="#eef5f6" font-size="21" text-anchor="middle">
+      <rect x="70" y="280" width="460" height="66" rx="12" fill="#1d3539" stroke="#588e89"/>
+      <text x="300" y="320">Live capture / saved PCAP</text>
+      <rect x="70" y="377" width="460" height="81" rx="12" fill="#1d3539" stroke="#588e89"/>
+      <text x="300" y="410">Shared normalization + aggregation</text><text x="300" y="437" fill="#b5d8d2" font-size="16">1-second windows · 12 features</text>
+      <rect x="70" y="489" width="460" height="71" rx="12" fill="#1d3539" stroke="#588e89"/>
+      <text x="300" y="520">Saved Random Forest</text><text x="300" y="545" fill="#b5d8d2" font-size="16">aggregate-window prediction</text>
+    </g>
+    <g fill="none" stroke="#86c8bf" stroke-width="2" marker-end="url(#arrow)"><path d="M300 346v31"/><path d="M300 458v31"/><path d="M300 560v37"/></g>
+    <rect x="711" y="280" width="419" height="67" rx="12" fill="#382f2c" stroke="#a5846b"/>
+    <text x="920" y="309" text-anchor="middle" fill="#f4e2d1" font-size="21">Separate source policy</text>
+    <text x="920" y="333" text-anchor="middle" fill="#d2b99f" font-size="15">reviewed thresholds · source protection · streaks</text>
+    <rect x="711" y="410" width="419" height="81" rx="12" fill="#382f2c" stroke="#a5846b"/>
+    <text x="920" y="443" text-anchor="middle" fill="#f4e2d1" font-size="21">Scoped nftables lifecycle</text>
+    <text x="920" y="469" text-anchor="middle" fill="#d2b99f" font-size="15">confirmed install / expiry / removal</text>
+    <g fill="none" stroke="#d2ac85" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#copper)">
+      <path d="M530 404h90V300h91"/><path d="M530 522h122V329h59"/><path d="M920 347v63"/>
+    </g>
+    <g fill="#d2b99f" font-size="13"><text x="539" y="394">source diagnostics</text><text x="541" y="545">model gate</text><text x="936" y="375">automatic requests</text><text x="936" y="394">acceptance pending</text></g>
+    <g fill="none" stroke="#86c8bf" stroke-width="2" marker-end="url(#arrow)"><path d="M920 491v106"/></g>
+    <text x="940" y="548" fill="#b4d4d0" font-size="14">confirmed state</text>
+    <rect x="70" y="597" width="1060" height="108" rx="16" fill="#1c3036" stroke="#588e89"/>
+    <g fill="#eff6f5" text-anchor="middle" font-size="20"><text x="251" y="635">Audit records + bounded store</text><text x="616" y="635">FastAPI</text><text x="949" y="635">Local dashboard</text></g>
+    <g fill="none" stroke="#86c8bf" stroke-width="2" marker-end="url(#arrow)"><path d="M445 629h100"/><path d="M695 629h119"/></g>
+    <text x="600" y="679" text-anchor="middle" fill="#b4d4d0" font-size="16">Overview · Traffic · Detections · Blocks — provenance, freshness and exact values</text>
+    <path d="M45 741h43" stroke="#86c8bf" stroke-width="2"/><text x="99" y="746" fill="#b7c6d0" font-size="14">data and confirmed-state flow</text>
+    <path d="M442 741h43" stroke="#d2ac85" stroke-width="2" stroke-dasharray="6 5"/><text x="496" y="746" fill="#d2b99f" font-size="14">automatic policy integration: approval / lab acceptance pending</text>
+  </g>
+</svg>

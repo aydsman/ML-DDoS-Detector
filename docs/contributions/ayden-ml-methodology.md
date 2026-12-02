@@ -1,13 +1,13 @@
 # Ayden's report contribution: architecture and machine learning
 
-Author: Ayden Sendrea. Updated November 21, 2026 for Aadi's report assembly.
+Author: Ayden Sendrea. Updated November 26, 2026 for Aadi's report assembly. Ayden completed the draft report-use review via Codex; this is an owner review, not Aadi's approval.
 
 **Evidence boundary.** The controlled-lab Random Forest has been trained, saved,
 reloaded and evaluated on S2 validation windows. An offline MLP and rate-rule
 comparison is also complete. These are narrow lab validation results, not
 CIC-DDoS2019 benchmark results, final-test results or proof of live protection.
 The lab review is recorded in [issue #3](https://github.com/aydsman/ML-DDoS-Detector/issues/3#issuecomment-6987025978);
-the baseline and comparison are under peer review in
+the baseline and comparison are merged in
 [PR #42](https://github.com/aydsman/ML-DDoS-Detector/pull/42) and
 [PR #44](https://github.com/aydsman/ML-DDoS-Detector/pull/44).
 Aadi can use this contribution for the architecture, method, validation and
@@ -35,9 +35,8 @@ Vince completed the simultaneous trained-model benign live capture/API run.
 The owner accepted its bounded evidence in
 [issue #48](https://github.com/aydsman/ML-DDoS-Detector/issues/48), independently
 matching API/audit records and reproducing all 46 Run 03 packet-derived scores
-and 34 unique available byte-rate points. Final teammate review/merge of
-PR #43 remains pending; this acceptance does not establish attack accuracy
-or active protection.
+and 34 unique available byte-rate points. PR #43 is merged. This acceptance
+does not establish attack accuracy or active protection.
 A saved-window replay checked 550 S2 predictions through the API against the
 monitor's scores. That is offline integration evidence.
 The automatic runner in
@@ -113,6 +112,12 @@ replace the frozen reviewed windows, splits or model, and it did not score S3.
 Details and checksum verification are retained in
 [PR #42](https://github.com/aydsman/ML-DDoS-Detector/pull/42).
 
+## Original capture loss and new policy evidence
+
+Vince reported that the original raw S1-S3 captures were lost in the November 21 host reset. The reviewed window exports, split manifest, reconciliation samples and trusted model survive. Their recorded hashes can still be checked; full original-PCAP extraction and source-count reconstruction cannot be repeated from the surviving aggregates. Describe original capture counters as reported evidence, not as a new independent replay.
+
+The [November 26 owner decision](https://github.com/aydsman/ML-DDoS-Detector/issues/49#issuecomment-7209474625) requires new, separately identified policy-calibration and policy-validation sessions using the unchanged original model and score threshold. They do not replace historical classifier S1/S2/S3. Use complete chronological sequences for the three-window source policy, retaining uncertainty, caps, gaps and exclusions; the classifier's class cap must not manufacture policy streaks. Exporter corrections in draft #54, settings validation in #50 and fresh Linux acceptance in #51 remain pending.
+
 ## Models, preprocessing and validation
 
 The saved Random Forest uses 100 trees, seed 3670, one worker and balanced
@@ -165,8 +170,7 @@ comparison implementation was f4a3492. Package metadata retains those identities
 
 Windows, serialized models, raw scores and raw timing samples stay in ignored
 results directories or the private OneDrive handoff. Commit bounded reports,
-configuration and hashes. These are frozen candidate identities; final
-deployment-model selection is still pending peer review and final evaluation.
+configuration and hashes. These identify the frozen proposal. Ali has independently approved the candidate rationale and guarded evaluation method; the final pre-S3 choice and actual release freeze remain pending. Do not select or retune the deployment model using S3 results.
 
 ## Working model choice
 
@@ -174,9 +178,7 @@ The Random Forest remains the existing W3 handoff baseline: its saved-artifact
 guards, reload/scoring path and offline monitor/API replay have been exercised.
 The MLP ties its eligible S2 validation scores and is a comparison candidate.
 This is a provisional integration choice, not evidence that the forest is
-more accurate or faster. Final selection requires independent review,
-reproducible settings and the agreed evaluation; neither the validation tie
-nor local timing alone establishes the best deployed detector.
+more accurate or faster. Fix the primary classifier choice using independently reviewed validation evidence and reproducible settings before revealing S3. The held-out comparison measures those frozen choices; it must not be used to retune or switch the deployed classifier. Neither the validation tie nor local timing alone establishes the best deployed detector.
 
 ## Inference-time measurement
 
@@ -202,13 +204,13 @@ retains per-round statistics, environment, hashes and clean tool revision
 
 ## Remaining evaluation and handoff
 
-- Complete peer review of the lab baseline and comparison.
+- Ali approved the Week 5 preparation method and candidate rationale in PR #52. The baseline/comparison reviews in PRs #42/#44 are merged; the final pre-S3 choice, release ledger and approved freeze are still required.
 - Local inference timing and repeated-run summaries are recorded above.
   Target-VM timing and full capture-to-detection latency remain separate work.
 - Agree the final candidate/configuration with Ali using validation evidence,
   then run S3 once under the agreed frozen protocol. Do not tune against S3.
-- Complete final teammate review and merge of PR #43. The trained-model
-  benign live evidence in issue #48 has been independently accepted.
+- PR #43 is merged and issue #48 is complete for benign live integration.
+  Attack accuracy and automatic protection remain separate pending evidence.
 - Validate source-policy settings and repeated mitigation/service experiments
   with Ali, Mujtaba and Vince. Detection delay, false blocks, legitimate-client
   availability, recovery, resource overhead and capture loss remain unmeasured
@@ -223,3 +225,29 @@ excluded. Spoofing, other networks and untested attack profiles remain outside
 the demonstrated scope. Synthetic demos establish software behavior only.
 Neither these lab validation results nor historical block records establish
 that the finished system currently protects a live server.
+
+
+## Week 5 review handoff, updated November 26
+
+The [evaluation plan](../week5-evaluation-plan.md) and
+[proposed candidate inventory](../week5-model-candidates.json) make the remaining
+model-choice, artifact-identity and final-evaluation decisions concrete for Ali.
+They preserve all three validation candidates and the existing model bytes.
+The proposed primary choice is the current Random Forest integration, with the
+faster MLP explicitly retained as a comparison. This is not a final deployment
+approval. A guarded common final-classification command is prepared and checked
+only with synthetic fixtures; the real S3 outcome tables remain empty.
+
+Aadi can review this draft contribution and use the completed method/validation
+material now. Ali must record the model/protocol review before classifier final
+evaluation. The full-system experiment additionally needs Week 4 policy and lab
+acceptance. No new accuracy, mitigation or service-recovery result is claimed.
+
+
+## Owner verification and report-use review, November 26
+
+[The bounded owner record](../reviews/week5-owner-verification-2026-11-26.json) verifies all eight original and staged artifact hashes, runtime pins, feature order, model/input links, saved thresholds and disjoint recorded session assignments. These checks verify the reviewed files and metadata; they do not independently recover lost raw PCAP evidence. All original files remain unchanged.
+
+The same review recomputed the recorded 2,750 raw prediction timings per model, reproducing the published summary rather than running a new benchmark. No estimator was deserialized and no prediction, retraining or S3 scoring occurred. The proposed freeze is still rejected by the release guard. Cross-team confirmation that no previous held-out attempt exists remains outstanding.
+
+Ayden accepts this method/validation contribution for draft report use under the user's instruction to perform that review. Aadi remains the report assembler. Final outcomes and final assembled-report acceptance remain pending. See [the owner handoff](../week5-owner-review.md) and [presentation rehearsal outline](../demo-rehearsal.md).
