@@ -76,6 +76,39 @@ Only load this trusted team-generated joblib package.
 
 Use Python 3.12 (patch versions may differ) and the exact libraries recorded
 inside: NumPy 2.5.4, scikit-learn 1.9.1, SciPy 1.18.1 and joblib 1.6.0.
+A fresh `pip install -r requirements.txt` resolves newer versions, and the
+monitor then refuses the model with `model not usable: Model package requires
+matching Python major.minor and exact ML dependency versions`. Install the
+package's pins together with the project requirements, using the handoff's
+`model-requirements.txt` (adjust the path to where you extracted it):
+
+Run from the repository root using the same virtual-environment interpreter
+that will run the monitor. Activation is not required.
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt -r PATH_TO_HANDOFF/model-requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+```
+
+Linux with a pip-enabled virtual environment:
+
+```sh
+./.venv/bin/python -m pip install -r requirements.txt -r PATH_TO_HANDOFF/model-requirements.txt
+./.venv/bin/python -m pip check
+```
+
+For a uv-managed environment without pip:
+
+```sh
+uv pip install --python .venv/bin/python -r requirements.txt -r PATH_TO_HANDOFF/model-requirements.txt
+uv pip check --python .venv/bin/python
+```
+
+Replace `PATH_TO_HANDOFF` with the extracted trusted handoff directory, quoting
+the full requirements-file path if it contains spaces. See also
+[the lab setup](lab-setup.md#detector-runtime-on-the-server).
 The package was fitted on controlled-lab S1 and checked on S2; S3 remains
 held out. It is not a CIC-trained model. The bounded trained-model Linux acceptance is recorded below.
 
