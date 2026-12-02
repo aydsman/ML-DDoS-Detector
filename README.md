@@ -162,6 +162,16 @@ python3.12 -m venv .venv
 
 Select `.venv/bin/python` in VS Code. Python 3.12 venv support must be installed.
 
+Ubuntu 26.04, which the lab VMs run, has no `python3.12`, so the first command
+fails with `command not found`. Use [uv](https://docs.astral.sh/uv/) instead, as
+in [the lab setup](https://github.com/aydsman/ML-DDoS-Detector/blob/development/docs/lab-setup.md#detector-runtime-on-the-server):
+
+```sh
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python -r requirements.txt
+uv pip check --python .venv/bin/python
+```
+
 </details>
 
 Open **[the local sample dashboard](http://127.0.0.1:8000/frontend/)**.
