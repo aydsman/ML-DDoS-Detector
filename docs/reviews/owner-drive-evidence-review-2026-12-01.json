@@ -1,0 +1,281 @@
+{
+  "review_date": "2026-12-01",
+  "method": "Original bytes/hash verification, shared frame normalization and independent outer-header recount. Existing trusted model only; no fitting, original S3 or supplied script execution.",
+  "model_sha256": "44f2ae879b63414c8af7d7c1165e7a0d462c9545f6190f7a8a7b2f00aa9e9fe7",
+  "metadata_sha256": "656e49369d3d625d69e8d4cab33769935a6c0f8511a0977a15bfe73016e337a3",
+  "percentile_method": "Median plus lower observed order statistic for p95/p99; matches supplied runtime summary",
+  "sessions": [
+    {
+      "session_id": "policy-calibration-2026-11-28-a",
+      "pcap_sha256": "acc370d4cb5268e4337a84ac622f82cad741294d6aa137e44d0940b95edfb3be",
+      "pcap_frames": 171354,
+      "normalized_inbound_packets": 123632,
+      "skips": {
+        "non_ip": 50,
+        "not_inbound": 47671,
+        "ipv6": 1
+      },
+      "raw_first_epoch": 1795900873.726314,
+      "raw_last_epoch": 1795901893.02645,
+      "selected_first_epoch": 1795900873.726476,
+      "selected_last_epoch": 1795901803.678206,
+      "manifest_capture_timestamp_scope": "selected inbound packets, not all raw frames",
+      "windows": 931,
+      "feature_values_recreated": 11172,
+      "source_protocol_rows_recreated": 1297,
+      "scores_reproduced_from_packets": 931,
+      "attack_runs": [
+        {
+          "run_id": "331c472f-a6c2-46ef-a62b-92b5ae5f00d6",
+          "protocol": "syn",
+          "raw_captured_matching": 9597,
+          "reported_sent": 9597
+        },
+        {
+          "run_id": "0ea9088e-12b8-420c-8793-da5b38f5f0d5",
+          "protocol": "udp",
+          "raw_captured_matching": 9596,
+          "reported_sent": 9596
+        },
+        {
+          "run_id": "e4b87e28-e2af-4e82-9c48-40fb1cee8c96",
+          "protocol": "syn",
+          "raw_captured_matching": 9599,
+          "reported_sent": 9599
+        },
+        {
+          "run_id": "2f24d36a-9204-43f9-9ad1-e243b2e0a5fc",
+          "protocol": "udp",
+          "raw_captured_matching": 9599,
+          "reported_sent": 9599
+        },
+        {
+          "run_id": "95765b52-0105-46a3-a573-2e13396fecd5",
+          "protocol": "syn",
+          "raw_captured_matching": 9599,
+          "reported_sent": 9599
+        },
+        {
+          "run_id": "4179047b-4cec-45f3-93ee-db676bc315d1",
+          "protocol": "udp",
+          "raw_captured_matching": 9599,
+          "reported_sent": 9599
+        }
+      ]
+    },
+    {
+      "session_id": "policy-validation-2026-11-28-b",
+      "pcap_sha256": "cbcee69ef5df8c43e4b5a22b2ad3c0b16987d1a5ebdef28f69ba08bb8f44bc7f",
+      "pcap_frames": 171347,
+      "normalized_inbound_packets": 123635,
+      "skips": {
+        "non_ip": 46,
+        "not_inbound": 47666
+      },
+      "raw_first_epoch": 1795921588.879982,
+      "raw_last_epoch": 1795922519.023947,
+      "selected_first_epoch": 1795921588.880165,
+      "selected_last_epoch": 1795922519.023947,
+      "manifest_capture_timestamp_scope": "selected inbound packets, not all raw frames",
+      "windows": 932,
+      "feature_values_recreated": 11184,
+      "source_protocol_rows_recreated": 1298,
+      "scores_reproduced_from_packets": 932,
+      "attack_runs": [
+        {
+          "run_id": "a4b6d8fd-63d0-4da4-b772-62a55fd9f656",
+          "protocol": "syn",
+          "raw_captured_matching": 9599,
+          "reported_sent": 9599
+        },
+        {
+          "run_id": "74e3ed89-687c-4f69-a442-c8fa232c6352",
+          "protocol": "udp",
+          "raw_captured_matching": 9598,
+          "reported_sent": 9598
+        },
+        {
+          "run_id": "837dfea1-5cfb-44f5-8465-d1455ec0c780",
+          "protocol": "syn",
+          "raw_captured_matching": 9598,
+          "reported_sent": 9598
+        },
+        {
+          "run_id": "c376ecb0-c1da-4182-a4b6-9aaf406dd422",
+          "protocol": "udp",
+          "raw_captured_matching": 9598,
+          "reported_sent": 9598
+        },
+        {
+          "run_id": "97e821bc-4b96-4756-912c-37e766546317",
+          "protocol": "syn",
+          "raw_captured_matching": 9599,
+          "reported_sent": 9599
+        },
+        {
+          "run_id": "150419e8-1da5-4eec-b84e-7e5e3337c38f",
+          "protocol": "udp",
+          "raw_captured_matching": 9598,
+          "reported_sent": 9598
+        }
+      ]
+    }
+  ],
+  "runtime": {
+    "session_id": "policy-runtime-2026-12-01-a",
+    "checksum_entries_matched": 35,
+    "pcap_sha256": "c11787f82f1c1460b211daebcbe2f5dfbc45be043e89099a0adbf294807caf03",
+    "pcap_frames": 157520,
+    "normalized_inbound_packets": 114424,
+    "skips": {
+      "non_ip": 44,
+      "not_inbound": 43046,
+      "ipv6": 6
+    },
+    "scored_windows_reproduced": 701,
+    "predicted_attack_windows": 364,
+    "processing_delay_s": {
+      "n": 701,
+      "min": 1.0,
+      "median": 1.007,
+      "p95": 1.042,
+      "p99": 1.043,
+      "max": 1.051
+    },
+    "scoring_s": {
+      "n": 701,
+      "min": 0.0024,
+      "median": 0.0025,
+      "p95": 0.0028,
+      "p99": 0.0031,
+      "max": 0.009
+    },
+    "cpu_percent_one_core": {
+      "n": 753,
+      "min": 0.0,
+      "median": 0.9905210651131837,
+      "p95": 2.9718095336165424,
+      "p99": 3.9605129408454243,
+      "max": 66.3876758508761
+    },
+    "rss_kb": {
+      "n": 754,
+      "min": 8944,
+      "median": 157140.0,
+      "p95": 157228.0,
+      "p99": 157228.0,
+      "max": 157228
+    },
+    "interface_rx_dropped_delta": 0,
+    "monitor_socket_kernel_drops": 0,
+    "tcpdump_kernel_drops_reported": 0,
+    "backlog": null,
+    "http_responses": 14000,
+    "successful_2xx": 14000,
+    "attack_runs": [
+      {
+        "run_id": "2a7dca53-b6b2-4a01-947a-8fcca1c96c74",
+        "protocol": "udp",
+        "csv_sent": 9598,
+        "raw_captured_matching": 9598,
+        "skipped_slots": 2
+      },
+      {
+        "run_id": "2af6f652-499e-433c-b982-723d97c520d5",
+        "protocol": "syn",
+        "csv_sent": 9598,
+        "raw_captured_matching": 9598,
+        "skipped_slots": 2
+      },
+      {
+        "run_id": "56f24ee4-0bbb-4bb7-831c-f6bb0e142e2e",
+        "protocol": "syn",
+        "csv_sent": 9599,
+        "raw_captured_matching": 9599,
+        "skipped_slots": 1
+      },
+      {
+        "run_id": "7051050a-4358-475d-8c75-c7bc3ddaaa7e",
+        "protocol": "udp",
+        "csv_sent": 9599,
+        "raw_captured_matching": 9599,
+        "skipped_slots": 1
+      },
+      {
+        "run_id": "ca52a714-a0ff-4017-947f-7195728720ad",
+        "protocol": "syn",
+        "csv_sent": 9598,
+        "raw_captured_matching": 9598,
+        "skipped_slots": 2
+      },
+      {
+        "run_id": "f3fbbeff-97de-4127-9d68-e02daa5202e8",
+        "protocol": "udp",
+        "csv_sent": 9597,
+        "raw_captured_matching": 9597,
+        "skipped_slots": 3
+      }
+    ],
+    "clock_offset_drift_seconds": {
+      "server": 0.00522800000000001,
+      "client": 0.010479000000000016,
+      "attacker": 0.007498000000000005
+    },
+    "server_clock_after_seconds_after_last_packet": 163.16427993774414,
+    "recorded_monitor_revision": "9e8bf1d8689b732b8469191d78541580f55e08a7",
+    "revision_evidence_limit": "run.log revision blank; revisions.txt collected after run; resource PID only, no process start identity",
+    "linux_monitor_start_stop_scripts_exercised": false,
+    "live_firewall_or_policy_acceptance": false,
+    "estimated_window_end_to_scoring_end_s": {
+      "n": 701,
+      "min": 1.0025296997070312,
+      "median": 1.009301979446411,
+      "p95_lower": 1.044853630065918,
+      "max": 1.053762378692627,
+      "definition": "logged_at - window_end + rounded scoring_s; excludes log flush, policy execution and firewall work; not exact enforcement-decision age"
+    },
+    "terminal_status": "completed",
+    "late_dropped": 0,
+    "partial_windows_discarded": 0,
+    "gaps": [],
+    "sent_total": 57589,
+    "skipped_schedule_slots": 11
+  },
+  "limits": [
+    "New policy/runtime sessions remain separate from original classifier S1/S2/S3",
+    "Byte equality is not proof of full capture or continuous clock stability",
+    "Endpoint clock samples cannot exclude an unobserved excursion",
+    "Dropped counters have separate scopes; backlog is unmeasured",
+    "Runtime workload is six bounded 160 packets/s SYN/UDP runs plus one 20 requests/s client",
+    "No matched mitigation benefit, diverse legitimate population, actual policy/firewall requests or start/stop script acceptance established"
+  ],
+  "operator": "Ayden via Codex; AI-assisted owner evidence review, not independent peer sign-off",
+  "review_code_revision": "0ca99fd0d71498e90060d1174274d07e696effcb",
+  "original_inventory_entries_matched": 50,
+  "download_archives": {
+    "original_sessions": {
+      "sha256": "d5dc625cb8b0015b6d817ea5b0eaa1bfe751fa8d507d8912b128e2ecdd0cf574",
+      "bytes": 10116776
+    },
+    "runtime": {
+      "sha256": "37d5cef5448fa1b55d7d9fa20320dd1bbd9b5ad66cd613bc4bbffa601d771c0a",
+      "bytes": 4660886
+    }
+  },
+  "local_analysis_script_sha256": "c3e19ece5f77cc4a01a6bcc0522f064e95dcd4af75c57034546c1dd3012a2c82",
+  "remaining_gates": [
+    "Ali current-head independent #54 exporter/clock-hardening acceptance and #66 numerical review",
+    "Owner-supported narrow lab policy/age decision under #50, with specificity and clock assumptions explicit",
+    "Current interface/allowlist checks and actual policy duplicate/cap/install/expiry/failure/recovery outcomes under #51",
+    "Accepted single-owner lifecycle/API wiring; #68 simulation is separate",
+    "No original S3 release from this evidence"
+  ],
+  "review_environment": {
+    "python": "3.12.10",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.9.1",
+    "joblib": "1.6.0",
+    "platform": "Windows"
+  }
+}

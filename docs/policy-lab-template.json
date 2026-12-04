@@ -1,0 +1,94 @@
+{
+  "schema": "policy-defaults-draft-1",
+  "status": "Approved numerical lab settings template; current scope verification and explicit automatic opt-in still required",
+  "mode": "monitor_only",
+  "policy_review_ref": "https://github.com/aydsman/ML-DDoS-Detector/issues/50",
+  "max_window_age_seconds": 2.0,
+  "scope": {
+    "ip_version": 4,
+    "protocols": [
+      "tcp",
+      "udp",
+      "icmp"
+    ],
+    "protected_ip": "10.10.10.10",
+    "capture_interface": "enp0s8",
+    "inbound_only": true
+  },
+  "window": {
+    "window_seconds": 1.0,
+    "origin": "epoch",
+    "start_formula": "floor(timestamp / window_seconds) * window_seconds",
+    "interval": "start_inclusive_end_exclusive",
+    "grace_seconds": 1.0
+  },
+  "attribution": {
+    "required_consecutive_windows": 3,
+    "streak_key": [
+      "src_ip",
+      "protocol"
+    ],
+    "block_key": "src_ip",
+    "share_basis": "all_selected_packets",
+    "min_share": 0.5,
+    "packet_rate_thresholds": {
+      "tcp": 300,
+      "udp": 150,
+      "icmp": null
+    },
+    "syn_rate_threshold": 150,
+    "threshold_comparison": "rate_strictly_greater_than_threshold; share_greater_or_equal_to_min_share",
+    "unset_threshold_behavior": "never qualifies"
+  },
+  "blocks": {
+    "block_seconds": 300,
+    "max_active_blocks": 20,
+    "max_active_blocks_status": "provisional lab cap",
+    "expiry_clock_starts": "first firewall-confirmed installation",
+    "renew_on_repeat_detection": false,
+    "reset_streak_on_expiry": true,
+    "reset_streaks_on_mode_change": true,
+    "cap_reached_behavior": "alert_only_no_eviction",
+    "pending_requests_reserve_cap_slots": true,
+    "unknown_outcome_behavior": "retain_reservation_until_verified_reconciliation",
+    "expiry_requires_confirmed_removal": true,
+    "priority": "packet_count_desc_then_numeric_ipv4_asc"
+  },
+  "allowlist": {
+    "verified": false,
+    "entries": [
+      {
+        "address": "10.10.10.10",
+        "why": "protected server",
+        "source": "docs and runtime ip -br a, 2026-11-08"
+      },
+      {
+        "address": "10.10.10.20",
+        "why": "legitimate client",
+        "source": "ip -br a on the client VM, 2026-11-11 (verified); source address of the HTTP client pcaps"
+      },
+      {
+        "address": "127.0.0.0/8",
+        "why": "loopback",
+        "source": "always"
+      },
+      {
+        "address": "10.0.2.2",
+        "why": "NAT gateway; SSH management peer seen by ss on the server",
+        "source": "runtime ip route and ss, 2026-11-08"
+      },
+      {
+        "address": "10.0.2.3",
+        "why": "NAT DNS",
+        "source": "runtime resolvectl, 2026-11-08"
+      },
+      {
+        "address": "10.0.2.15",
+        "why": "server NAT address",
+        "source": "runtime ip -br a, 2026-11-08"
+      }
+    ],
+    "note": "Vince verifies current interface/routes/management peers before changing verified to true in a LOCAL copy. Keep this tracked template monitor_only; see policy-lab-decision.json."
+  },
+  "model_sha256": "44f2ae879b63414c8af7d7c1165e7a0d462c9545f6190f7a8a7b2f00aa9e9fe7"
+}

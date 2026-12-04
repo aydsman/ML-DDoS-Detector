@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-01",
+  "kind": "combined_software_verification_not_live_lab_acceptance",
+  "source_prs": [
+    41,
+    47,
+    66,
+    68,
+    72
+  ],
+  "python": "3.12.10",
+  "environment": "Fresh isolated Windows venv installed from final requirements.txt",
+  "direct_versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "scapy": "2.8.0",
+    "fastapi": "0.161.1",
+    "uvicorn": "0.54.0",
+    "pytest": "9.1.1",
+    "matplotlib": "3.11.2",
+    "httpx": "0.28.1",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.7.0"
+  },
+  "python_tests": {
+    "passed": 724,
+    "skipped": 50,
+    "reason": "optional and Windows/Linux platform prerequisites; no Linux shell or live acceptance is inferred"
+  },
+  "frontend_tests": {
+    "passed": 43,
+    "failed": 0
+  },
+  "focused_integration": "Real SourcePolicy/Enforcement/FirewallAdapter and FastAPI composition with injected in-memory transport, not a real firewall",
+  "policy_reproduction": {
+    "session_windows": [
+      931,
+      932
+    ],
+    "eligible_source_windows": [
+      278,
+      294
+    ],
+    "incidents_per_session": [
+      6,
+      6
+    ],
+    "protected_source_eligibilities": 0
+  },
+  "scope_decision": "docs/policy-lab-decision.json",
+  "committed_defaults": "unchanged monitor_only/null/unverified",
+  "s3": "Untouched; Ayden explicitly chose to wait for Aadi/Ali personal answers",
+  "remaining": [
+    "Real isolated Linux session in issue #51",
+    "Ali consolidated QA and valid private reviewer account",
+    "Actual team-authored report/PPT/rehearsal/submission"
+  ]
+}

@@ -237,3 +237,6 @@ body:not(.sidebar-expanded) .nav-selection{border-radius:50%}
 
 .overview-content{container-type:inline-size}
 @container(max-width:720px){.health-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Owner polling must not replay table entrance animations. */
+#mitigation-panel table,#mitigation-panel tr,#mitigation-panel td {animation:none!important;opacity:1!important;}

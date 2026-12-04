@@ -1,0 +1,71 @@
+{
+  "schema": "w4-owner-policy-proposal-v1",
+  "status": "proposed_for_independent_review",
+  "created": "2026-12-01",
+  "automatic_enforcement_approved": false,
+  "runtime_defaults_changed": false,
+  "runtime_configuration": false,
+  "purpose": "Concrete narrow-lab proposal for issue #50; this wrapper is intentionally rejected as an executable policy config",
+  "basis": "Existing illustrative_gap_B, retained with all alternatives in the November 30 review; no search or model refit on the validation/runtime sessions",
+  "policy_code_revision": "89cb7f4534e35f2e5a9d4d1011297f1e4f95e899",
+  "model_sha256": "44f2ae879b63414c8af7d7c1165e7a0d462c9545f6190f7a8a7b2f00aa9e9fe7",
+  "model_threshold": 0.5,
+  "proposed_values": {
+    "packet_rate_thresholds": {
+      "tcp": 300,
+      "udp": 150,
+      "icmp": null
+    },
+    "syn_rate_threshold": 150,
+    "min_share": 0.5,
+    "required_consecutive_windows": 3,
+    "max_window_age_seconds": 2.0,
+    "block_seconds": 300,
+    "max_active_blocks": 20,
+    "renew_on_repeat_detection": false
+  },
+  "exact_semantics": {
+    "rate": "Source packet rate strictly greater than protocol threshold, OR TCP SYN-only rate strictly greater than SYN threshold",
+    "share": "Source/protocol packets divided by all selected packets, at least 0.5",
+    "combined_gate": "Scored aggregate model predicts attack, source is not protected, uncapped complete epoch window, share and rate qualify for three consecutive windows",
+    "age": "Actual automatic controller checks its clock minus window_end; reject future or older than 2 seconds and reset source streaks",
+    "icmp": "Disabled because its threshold is null; no ICMP mitigation claim"
+  },
+  "scope": {
+    "protected_ip": "10.10.10.10",
+    "legitimate_client": "10.10.10.20",
+    "simulator": "10.10.10.30",
+    "interface": "enp0s8",
+    "live_scope_and_allowlist_verified": false,
+    "scope_note": "Observed isolated-lab workload only. Recheck actual interfaces, management routes/peers and allowlist before any execution"
+  },
+  "age_rationale": {
+    "observed_attack_load_processing_delay_max_s": 1.051,
+    "observed_attack_load_scoring_max_s": 0.009,
+    "estimated_same_window_score_end_max_s": 1.053762378692627,
+    "previous_benign_only_processing_delay_max_s": 1.228,
+    "interpretation": "2 seconds is a proposed fail-closed freshness budget above these observed samples, not a guaranteed tail bound. Final handling includes log/policy work not measured here; overloaded/future windows must skip rather than relax this budget silently"
+  },
+  "evidence": [
+    "docs/reviews/owner-policy-export-review-2026-11-30.json",
+    "docs/reviews/owner-drive-evidence-review-2026-12-01.json"
+  ],
+  "alternatives_retained": [
+    "committed_unset_baseline",
+    "illustrative_gap_A",
+    "illustrative_gap_B",
+    "strict_sensitivity_control"
+  ],
+  "remaining_before_any_execution": [
+    "Ali independent current #54 clock/exporter and #66 evidence/proposal review",
+    "Explicit owner decision/reference for supported settings; this file provides no approval reference",
+    "Vince/Mujtaba verified runtime scope/allowlist and #51 actual policy, duplicate/cap, install/expiry/failure/cleanup/recovery and protected-client/management evidence",
+    "Accepted single-owner runtime/API wiring and independent current-head #68 control review"
+  ],
+  "limits": [
+    "One protected legitimate TCP client and one simulator at bounded SYN/UDP rates; no broad legitimate-source false-block rate",
+    "Endpoint clocks do not establish continuous clock stability; backlog unmeasured",
+    "Offline candidate eligibility/simulated actions are not real block counts or service-improvement evidence",
+    "Original classifier S3 stays separate and withheld pending #65"
+  ]
+}

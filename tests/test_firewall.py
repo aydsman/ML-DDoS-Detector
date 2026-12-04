@@ -1,9 +1,11 @@
 from datetime import datetime, timedelta, timezone
+from threading import Thread
 
 import pytest
 
 from ddos_detector.firewall import FirewallAdapter, FirewallScope
 from ddos_detector.firewall_contract import BlockRequest, RuleState
+from ddos_detector.firewall_state import FirewallState
 
 
 class FakeFirewall:
@@ -320,3 +322,29 @@ def test_confirmed_action_cannot_restart_after_verifying_absence(scope, request_
     with pytest.raises(ValueError, match="new block ID"):
         adapter.apply(request_record)
     assert len(firewall.applied) == 1
+
+
+def test_control_thread_removal_uses_durable_journal(tmp_path, scope, request_record):
+    """Dashboard controls call the adapter from a worker thread, not the owner."""
+    with FirewallState(tmp_path / "state.sqlite") as store:
+        adapter = FirewallAdapter(FakeFirewall(), scope, state_store=store)
+        assert adapter.apply(request_record).success
+
+        outcomes = {}
+
+        def control_remove():
+            outcomes["result"] = adapter.remove(request_record)
+
+        worker = Thread(target=control_remove)
+        worker.start()
+        worker.join(5)
+        assert not worker.is_alive()
+        result = outcomes["result"]
+        assert result.success and result.rule_state == RuleState.ABSENT
+        assert adapter.reserved_count == 0
+        # The owner must still be able to write after the worker's journal update.
+        assert adapter.expire_due() == ()
+        saved = store.load()
+        assert saved["requests"] == []
+        assert any(event["operation"] == "remove" and event["rule_state"] == "absent"
+                   for event in store.events())
