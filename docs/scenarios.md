@@ -3,8 +3,9 @@
 Owner: Mujtaba. W2 task: [bounded lab scenarios](https://trello.com/c/0zxzMJOm).
 This module implements the sending component, not detection or a benchmark.
 Vince reported repeatable live VM runs at `f5c75a5`; see the evidence below.
-The setup-failure fix still needs his recheck, and experiment-format review
-remains pending. No additional live scenario was executed for this fix.
+The module was then used unchanged in the accepted #51 sessions and the
+December 6 final-package check at 250 packets/s for 30 s (7,495/7,500 sent,
+0 errors), which closed the setup-failure recheck. The W2 card is Done.
 
 ## Offline preview
 
