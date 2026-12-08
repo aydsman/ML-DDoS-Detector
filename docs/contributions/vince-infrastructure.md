@@ -96,10 +96,12 @@ A live monitor run with six attack runs at about 160 packets/s and the client at
 
 - 701 of 701 windows scored, with 0 late-dropped packets, 0 capture gaps and 0 discarded partial windows.
 - Processing delay: median 1.007 s, 95th percentile 1.042 s, maximum 1.051 s. Model scoring: median 2.5 ms, maximum 9 ms.
-- 157,520 packets on the capture socket with 0 kernel drops, matching tcpdump (157,520 captured, 0 dropped) and 0 receive drops on `enp0s8`.
+- Three separate drop measurements, all zero: tcpdump on `enp0s8` captured 157,520 frames with 0 dropped by the kernel; the monitor's capture socket reported `kernel_packets` 157,520 and `kernel_drops` 0 when capture ended; the `enp0s8` receive-drop counter did not change. The two 157,520 totals are separate counters. They do not show that the monitor socket received the same frames as tcpdump.
+- Of those frames, 114,424 were inbound IPv4 packets to the server and entered the windows (the monitor skipped 44 non-IP, 43,046 not inbound and 6 IPv6). Ayden's independent recount of the pcap selected the same 114,424 packets and recreated all 701 windows and scores ([December 1 evidence reconciliation](https://github.com/aydsman/ML-DDoS-Detector/blob/cdb76bc87a257df52efc59a8076f2afd935e7393/docs/policy-evidence-owner-review.md#drive-raw-capture-and-attack-load-follow-up-december-1), in #68).
 - Monitor process: about 157 MB resident; CPU median 1% of one core, 99th percentile 4%.
 - Every attack run had sent = captured (6/6). Client: 14,000/14,000 HTTP 2xx.
 - Backlog was not measured, because the monitor has no queue counter. The processing delay is the nearest signal.
+- Revision: the run log's revision field is blank, because the root-run scripts could not read the Git checkout. The revisions were recorded after the run, as the lab user (`revisions.txt`): all three VMs at `eb90aae`, clean, and the monitor from a clean worktree of the #41 head `9e8bf1d`.
 
 ### Integrated detection and mitigation, December 3 (issue #51)
 
