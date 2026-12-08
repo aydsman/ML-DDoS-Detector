@@ -1,5 +1,17 @@
 # Dashboard API contract
 
+**Final integration addition (#68):** `mitigate --dashboard-port ... --control-token-file ...`
+connects the existing opt-in enforcement owner to these same four objects. See
+[the integrated run procedure](w4-enforcement.md#one-integrated-linux-run).
+The ordinary monitor API and recorded-log importer retain their monitor-only
+contract; automatic flags are accepted only by the explicitly composed store.
+Source attribution rows copy the referenced aggregate score; current blocks come
+only from adapter-confirmed installations. The bounded store retains up to 300
+aggregate and 300 source detections, dropping source rows whose aggregate has
+left retention. The separate mitigation endpoint retains explicit lifecycle and
+failed/unknown outcomes. Current owner observations are required for controls;
+capture freshness remains a separate measurement. Existing fields/units are unchanged.
+
 Version 1 read-only backend. Owner: Ayden. Frontend: Aadi. The API serves the four response objects below from a bounded monitor store. Frontend polling remains a separate integration step.
 
 This file explains every field in [api-examples.json](api-examples.json). The JSON contains mock data, not measurements or a trained model. JSON cannot contain comments, so explanations belong here.

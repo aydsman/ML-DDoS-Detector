@@ -2,6 +2,7 @@ import { loadSnapshot } from './data.js';
 import { loadApiSnapshot, describeApi } from './api-client.js';
 import { updateStatusIndicators } from './status.js';
 import { mountCharts, captureChartState } from './graphs.js';
+import { refreshMitigation, clearMitigation, invalidateMitigation } from './mitigation.js';
 
 const $ = id => document.getElementById(id);
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -101,6 +102,8 @@ async function refresh(background = false) {
     render(nextSnapshot, recorded);
     snapshot=nextSnapshot;
     if (apiResult) {
+      await refreshMitigation();
+      if (version !== requestVersion) return;
       const summary=describeApi(apiResult.observations);
       setNotice(summary.text, summary.current && !apiResult.observations.some(r => r.kind === 'synthetic') ? '' : 'warning');
       if ($('provenance-text').textContent !== summary.details) $('provenance-text').textContent = summary.details;
@@ -112,8 +115,10 @@ async function refresh(background = false) {
     $('notice').textContent=scenario==='stale'?'STALE SNAPSHOT DEMO — showing an older example. Status and records may no longer reflect system state.':scenario==='unavailable'?'CAPTURE UNAVAILABLE DEMO — rates are unavailable, not zero. Previous example events remain visible.':'MOCK MODE — fixed October 22 example data. No live capture, model inference, or firewall connection.';
   } catch(error) {
     if (version !== requestVersion) return;
-    if (apiMode()) setApiStatuses(null, {text: snapshot ? 'Stale API snapshot' : 'API data unavailable'});
-    else updateStatusIndicators(snapshot, 'error');
+    if (fromApi) {
+      setApiStatuses(null, {text: snapshot ? 'Stale API snapshot' : 'API data unavailable'});
+      invalidateMitigation();
+    } else updateStatusIndicators(snapshot, 'error');
     setNotice(`${error.name === 'AbortError' ? 'API request timed out' : error instanceof TypeError ? 'Cannot reach the selected data server' : error.message}. ${snapshot?'Retaining the last successful snapshot; all displayed data is stale.':'No data loaded. System state is unknown.'}`, 'error');
     if(!snapshot) for(const id of ['health','charts','overview-charts','detections','blocks'].filter(id => $(id))) $(id).innerHTML=empty('Data unavailable');
   } finally {
@@ -129,6 +134,7 @@ async function refresh(background = false) {
   }
 }
 function changeSource() {
+  clearMitigation();
   snapshot=null;
   $('provenance').hidden = true;
   $('provenance').open = false;

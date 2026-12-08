@@ -9,7 +9,10 @@ from threading import Lock, Thread
 import time
 from pathlib import Path
 
-from fastapi import FastAPI, Response
+from fastapi import FastAPI, Response, Request
+from fastapi.responses import JSONResponse
+from starlette.concurrency import run_in_threadpool
+import secrets
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -26,7 +29,7 @@ def utc_timestamp(value):
 class DashboardStore:
     """Hold recent observations from one monitor run per server process."""
 
-    def __init__(self, history_limit=300, stale_after=5.0, clock=time.time):
+    def __init__(self, history_limit=300, stale_after=5.0, clock=time.time, *, monitor_only=True):
         if type(history_limit) is not int or not 1 <= history_limit <= 3600:
             raise ValueError("history_limit must be an integer between 1 and 3600")
         if type(stale_after) not in (int, float) or not math.isfinite(stale_after) or stale_after <= 0:
@@ -43,11 +46,14 @@ class DashboardStore:
         self._model = None
         self._last_window_end = None
         self._started_at = None
+        if type(monitor_only) is not bool:
+            raise ValueError("monitor_only must be a boolean")
+        self._monitor_only = monitor_only
 
     def ingest(self, event, record=None):
         """Receive typed monitor output and its original window, if applicable."""
-        if event.get("monitor_only") is not True:
-            raise ValueError("Expected a monitor-only event")
+        if event.get("monitor_only") is not self._monitor_only:
+            raise ValueError("Unexpected monitor-only event flag for this run")
         utc_timestamp(event["logged_at"])
         with self._lock:
             kind = event.get("record_type")
@@ -94,7 +100,7 @@ class DashboardStore:
             raise ValueError("Invalid monitor provenance")
         if not isinstance(model, str) or not model:
             raise ValueError("Missing model identity")
-        if state == "started" and self._state == "idle":
+        if self._state == "idle" and state in ("started", "unavailable"):
             self._source, self._data_kind, self._model = source, data_kind, model
             self._started_at = event["logged_at"]
         elif (self._state != "started" or state not in ("completed", "unavailable")
@@ -193,9 +199,48 @@ class DashboardStore:
         return "stopped" if self._state == "completed" else "empty"
 
 
-def create_app(store=None):
+def create_app(store=None, *, mitigation=None, control_token=None):
+    if mitigation is not None and (not isinstance(control_token,str) or len(control_token)<32):
+        raise ValueError('Control bridge requires an operator token of at least 32 characters')
     app = FastAPI(title="ML-DDoS-Detector dashboard")
     store = DashboardStore() if store is None else store
+
+    @app.get('/api/mitigation')
+    def mitigation_status():
+        if mitigation is None:
+            return JSONResponse({'schema_version':'1','freshness':'unavailable','provenance':'none',
+                'run_id':None,'observed_at':None,'mode':'monitor_only','records':[],
+                'history_truncated':False,'capabilities':{'remove':False,'disable_automatic':False}},
+                headers={'Cache-Control':'no-store'})
+        return JSONResponse(mitigation.snapshot(), headers={'Cache-Control':'no-store'})
+
+    @app.post('/api/mitigation/control')
+    async def mitigation_control(request: Request):
+        from .mitigation_api import ControlError
+        def failure(status, code, message):
+            return JSONResponse({'code':code,'message':message},status_code=status,
+                                headers={'Cache-Control':'no-store'})
+        if mitigation is None:
+            return failure(503,'unavailable','No enforcement owner is connected')
+        if request.headers.get('origin') not in (None,str(request.base_url).rstrip('/')):
+            return failure(403,'origin','Cross-origin control rejected')
+        expected='Bearer '+control_token
+        if not secrets.compare_digest(request.headers.get('authorization','').encode('utf-8'),expected.encode('utf-8')):
+            return failure(401,'unauthorized','Operator authorization required')
+        try:
+            body=await request.json()
+            if not isinstance(body,dict):
+                return failure(400,'invalid_request','Expected a JSON object')
+            result=await run_in_threadpool(mitigation.execute,body.get('operation'),body.get('block_id'),
+                body.get('run_id'),request.headers.get('idempotency-key'))
+            return JSONResponse(result,
+                headers={'Cache-Control':'no-store'})
+        except ControlError as exc:
+            return failure(exc.status,exc.code,str(exc))
+        except (ValueError,TypeError):
+            return failure(400,'invalid_request','Invalid control request')
+        except Exception:
+            return failure(503,'operation_unknown','Operation failed or outcome unknown; inspect owner state before retrying')
 
     def respond(section, response):
         payload, headers = store.snapshot(section)

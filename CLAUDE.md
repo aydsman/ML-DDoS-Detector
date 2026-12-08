@@ -20,7 +20,7 @@ Python 3.12 (`.python-version`). Call the venv interpreter directly; don't activ
     .\.venv\Scripts\python.exe -m pytest -q tests/test_features.py::test_windows_split
     node --test tests/frontend-api.mjs tests/frontend-validation.mjs tests/frontend-status.mjs tests/frontend-graphs.mjs tests/frontend-refresh.mjs
 
-On Linux use `./.venv/bin/python`. CI (`.github/workflows/ci.yml`, Ubuntu) runs only `pip check` and `pytest -q`. It doesn't run the Node frontend tests. No linter is configured, and project dependencies are unpinned. Loading a trusted model also requires the private handoff's `model-requirements.txt`; installing the latest NumPy can make that model incompatible. Tests that need real captures, tshark, root or Linux-only features (AF_PACKET, flock, nftables) skip themselves. Skipped is not the same as lab-verified.
+On Linux use `./.venv/bin/python`. CI (`.github/workflows/ci.yml`, Ubuntu) runs `pip check`, `pytest -q` and all six `tests/frontend-*.mjs` suites. No linter is configured. Direct dependencies are pinned to the verified Python 3.12 environment; transitive dependencies are not fully locked. Loading a trusted model also requires the private handoff's `model-requirements.txt`; installing the latest NumPy can make that model incompatible. Tests that need real captures, tshark, root or Linux-only features (AF_PACKET, flock, nftables) skip themselves. Skipped is not the same as lab-verified.
 
 Main entry points (`python -m ...`):
 - `ddos_detector.offline <pcap> --victim 10.10.10.10 --out records.csv`: features for a saved classic pcap.

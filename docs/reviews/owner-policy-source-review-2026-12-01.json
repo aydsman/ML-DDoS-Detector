@@ -1,0 +1,281 @@
+{
+  "review_date": "2026-12-01",
+  "review_scope": "AI-assisted owner review of supplied bytes, not independent raw-PCAP acceptance",
+  "source_zip_sha256": "afde7fe87fb8bde12a80f6974dfa0529fe2e9d3902e1384ed4770d09f529c185",
+  "exports_zip_sha256": "b737a7d9da53196a8a5a7987215c773da86c4dc8a6d7c328110c758ff1be25c0",
+  "sessions": [
+    {
+      "session_id": "policy-calibration-2026-11-28-a",
+      "uuid": "ccf0d72a-99c1-476f-bf0e-37b9bcd80ac3",
+      "attack_runs": [
+        {
+          "run_id": "331c472f-a6c2-46ef-a62b-92b5ae5f00d6",
+          "protocol": "syn",
+          "sent_rows": 9597,
+          "skipped_due_to_lag": 3,
+          "captured_match_is_export_report_only": true
+        },
+        {
+          "run_id": "0ea9088e-12b8-420c-8793-da5b38f5f0d5",
+          "protocol": "udp",
+          "sent_rows": 9596,
+          "skipped_due_to_lag": 4,
+          "captured_match_is_export_report_only": true
+        },
+        {
+          "run_id": "e4b87e28-e2af-4e82-9c48-40fb1cee8c96",
+          "protocol": "syn",
+          "sent_rows": 9599,
+          "skipped_due_to_lag": 1,
+          "captured_match_is_export_report_only": true
+        },
+        {
+          "run_id": "2f24d36a-9204-43f9-9ad1-e243b2e0a5fc",
+          "protocol": "udp",
+          "sent_rows": 9599,
+          "skipped_due_to_lag": 1,
+          "captured_match_is_export_report_only": true
+        },
+        {
+          "run_id": "95765b52-0105-46a3-a573-2e13396fecd5",
+          "protocol": "syn",
+          "sent_rows": 9599,
+          "skipped_due_to_lag": 1,
+          "captured_match_is_export_report_only": true
+        },
+        {
+          "run_id": "4179047b-4cec-45f3-93ee-db676bc315d1",
+          "protocol": "udp",
+          "sent_rows": 9599,
+          "skipped_due_to_lag": 1,
+          "captured_match_is_export_report_only": true
+        }
+      ],
+      "client_rows_verified": 18600,
+      "client_successful_2xx": 18600,
+      "clock_drift_ms": {
+        "server": 28.469,
+        "client": 16.387,
+        "attacker": 35.223
+      },
+      "after_clock_seconds_after_last_packet": 4004.151,
+      "ntp_endpoint_checks": {
+        "before": {
+          "ntp_no_count": 3,
+          "inactive_count": 3
+        },
+        "after": {
+          "ntp_no_count": 3,
+          "inactive_count": 3
+        }
+      },
+      "reconciliation_rows_cross_checked": [
+        {
+          "window_start": 1795901448,
+          "kind": "syn",
+          "src": "10.10.10.20",
+          "proto": "tcp",
+          "packets": 40,
+          "syn_only": 0,
+          "sender_same_uncorrected_second": "tcp (HTTP requests)=20"
+        },
+        {
+          "window_start": 1795901448,
+          "kind": "syn",
+          "src": "10.10.10.30",
+          "proto": "tcp",
+          "packets": 320,
+          "syn_only": 160,
+          "sender_same_uncorrected_second": "tcp=160"
+        },
+        {
+          "window_start": 1795901544,
+          "kind": "udp",
+          "src": "10.10.10.20",
+          "proto": "tcp",
+          "packets": 40,
+          "syn_only": 0,
+          "sender_same_uncorrected_second": "tcp (HTTP requests)=20"
+        },
+        {
+          "window_start": 1795901544,
+          "kind": "udp",
+          "src": "10.10.10.30",
+          "proto": "udp",
+          "packets": 160,
+          "syn_only": 0,
+          "sender_same_uncorrected_second": "udp=160"
+        },
+        {
+          "window_start": 1795901140,
+          "kind": "benign",
+          "src": "10.10.10.20",
+          "proto": "tcp",
+          "packets": 40,
+          "syn_only": 0,
+          "sender_same_uncorrected_second": "tcp (HTTP requests)=20"
+        }
+      ]
+    },
+    {
+      "session_id": "policy-validation-2026-11-28-b",
+      "uuid": "0d0500a2-0f14-44a6-8aef-e5d98eefa4d1",
+      "attack_runs": [
+        {
+          "run_id": "a4b6d8fd-63d0-4da4-b772-62a55fd9f656",
+          "protocol": "syn",
+          "sent_rows": 9599,
+          "skipped_due_to_lag": 1,
+          "captured_match_is_export_report_only": true
+        },
+        {
+          "run_id": "74e3ed89-687c-4f69-a442-c8fa232c6352",
+          "protocol": "udp",
+          "sent_rows": 9598,
+          "skipped_due_to_lag": 2,
+          "captured_match_is_export_report_only": true
+        },
+        {
+          "run_id": "837dfea1-5cfb-44f5-8465-d1455ec0c780",
+          "protocol": "syn",
+          "sent_rows": 9598,
+          "skipped_due_to_lag": 2,
+          "captured_match_is_export_report_only": true
+        },
+        {
+          "run_id": "c376ecb0-c1da-4182-a4b6-9aaf406dd422",
+          "protocol": "udp",
+          "sent_rows": 9598,
+          "skipped_due_to_lag": 2,
+          "captured_match_is_export_report_only": true
+        },
+        {
+          "run_id": "97e821bc-4b96-4756-912c-37e766546317",
+          "protocol": "syn",
+          "sent_rows": 9599,
+          "skipped_due_to_lag": 1,
+          "captured_match_is_export_report_only": true
+        },
+        {
+          "run_id": "150419e8-1da5-4eec-b84e-7e5e3337c38f",
+          "protocol": "udp",
+          "sent_rows": 9598,
+          "skipped_due_to_lag": 2,
+          "captured_match_is_export_report_only": true
+        }
+      ],
+      "client_rows_verified": 18600,
+      "client_successful_2xx": 18600,
+      "clock_drift_ms": {
+        "server": -0.074,
+        "client": 0.56,
+        "attacker": 0.087
+      },
+      "after_clock_seconds_after_last_packet": 115.597,
+      "ntp_endpoint_checks": {
+        "before": {
+          "ntp_no_count": 3,
+          "inactive_count": 3
+        },
+        "after": {
+          "ntp_no_count": 3,
+          "inactive_count": 3
+        }
+      },
+      "reconciliation_rows_cross_checked": [
+        {
+          "window_start": 1795922165,
+          "kind": "syn",
+          "src": "10.10.10.20",
+          "proto": "tcp",
+          "packets": 40,
+          "syn_only": 0,
+          "sender_same_uncorrected_second": "tcp (HTTP requests)=20"
+        },
+        {
+          "window_start": 1795922165,
+          "kind": "syn",
+          "src": "10.10.10.30",
+          "proto": "tcp",
+          "packets": 320,
+          "syn_only": 160,
+          "sender_same_uncorrected_second": "tcp=160"
+        },
+        {
+          "window_start": 1795922256,
+          "kind": "udp",
+          "src": "10.10.10.20",
+          "proto": "tcp",
+          "packets": 40,
+          "syn_only": 0,
+          "sender_same_uncorrected_second": "tcp (HTTP requests)=20"
+        },
+        {
+          "window_start": 1795922256,
+          "kind": "udp",
+          "src": "10.10.10.30",
+          "proto": "udp",
+          "packets": 160,
+          "syn_only": 0,
+          "sender_same_uncorrected_second": "udp=160"
+        },
+        {
+          "window_start": 1795921856,
+          "kind": "benign",
+          "src": "10.10.10.20",
+          "proto": "tcp",
+          "packets": 40,
+          "syn_only": 0,
+          "sender_same_uncorrected_second": "tcp (HTTP requests)=20"
+        }
+      ]
+    }
+  ],
+  "inventory": {
+    "listed": 50,
+    "hashes_verified": 47,
+    "not_supplied": [
+      {
+        "path": "policy-calibration-2026-11-28-a/server/server.pcap",
+        "posted_sha256": "acc370d4cb5268e4337a84ac622f82cad741294d6aa137e44d0940b95edfb3be"
+      },
+      {
+        "path": "policy-validation-2026-11-28-b/client-policy-validation-2026-11-28-b-stdout.json",
+        "posted_sha256": "4be21a4ba2345ab9512366bc59fe3bb95e23000330813e5eb0ef9d34ccc01c5d"
+      },
+      {
+        "path": "policy-validation-2026-11-28-b/server/server.pcap",
+        "posted_sha256": "cbcee69ef5df8c43e4b5a22b2ad3c0b16987d1a5ebdef28f69ba08bb8f44bc7f"
+      }
+    ]
+  },
+  "live_benign_runtime": {
+    "path": "runtime-2026-11-29-live-benign/w6-live-20261129-185055.jsonl",
+    "sha256": "d7d9d42d4dee5f7b05fec71b4656042e3340421603e4dff58b18c52f338381eb",
+    "windows": 61,
+    "predicted_attack": 0,
+    "processing_delay_s": {
+      "min": 1.008,
+      "median": 1.009,
+      "max": 1.228
+    },
+    "scoring_s": {
+      "min": 0.0024,
+      "median": 0.0026,
+      "max": 0.0056
+    },
+    "terminal_status": "completed",
+    "kernel_drops": null,
+    "backlog": null,
+    "under_attack": false
+  },
+  "limitations": [
+    "No raw PCAP bytes supplied: tshark counts are author-reported, cross-checked with supplied exports/CSV only.",
+    "Same-second sender samples are not clock-corrected packet matching; HTTP request counts are not packet counts.",
+    "NTP endpoint snapshots and clock endpoints do not prove absence of an intra-session clock step or excursion.",
+    "Session A console-lockup narrative/journal reviewed, not independent event-time proof.",
+    "Incident journal reports corruption/replacement and a kernel-message buffer overrun; it is incomplete historical evidence.",
+    "Benign-only runtime log does not justify maximum window age under attack; kernel drops/backlog unknown.",
+    "No numerical runtime policy approval, actual enforcement, S3 scoring, refit, or main promotion."
+  ]
+}

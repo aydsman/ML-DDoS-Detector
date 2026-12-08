@@ -1,0 +1,108 @@
+{
+  "checked_on": "2026-12-01",
+  "kind": "owner_offline_proposal_check",
+  "policy_code_revision": "89cb7f4534e35f2e5a9d4d1011297f1e4f95e899",
+  "proposal_lf_sha256": "433822920f9e3b84bf9477fb3f70bbb7b91de46d523c9b1734bf29452e178e95",
+  "original_s3_accessed": false,
+  "models_loaded_or_fitted": false,
+  "real_firewall_accessed": false,
+  "automatic_enforcement_approved": false,
+  "wrapper_rejected_as_runtime_config": true,
+  "unapproved_scope_rejected": true,
+  "sessions": [
+    {
+      "session_id": "policy-calibration-2026-11-28-a",
+      "windows_checked": 931,
+      "export_sha256": "67a14e7327fbd9751e4ebb0b2eaed678016be36639db6ef282ed6c169e284724",
+      "eligible_source_windows": 278,
+      "sources": [
+        "10.10.10.30"
+      ],
+      "protected_source_eligibilities": 0,
+      "non_attack_label_eligibilities": 0,
+      "incidents": [
+        {
+          "run_id": "331c472f-a6c2-46ef-a62b-92b5ae5f00d6",
+          "protocol": "syn",
+          "qualified": true
+        },
+        {
+          "run_id": "0ea9088e-12b8-420c-8793-da5b38f5f0d5",
+          "protocol": "udp",
+          "qualified": true
+        },
+        {
+          "run_id": "e4b87e28-e2af-4e82-9c48-40fb1cee8c96",
+          "protocol": "syn",
+          "qualified": true
+        },
+        {
+          "run_id": "2f24d36a-9204-43f9-9ad1-e243b2e0a5fc",
+          "protocol": "udp",
+          "qualified": true
+        },
+        {
+          "run_id": "95765b52-0105-46a3-a573-2e13396fecd5",
+          "protocol": "syn",
+          "qualified": true
+        },
+        {
+          "run_id": "4179047b-4cec-45f3-93ee-db676bc315d1",
+          "protocol": "udp",
+          "qualified": true
+        }
+      ]
+    },
+    {
+      "session_id": "policy-validation-2026-11-28-b",
+      "windows_checked": 932,
+      "export_sha256": "56730a5679ce0d13ca6938f3e48ff33c81102a95afa453a8b1ce78ee7b4d50bb",
+      "eligible_source_windows": 294,
+      "sources": [
+        "10.10.10.30"
+      ],
+      "protected_source_eligibilities": 0,
+      "non_attack_label_eligibilities": 0,
+      "incidents": [
+        {
+          "run_id": "a4b6d8fd-63d0-4da4-b772-62a55fd9f656",
+          "protocol": "syn",
+          "qualified": true
+        },
+        {
+          "run_id": "74e3ed89-687c-4f69-a442-c8fa232c6352",
+          "protocol": "udp",
+          "qualified": true
+        },
+        {
+          "run_id": "837dfea1-5cfb-44f5-8465-d1455ec0c780",
+          "protocol": "syn",
+          "qualified": true
+        },
+        {
+          "run_id": "c376ecb0-c1da-4182-a4b6-9aaf406dd422",
+          "protocol": "udp",
+          "qualified": true
+        },
+        {
+          "run_id": "97e821bc-4b96-4756-912c-37e766546317",
+          "protocol": "syn",
+          "qualified": true
+        },
+        {
+          "run_id": "150419e8-1da5-4eec-b84e-7e5e3337c38f",
+          "protocol": "udp",
+          "qualified": true
+        }
+      ]
+    }
+  ],
+  "in_memory_simulation": {
+    "stale_window_rejected_and_streak_reset": true,
+    "future_window_rejected_and_streak_reset": true,
+    "third_valid_window_installs_once": true,
+    "repeat_does_not_renew": true,
+    "confirmed_300s_expiry": true,
+    "real_requests_or_rules": 0
+  }
+}
