@@ -6,8 +6,8 @@ PR #7 is merged after Ayden took over the outstanding review on November 2.
 Vince reported protected-service runs at the older ba6a521 revision; those artifacts
 retain that provenance. The initial status-only 2xx convention and result mapping
 are recorded in [measurement-formats.md](measurement-formats.md). Updated-version
-lab measurements and full pipeline acceptance remain later evidence, not results
-claimed by the merge.
+lab measurements and full pipeline acceptance are recorded in #51 and the
+December 6 package check; the merge itself claimed none.
 
 ## Try it locally on Windows
 

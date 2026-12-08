@@ -6,7 +6,10 @@ decision is [policy-lab-decision.json](policy-lab-decision.json); the guarded
 [local configuration template](policy-lab-template.json) keeps `monitor_only`
 and `allowlist.verified=false`. The original null defaults are unchanged.
 The older preliminary-review wording below is superseded by [#74](https://github.com/aydsman/ML-DDoS-Detector/issues/74).
-Real Linux acceptance remains to be performed; local tests use an in-memory firewall.
+The scoped Linux acceptance is recorded in [#51](https://github.com/aydsman/ML-DDoS-Detector/issues/51):
+sessions `-a`/`-b` cover the lifecycle cases below, and the December 6 package check
+covers startup, the four live views and a manual unblock. Local tests still use an
+in-memory firewall, and committed defaults stay monitor-only.
 
 ## One integrated Linux run
 
@@ -69,9 +72,9 @@ The mixed enforcement audit is still not accepted by the separate monitor-only
 
 Owner: Mujtaba. Implementation prepared November 19, 2026, on
 `feature/mujtaba-w4-enforcement`, building on W3 PR #36. This implements the
-policy-to-firewall path; automatic lab acceptance remains pending validated
-settings, owner review and an isolated-Linux run. Committed defaults remain
-monitor-only, with null thresholds and an unverified allowlist.
+policy-to-firewall path; the settings decision, owner review and scoped Linux
+sessions followed in #50 and #51. Committed defaults remain monitor-only, with
+null thresholds and an unverified allowlist.
 
 ## Data and decision path
 
@@ -184,11 +187,12 @@ explicit with reserved capacity. Complete firewall observations are retained in
 the SQLite journal. In-memory polling events are bounded for this runner.
 
 This mixed enforcement audit is separate from the original monitor-only API
-import format. The existing dashboard continues its monitor-only store; it does
-not display this automatic runner's blocks or provide mode controls. Aadi/Ayden
-must integrate the reviewed events/store contract before advertising that UI.
-The W4 command itself supplies the capture → score → source policy → firewall
-loop and cleanup; it does not claim dashboard control integration.
+import format. #68 connects the runner to the dashboard through one adapter and
+a shared control lock, so automatic records, requests, confirmed actions and
+stale state appear in the four views. The standalone W4 command still supplies
+the capture → score → source policy → firewall loop and cleanup on its own; the
+dashboard connection is covered by the #51 sessions and the December 6 package
+check.
 
 ## Verification
 
@@ -207,8 +211,9 @@ Lab acceptance must exercise the reviewed settings and actual model with both
 SYN and UDP trials, legitimate HTTP and management reachability, expiry without
 new packets, external rule disappearance, permission/removal failures,
 interruption/crash recovery and repeated resets. Record exact revision, raw
-evidence and all trial outcomes. Keep the W4 card in Review/testing once code is
-submitted; mark Done only after review and the applicable lab evidence.
+evidence and all trial outcomes. The scoped #51 sessions did this at the
+accepted revision, and the W4 card is Done for that scope. Dashboard stale-state
+behavior is tracked in the #68 final QA.
 
 ## Ayden's Week 4 readiness checkpoint, November 22
 
@@ -216,7 +221,10 @@ The Random Forest, scaled MLP and aggregate rate-rule comparison is merged in PR
 
 The source policy and mode/lifecycle implementation is reviewed in this draft. Its 152 focused policy, firewall, model/API and monitor checks passed at 35613ba. The [readiness record](reviews/week4-policy-readiness-2026-11-22.json) adds an offline run through the actual policy CLI using the trusted trained model and the saved benign Run 03 capture from issue #48. It processed 46 windows and 204 selected packets, reproduced all 46 original scores, and wrote 46 monitor-only policy decisions with zero block requests. Source-count diagnostics accounted for every selected packet. The model and metadata hashes were preserved.
 
-The model defaults, score gate, three-window streak, capacity and lifecycle can be reviewed now. Completion still needs the following evidence.
+The model defaults, score gate, three-window streak, capacity and lifecycle were
+ready for review at that point. The table below records what was still needed
+then; the accepted #50/#51 evidence later closed those items except the documented
+limits (harness-only cap, single-source topology).
 
 | Remaining input or result | Responsible role | Acceptance |
 | --- | --- | --- |
@@ -225,4 +233,6 @@ The model defaults, score gate, three-window streak, capacity and lifecycle can 
 | Current interface, destination, allowlist and firewall state | Vince and Mujtaba | Verified runtime configuration and legitimate-client/management reachability |
 | Policy-driven live lifecycle | Vince and Mujtaba, Ayden reviews | Recorded expiry, duplicate/cap, failure, cleanup and recovery outcomes on the accepted revision |
 
-Dashboard consumption of the reviewed enforcement events remains shared work with Aadi. The current API exposes monitor-only data. The source-policy pilot is tracked separately from CIC issue #3.
+Dashboard consumption of the reviewed enforcement events is connected in #68.
+The original monitor API still exposes monitor-only data. The source-policy pilot
+is tracked separately from CIC issue #3.

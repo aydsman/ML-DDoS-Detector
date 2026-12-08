@@ -2,7 +2,12 @@
 
 Owner: Mujtaba. November 19, 2026.
 
-## Current sequence
+**Status: historical plan.** This sequence was written on November 19. PR #36 has
+since merged, W3/W4/W5 were accepted, #68 connected the dashboard to the runner,
+and the #51 sessions recorded the policy-driven Linux cases. The "still needed"
+items at the end are superseded by [#74](https://github.com/aydsman/ML-DDoS-Detector/issues/74).
+
+## Sequence as of November 19
 
 1. Finish PR #36 updated-head lab verification with Vince and reviewer acceptance.
    The adapter is implemented; W3 stays In progress until acceptance and merge.
@@ -28,13 +33,14 @@ Owner: Mujtaba. November 19, 2026.
 | Shutdown/reset | Stop accepting new requests, call verified cleanup, retain unresolved journal entries, and remove the owned table only after verified absence |
 
 `FirewallAdapter` enforces scope, cap, duplicate reservations, original deadlines
-and durable cleanup. The W4 `SourcePolicy`/`Enforcement` implementation now owns
+and durable cleanup. The W4 `SourcePolicy`/`Enforcement` implementation owns
 eligibility, ordering and streak resets using finalized `WindowRecord.source_counts`.
-It needs Ayden's review against the accepted design and validated settings. The
-separate `mitigate` runner connects capture, scoring, policy and firewall. The
-current API store still accepts monitor-only events and serves an empty block
-list; dashboard controls/store integration remain with Aadi/Ayden. Do not invent
-sources or fill null thresholds.
+Ayden reviewed the design and the accepted settings are recorded in #50/#51. The
+separate `mitigate` runner connects capture, scoring, policy and firewall. In #68
+one runtime feeds the API store and the four dashboard views through one adapter
+and a shared control lock, so automatic records, requests and confirmed actions
+are visible; committed defaults stay monitor-only. Do not invent sources or fill
+null thresholds.
 
 The manual lab helper in [the adapter guide](firewall-adapter.md#updated-head-external-removal-check)
 checks the latest polling fix. It does not substitute for policy-driven trials.
@@ -95,20 +101,19 @@ Save the exit codes and actual ruleset comparison; an empty final CLI `blocks`
 list alone does not establish an empty kernel ruleset. If the process crashed,
 recover using its original state/configuration before starting another trial.
 
-Do not run the automatic comparison condition until Ayden has approved the
-policy/settings and Vince has verified runtime scope. Record a blocked condition
-with its reason instead of labelling monitor-only traffic as ML mitigation.
+The automatic comparison condition ran only after Ayden approved the policy/settings
+and Vince verified runtime scope; the #51 sessions and the December 6 package
+check record those runs. Keep monitor-only traffic labelled as such.
 
-## Acceptance still needed
+## What remains
 
-- PR #36 is merged after Vince's November 20 exact-head external-disappearance
-  and HTTP/SSH reachability approval at `3de3ce6`. Preserve the review's limits;
-  the W4 policy-driven cases still require new isolated-Linux evidence.
-- Ali: W2 scenario export-format acceptance and W5 schedule/configuration.
-- Ayden: review the implemented source policy/settings and dashboard integration.
-- Mujtaba: resolve review findings, exercise the implemented lifecycle across
-  repeated lab trials, preserve records and update the contribution with verified results.
-- Aadi: incorporate the prepared prose into the final report with evidence links.
+- Ali: add the December 6 package and dashboard outcomes to the one consolidated
+  QA report.
+- Ayden: decide F1–F4, then accept/merge/promote #68; merge docs-only #76 and
+  re-freeze the candidate.
+- Team/Aadi: report, PPT, one eight-minute rehearsal, A2/B backup recording and
+  the submission receipt.
 
-This checklist and contribution are prepared work. No experiment is marked run,
-no reviewer acceptance is assumed, and no card is marked Done by these files.
+The earlier November 19 checklist is closed by the #51 sessions, the #74
+acceptance record and the weekly card states. No experiment is marked run and no
+card is marked Done by these files beyond the accepted evidence above.

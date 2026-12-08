@@ -160,24 +160,24 @@ HTTP and management SSH remained reachable. These are collaborator-reported
 lab observations, not independently replayed raw artifacts. The November 17
 scope/crash checks were at `2895768` and were not repeated on this head.
 See [the exact-head review](https://github.com/aydsman/ML-DDoS-Detector/pull/36).
-PR #36 is merged into development; W4 automatic-policy trials remain separate.
-Offline tests do not replace lab acceptance.
+PR #36 is merged into development; the W4 automatic-policy trials are recorded
+in #51. Offline tests do not replace lab acceptance.
 
 ## W4 handoff
 
-The [W4 enforcement runner](w4-enforcement.md) now connects finalized-window
-source diagnostics and the accepted policy design to this adapter. Its default
-is monitor-only; approved thresholds, reviewed source-policy behavior and runtime
-scope are still required for automatic lab acceptance. The original monitor/API
-flow below continues to operate independently.
+The [W4 enforcement runner](w4-enforcement.md) connects finalized-window source
+diagnostics and the accepted policy to this adapter. Its committed default is
+monitor-only; the scoped lab copy carries the approved thresholds and verified
+allowlist, and its automatic behavior is accepted in #51. The original
+monitor/API flow below continues to operate independently.
 
-The adapter accepts explicit `BlockRequest` objects. The existing monitor and
-dashboard continue their monitor-only flow. W4 policy integration needs actual
-per-source evidence, validated thresholds and owner-approved eligibility before
-calling `apply`. It must use numeric-IP tie breaking, reset streaks after
-confirmed removal/mode changes and publish blocks only from verified state.
-No threshold is inferred from the manual lab test. The configuration's null
-thresholds and unverified allowlist remain gates for automatic enforcement.
+The adapter accepts explicit `BlockRequest` objects. W4 policy integration uses
+the accepted per-source evidence, thresholds and owner-approved eligibility
+before calling `apply`. It uses numeric-IP tie breaking, resets streaks after
+confirmed removal/mode changes and publishes blocks only from verified state.
+No threshold is inferred from the manual lab test. Committed defaults still use
+null thresholds and an unverified allowlist, so automatic enforcement requires
+the verified local policy.
 
 ## Offline checks
 

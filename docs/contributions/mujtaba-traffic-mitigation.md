@@ -86,18 +86,23 @@ Implementation: `ddos_detector/firewall*.py`; commands and recovery procedure:
 | --- | --- | --- |
 | W1/W2 tests and merged PRs | Pacing, accounting, export and controlled-stop behavior | Software tests do not prove server receipt or service availability |
 | Vince's [November 17 lab report](https://github.com/aydsman/ML-DDoS-Detector/pull/36#issuecomment-6958519180), `2895768` | Reported scoped rule, attacker blocking, legitimate HTTP/SSH reachability, expiry, cleanup, permission failure, interruption and crash recovery | One run per case, one source/block, Python 3.14.4 rather than the project target 3.12; collaborator-reported evidence |
-| Ayden's `aa327a4` and regression tests | Active-rule polling and startup-interrupt fixes, after the reported lab run | Updated-head Linux retest and review remain pending |
+| Ayden's `aa327a4` and regression tests | Active-rule polling and startup-interrupt fixes, after the reported lab run | Retested at the accepted heads in #51; no separate review stage remains |
 
 The original monitor classifies aggregate windows and the dashboard serves
-monitor-only data. An aggregate attack score is not a per-source verdict.
-The [W4 runner](../w4-enforcement.md) now connects finalized source/protocol
+monitor-only data on its own. An aggregate attack score is not a per-source
+verdict. The [W4 runner](../w4-enforcement.md) connects finalized source/protocol
 counts, the accepted consecutive-window policy and the adapter, preserving
-uncertainty and resetting streaks after removal/mode changes. Its code is tested
-with simulated capture/scoring/firewall and requires owner review and actual
-lab acceptance. The dashboard does not yet consume automatic-run state. Rate/share
-thresholds remain unset because the reported benign and attack rates overlap.
-The committed allowlist remains unverified. Automatic policy-driven blocking
-and final detection/availability improvements have not been demonstrated.
+uncertainty and resetting streaks after removal or mode changes. In #68 the same
+runtime feeds all four dashboard views through one adapter and one shared
+control lock, keeping requested, confirmed, stale and failed states separate.
+The scoped lab acceptance is recorded in
+[#51](https://github.com/aydsman/ML-DDoS-Detector/issues/51): sessions `-a`/`-b`
+cover block, duplicate/no-renewal, idle expiry, removal/failure, interruption
+and recovery, and the Dec 6 package check covers startup, the four live views
+and a manual unblock. The block cap remains harness-only because of the
+single-source topology. Committed defaults stay monitor-only; the approved
+lab-scoped policy carries the accepted rate/share settings. Final
+detection/availability improvements are not claimed.
 
 ## Reproducible experiment handoff
 
