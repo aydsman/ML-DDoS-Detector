@@ -21,6 +21,7 @@ function setup() {
   get('scenario').value='sample';
   const selectors=new Map();
   const pending=[];
+  let invalidations=0;
   const timers=new Map();let timerId=0;
   const context={
     document:{getElementById:get,querySelector:selector=>{if(!selectors.has(selector))selectors.set(selector,new Element());return selectors.get(selector);}},
@@ -29,11 +30,11 @@ function setup() {
     loadSnapshot:()=>new Promise((resolve,reject)=>pending.push({resolve,reject,source:'mock'})),
     describeApi:()=>({current:false,text:'Recorded measurements; not live.',details:'Full recorded provenance.'}),
     updateStatusIndicators:()=>{},captureChartState:()=>({}),mountCharts:()=>{},
-    refreshMitigation:async()=>{},clearMitigation:()=>{},
+    refreshMitigation:async()=>{},clearMitigation:()=>{},invalidateMitigation:()=>{invalidations++;},
     setTimeout:callback=>{timers.set(++timerId,callback);return timerId;},clearTimeout:id=>timers.delete(id)
   };
   vm.runInNewContext(app,context);
-  return {get,pending,timers,respond:async(data=fixture)=>{const candidate=pending.shift();candidate.resolve(candidate.source==='api'?{snapshot:structuredClone(data),observations:[{source:'recorded_replay',kind:'reviewed_packet_windows'}]}:structuredClone(data));await settle();},poll:()=>{const [id,callback]=timers.entries().next().value;timers.delete(id);callback();}};
+  return {get,pending,timers,get invalidations(){return invalidations;},respond:async(data=fixture)=>{const candidate=pending.shift();candidate.resolve(candidate.source==='api'?{snapshot:structuredClone(data),observations:[{source:'recorded_replay',kind:'reviewed_packet_windows'}]}:structuredClone(data));await settle();},poll:()=>{const [id,callback]=timers.entries().next().value;timers.delete(id);callback();}};
 }
 
 test('polls preserve health cards, unchanged charts and tables, while showing refresh state',async()=>{
@@ -86,6 +87,7 @@ test('poll failure retains displayed cards and marks the snapshot stale; retry r
   const h=setup();await h.respond();const writes=h.get('health').writes;
   h.poll();h.pending.shift().reject(new TypeError('network'));await settle();
   assert.equal(h.get('health').writes,writes);
+  assert.equal(h.invalidations,1);
   assert.equal(h.get('notice').className,'error');
   assert.match(h.get('notice').textContent,/stale/);
   assert.equal(h.get('refresh-state').textContent,'Update failed');

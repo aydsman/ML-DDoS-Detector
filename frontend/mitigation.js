@@ -35,6 +35,7 @@ export function clearMitigation(message='Enforcement controls unavailable for mo
 function render(data) {
   latest=data;
   const current=data.freshness==='current' && ['current_owner','simulated_owner'].includes(data.provenance);
+  const tokenDisabled=!current || !(data.capabilities.remove || data.capabilities.disable_automatic);
   const recent=data.records.map(row=>{const age=Date.now()-Date.parse(row.observed_at);return current && age>=0 && age<=5000;});
   const nextSignature=JSON.stringify({data,outcome,recent},(key,value)=>key==='observed_at'?undefined:value);
   if(nextSignature===signature){
@@ -48,7 +49,7 @@ function render(data) {
   const simulated=data.provenance==='simulated_owner';
   node().innerHTML=`<h3>Enforcement lifecycle${simulated?' · SIMULATION':''}</h3><p>${simulated?'SIMULATED FIREWALL — no real protection or firewall operations. ':''}${esc(data.freshness)} · ${esc(data.mode)} · run ${esc(data.run_id)}. These observations are separate from the snapshot block history above.</p>
     <p>Expiry is a planned deadline. Only verified absence confirms removal. Stale observations do not prove current protection.</p>
-    <label>Operator token <input id="operator-token" type="password" autocomplete="off" placeholder="Required for controls"></label>
+    <label>Operator token <input id="operator-token" type="password" autocomplete="off" placeholder="Required for controls" ${tokenDisabled?'disabled':''}></label>
     <button data-control="disable" ${!current||!data.capabilities.disable_automatic?'disabled':''}>Disable automatic mitigation</button>
     <p id="control-result" role="status">${esc(outcome||'No control request made.')}</p>
     ${data.records.length?`<div class="table-wrap"><table><thead><tr><th>Action</th><th>Lifecycle</th><th>Observed rule</th><th>Verified at</th><th>Error</th><th>Control</th></tr></thead><tbody>${data.records.map((r,index)=>{
@@ -57,12 +58,21 @@ function render(data) {
     }).join('')}</tbody></table></div>`:'<p>No lifecycle observations supplied. This does not prove protection.</p>'}
     ${data.history_truncated?'<p>History truncated to the latest 300 action records.</p>':''}`;
   node().querySelectorAll('[data-control]').forEach(b=>b.addEventListener('click',()=>control(b.dataset.control,b.dataset.id)));
-  if(oldInput){node().querySelector('#operator-token').replaceWith(oldInput);if(focused)oldInput.focus();}
+  if(oldInput){
+    oldInput.disabled=tokenDisabled;
+    node().querySelector('#operator-token').replaceWith(oldInput);
+    if(focused && !tokenDisabled)oldInput.focus();
+  }
 }
 function unavailable(message) {
   if(!latest){clearMitigation(message);return;}
   outcome=message;
-  render({...latest,freshness:'unavailable',capabilities:{remove:false,disable_automatic:false}});
+  render({...latest,freshness:'unavailable',mode:'unknown',capabilities:{remove:false,disable_automatic:false}});
+}
+export function invalidateMitigation() {
+  // An older successful request must not restore controls after the dashboard loses its snapshot.
+  version++;
+  unavailable('Enforcement unavailable: dashboard API data is not current. No controls or current-protection claim.');
 }
 export async function refreshMitigation() {
   if(busy)return;
