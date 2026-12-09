@@ -60,7 +60,7 @@ test('polls preserve health cards, unchanged charts and tables, while showing re
   assert.equal(h.get('detections').writes,detectionWrites);
   assert.equal(h.get('blocks').writes,blockWrites);
   assert.equal(h.get('charts').writes,chartWrites);
-  assert.equal(h.get('refresh-state').textContent,'Auto-refresh · 1s');
+  assert.equal(h.get('refresh-state').textContent,'Auto-refresh — 5s');
   assert.match(h.get('updated').textContent,/Nov 18/);
   changed.health.capture_status='stopped';
   h.poll();await h.respond(changed);
@@ -93,6 +93,6 @@ test('poll failure retains displayed cards and marks the snapshot stale; retry r
   assert.equal(h.get('refresh-state').textContent,'Update failed');
   h.poll();await h.respond();
   assert.equal(h.get('health').writes,writes);
-  assert.equal(h.get('notice').className,'warning');
+  assert.equal(h.get('notice').hidden,true);
   assert.equal(h.get('refresh-state').dataset.busy,'false');
 });

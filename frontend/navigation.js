@@ -16,7 +16,7 @@ function showPage(initial = false) {
     const next = document.getElementById(`view-${page}`);
     next.classList.add('entering');
     document.getElementById('page-title').textContent = names[page];
-    document.title = `ML-DDoS-Detector · ${names[page]}`;
+    document.title = `ML-DDoS-Detector — ${names[page]}`;
     document.querySelectorAll('.glass-nav nav a').forEach(link => {
       const selected = link.hash === `#${page}`;
       link.classList.toggle('selected',selected);

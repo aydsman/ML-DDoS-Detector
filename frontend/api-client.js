@@ -24,7 +24,7 @@ export async function loadApiSnapshot(request = fetch) {
 }
 
 export function describeApi(observations) {
-  const details = observations.map(r=>`${r.section}: ${r.freshness}, ${r.source}, ${r.kind}`).join(' · ');
+  const details = observations.map(r=>`${r.section}: ${r.freshness}, ${r.source}, ${r.kind}`).join(', ');
   const current = observations.every(r=>r.freshness==='current' && r.source==='live');
   const synthetic = observations.some(r=>r.kind==='synthetic');
   const recorded = observations.some(r=>r.source.startsWith('recorded_'));

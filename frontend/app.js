@@ -22,7 +22,7 @@ function chart(points, field, title, unit, unavailable = 'Measurements unavailab
   const values = points.map(p => p[field]);
   const maximum = Math.max(1, ...values.filter(v => v != null));
   const rows = points.map(p=>`<tr><td>${escape(time(p.window_start))}</td><td>${number(p[field])}</td></tr>`);
-  return `<div class="chart"><div class="chart-title"><div><h3>${title}</h3><span>${unit} · latest window</span></div><strong><span class="sr-only">${number(values.at(-1))}</span><span aria-hidden="true" ${values.at(-1) == null ? '' : `data-rate="${field}" data-value="${values.at(-1)}"`}>${number(values.at(-1))}</span></strong></div>${values.every(v=>v==null) ? empty(unavailable) : `<svg data-series="${escape(JSON.stringify(points.map(p=>({time:Date.parse(p.window_start),seconds:p.window_seconds,value:p[field]}))))}" data-unit="${unit}" viewBox="0 0 500 155" role="img" aria-label="${title}; vertical scale zero to ${maximum} ${unit}. Exact values in table below."><path d="M20 30H480 M20 80H480 M20 130H480" stroke="#e4ecef" fill="none"/><text x="20" y="19" font-size="10" fill="#617582">${number(maximum)} ${unit}</text><text x="20" y="148" font-size="10" fill="#617582">0</text></svg><div class="axis"><span>${escape(time(points[0].window_start))}</span><span>${escape(time(points.at(-1).window_start))}</span></div>`}<details class="measurement-table"><summary>View exact measurements</summary>${table(['Window start (Toronto)',unit],rows)}</details></div>`;
+  return `<div class="chart"><div class="chart-title"><div><h3>${title}</h3><span>${unit}  — latest window</span></div><strong><span class="sr-only">${number(values.at(-1))}</span><span aria-hidden="true" ${values.at(-1) == null ? '' : `data-rate="${field}" data-value="${values.at(-1)}"`}>${number(values.at(-1))}</span></strong></div>${values.every(v=>v==null) ? empty(unavailable) : `<svg data-series="${escape(JSON.stringify(points.map(p=>({time:Date.parse(p.window_start),seconds:p.window_seconds,value:p[field]}))))}" data-unit="${unit}" viewBox="0 0 500 155" role="img" aria-label="${title}; vertical scale zero to ${maximum} ${unit}. Exact values in table below."><path d="M20 30H480 M20 80H480 M20 130H480" stroke="#e4ecef" fill="none"/><text x="20" y="19" font-size="10" fill="#617582">${number(maximum)} ${unit}</text><text x="20" y="148" font-size="10" fill="#617582">0</text></svg><div class="axis"><span>${escape(time(points[0].window_start))}</span><span>${escape(time(points.at(-1).window_start))}</span></div>`}<details class="measurement-table"><summary>View exact measurements</summary>${table(['Window start (Toronto)',unit],rows)}</details></div>`;
 }
 
 function render(data, recorded = false) {
@@ -49,7 +49,7 @@ function render(data, recorded = false) {
     $('detection-count').textContent = `${detections.length} records`;
     $('detections').innerHTML = detections.length ? table(['Time / event','Scope / source','Aggregate model score','Source-rule evidence','Decision'],detections.map(d=>{
       const a=d.attribution;
-      const evidence=a ? `${escape(a.protocol.toUpperCase())} · ${number(a.packets_per_second)} packets/s<small>SYN: ${a.syn_per_second==null?'Not applicable':number(a.syn_per_second)+' /s'}<br>${number(a.packet_share*100)}% of ${escape(label(a.share_basis))}<br>${number(a.consecutive_windows)} consecutive qualifying windows<br>Aggregate event: ${escape(d.aggregate_detection_id)}</small>` : 'Not applicable';
+      const evidence=a ? `${escape(a.protocol.toUpperCase())} — ${number(a.packets_per_second)} packets/s<small>SYN: ${a.syn_per_second==null?'Not applicable':number(a.syn_per_second)+' /s'}<br>${number(a.packet_share*100)}% of ${escape(label(a.share_basis))}<br>${number(a.consecutive_windows)} consecutive qualifying windows<br>Aggregate event: ${escape(d.aggregate_detection_id)}</small>` : 'Not applicable';
       return `<tr><td>${escape(time(d.detected_at))}<small>${escape(d.id)}</small></td><td><span class="pill">${escape(d.scope)}</span><small>${escape(d.source_ip??'Unknown source')}</small></td><td><strong>${number(d.attack_score*100)}%</strong><small>${escape(d.model_version)}${d.scope==='source'?'<br>Copied from aggregate event':''}</small></td><td>${evidence}</td><td><span class="pill ${d.decision==='block_requested'?'request':''}">${escape(label(d.decision))}</span></td></tr>`;
     })) : empty('No detection records in this snapshot');
   }
@@ -62,14 +62,15 @@ function render(data, recorded = false) {
 
 function setNotice(text, tone = '') {
   const notice = $('notice');
+  notice.hidden = false;
   notice.className = tone;
   if (notice.textContent !== text) notice.textContent = text;
 }
 
 function setApiStatuses(data, summary) {
   const statuses = {
-    detection: data ? `${data.detections.detections.length} API records · ${summary.current ? 'current input' : 'see freshness warning'}` : summary.text,
-    mitigation: data ? `${data.health.mitigation_mode.replaceAll('_', ' ')} · ${data.blocks.blocks.length} confirmed records` : summary.text
+    detection: data ? `${data.detections.detections.length} API records — ${summary.current ? 'current input' : 'see freshness warning'}` : summary.text,
+    mitigation: data ? `${data.health.mitigation_mode.replaceAll('_', ' ')} — ${data.blocks.blocks.length} confirmed records` : summary.text
   };
   for (const [name, text] of Object.entries(statuses)) {
     const item = $(`${name}-status`);
@@ -90,7 +91,7 @@ async function refresh(background = false) {
   // Quiet background checks leave controls usable. New selections supersede old requests.
   $('reload').disabled = !background;
   $('reload').setAttribute('aria-busy', 'true');
-  $('refresh-state').textContent = fromApi ? 'Refreshing…' : 'Loading sample…';
+  if (!background) $('refresh-state').textContent = fromApi ? 'Refreshing…' : 'Loading sample…';
   $('refresh-state').dataset.busy = 'true';
   $('provenance').hidden = !fromApi;
   if (!apiMode() || !snapshot && $('notice').className !== 'error') setNotice(apiMode() ? 'Loading API data…' : 'Loading sample data…');
@@ -105,14 +106,17 @@ async function refresh(background = false) {
       await refreshMitigation();
       if (version !== requestVersion) return;
       const summary=describeApi(apiResult.observations);
-      setNotice(summary.text, summary.current && !apiResult.observations.some(r => r.kind === 'synthetic') ? '' : 'warning');
+      const provenanceOnly = !summary.current && !apiResult.observations.some(r => ['stale','unavailable','stopped'].includes(r.freshness));
+      if (provenanceOnly) { $('notice').hidden = true; $('notice').className = ''; if ($('notice').textContent) $('notice').textContent = ''; }
+      else setNotice(summary.text, summary.current && !apiResult.observations.some(r => r.kind === 'synthetic') ? '' : 'warning');
       if ($('provenance-text').textContent !== summary.details) $('provenance-text').textContent = summary.details;
       setApiStatuses(snapshot, summary);
       return;
     }
     updateStatusIndicators(snapshot, scenario);
+    $('notice').hidden=!['stale','unavailable'].includes(scenario);
     $('notice').className=['stale','unavailable'].includes(scenario)?'warning':'';
-    $('notice').textContent=scenario==='stale'?'STALE SNAPSHOT DEMO — showing an older example. Status and records may no longer reflect system state.':scenario==='unavailable'?'CAPTURE UNAVAILABLE DEMO — rates are unavailable, not zero. Previous example events remain visible.':'MOCK MODE — fixed October 22 example data. No live capture, model inference, or firewall connection.';
+    $('notice').textContent=scenario==='stale'?'STALE SNAPSHOT DEMO - showing an older example. Status and records may no longer reflect system state.':scenario==='unavailable'?'CAPTURE UNAVAILABLE DEMO - rates are unavailable, not zero. Previous example events remain visible.':'';
   } catch(error) {
     if (version !== requestVersion) return;
     if (fromApi) {
@@ -128,8 +132,8 @@ async function refresh(background = false) {
       $('reload').setAttribute('aria-busy', 'false');
       $('scenario').disabled=apiMode();
       $('refresh-state').dataset.busy = 'false';
-      $('refresh-state').textContent = $('notice').className === 'error' ? 'Update failed' : fromApi ? 'Auto-refresh · 1s' : 'Sample loaded';
-      if(apiMode()) pollTimer=setTimeout(() => refresh(true),1000);
+      $('refresh-state').textContent = $('notice').className === 'error' ? 'Update failed' : fromApi ? 'Auto-refresh — 5s' : 'Sample loaded';
+      if(apiMode()) pollTimer=setTimeout(() => refresh(true),5000);
     }
   }
 }
@@ -146,10 +150,8 @@ function changeSource() {
   for(const id of ['health','charts','overview-charts','detections','blocks'].filter(id=>$(id))) $(id).innerHTML=empty('Awaiting selected data source');
   $('updated').textContent='Awaiting snapshot';
   $('detection-count').textContent=''; $('block-count').textContent='';
-  document.querySelector('.sample').textContent=apiMode()?'● API DATA':'● SAMPLE DATA';
   $('reload').textContent=apiMode()?'Refresh now':'Reload sample';
-  document.querySelector('footer span').textContent=apiMode()?'API schema v1 · Refresh after each completed request':'API schema v1 · Fixed example snapshot';
-  for(const name of ['detection','mitigation']) document.querySelector(`#${name}-status small`).textContent=`${name==='detection'?'Detection':'Mitigation'} · ${apiMode()?'API':'demo'}`;
+  for(const name of ['detection','mitigation']) document.querySelector(`#${name}-status small`).textContent=`${name==='detection'?'Detection':'Mitigation'} — ${apiMode()?'API':'demo'}`;
   refresh();
 }
 $('source').addEventListener('change',changeSource);
